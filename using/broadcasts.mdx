@@ -74,8 +74,11 @@ channel; the channel you pick supplies the parts it needs.
   </Step>
   <Step title="Review">
     See how many messages **will be sent**, how many are **skipped** and why, and, for
-    SMS, about how many parts. Download the skipped rows, or go back to compose. Nothing
-    is sent or scheduled until you confirm here.
+    SMS, about how many parts. The **Cost** row says what it will cost, on every
+    channel: the amount, or for a reseller's customer the units it uses and how many are
+    left, or **Billed by your provider** on your own connection. On RCS, **Who sends
+    it** shows which bot sends to each country. Download the skipped rows, or go back to
+    compose. Nothing is sent or scheduled until you confirm here.
   </Step>
 </Steps>
 
@@ -106,6 +109,10 @@ Open a campaign to see how it is going.
 - **Recipients**: every number, its message, status and the carrier's answer or error.
 - **Reports**: choose **Prepare** to write the full report as files you can download.
   They are kept in [Downloads](/using/downloads).
+
+A campaign **waits instead of failing** when it can't send for now: when a reseller's
+customer runs out of units or the reseller out of credit (it carries on when units or
+credit arrive), or while the account, or a reseller above it, is suspended.
 
 While a campaign runs, you can **Pause** and **Resume** it, or **Cancel** it (what was
 already sent stays sent). When some messages failed and the channel can send again,

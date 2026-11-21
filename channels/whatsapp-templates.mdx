@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp templates"
-description: "How to submit WhatsApp message templates for Meta's approval, edit and delete them, and use them to start conversations and send broadcasts."
+description: "How to make WhatsApp message templates and send them for Meta's approval, edit and delete them, and use them to start conversations and send broadcasts."
 ---
 
 A **template** is a message Meta has approved in advance. It is the only thing you can
@@ -14,26 +14,32 @@ filter by status and category.
   <img src="/images/channels/whatsapp-templates.png" alt="The WhatsApp message templates list with status badges" />
 </Frame>
 
-## Submit a template
+## Make a template
+
+In **WhatsApp → Templates**, choose **New template**. The form is in sections, with a
+live preview of the message beside it.
 
 <Steps>
-  <Step title="Open the form">
-    In **WhatsApp → Templates**, choose **Submit template**.
-  </Step>
   <Step title="Name, category and language">
-    The **name** is lowercase with underscores, such as `order_shipped`. The
-    **category** is Utility, Marketing or Authentication. The **language** is a code such as `en`.
+    The **name** uses lower-case letters, numbers and underscores only, such as
+    `order_shipped`. The **category** is Utility, Marketing or Authentication. Pick the
+    **language** from Meta's list of template languages.
   </Step>
-  <Step title="Header and footer (optional)">
-    A **header** is either text, up to 60 characters, or an **image** — JPEG or PNG, up to
-    4 MB — which replaces a text header. A **footer** is up to 60 characters.
+  <Step title="Header (optional)">
+    Text, or an **image**, a **video** or a **PDF**. Files go at Meta's sizes: images up
+    to 5 MB, video (MP4) up to 16 MB, PDF up to 100 MB.
   </Step>
   <Step title="Body">
-    The message itself. Mark the parts that change with numbered variables: `{{1}}`,
-    `{{2}}` and so on.
+    The message itself. Mark the parts that change with numbered variables, `{{1}}`,
+    `{{2}}` and so on, and give a sample value for each: Meta asks for them.
   </Step>
-  <Step title="Submit for review">
-    The template appears as **PENDING** while Meta reviews it.
+  <Step title="Footer and buttons (optional)">
+    A footer, and buttons: **quick reply**, **visit website**, **call number** or **copy
+    code**.
+  </Step>
+  <Step title="Send for approval">
+    A checklist names anything Meta would refuse before it is sent. The template then
+    waits while Meta reviews it.
   </Step>
 </Steps>
 
@@ -41,27 +47,40 @@ filter by status and category.
 Hi {{1}}, your order {{2}} has shipped and arrives {{3}}.
 ```
 
+**Authentication** templates have their own form: the security line, how long the code
+is valid, and the copy-code button.
+
+With the [Catalogue](/batteries/catalogue) battery, the builder also makes **View
+catalog** and **View items** templates.
+
 ## Its status
+
+The list says where each template stands in words; Meta's own value is shown when you
+point at the badge.
 
 | Status | Meaning |
 | :--- | :--- |
-| **APPROVED** | Meta approved it. It can be sent. |
-| **PENDING** | With Meta for review. It can't be sent yet. |
-| **REJECTED** | Meta turned it down. You can edit it and send it back. |
+| **Approved** | Meta approved it. It can be sent. |
+| **Waiting** | With Meta for review. It can't be sent yet. |
+| **Rejected** | Meta turned it down. You can edit it and send it back. |
+| **Paused** or **Disabled** | Meta stopped it. It can't be sent. |
 
 Meta decides how long review takes.
 
 ## Edit or delete
 
 **Edit** is offered on approved and rejected templates. You can change the body and
-footer; the edit goes back to Meta, and the template returns to **PENDING** until it is
-approved again.
+footer; the edit goes back to Meta, and the template is **Waiting** until it is approved
+again.
 
 **Delete** removes the template at Meta.
 
 <Note>
   On a number FireFlo hosts for you, you see and use only the templates your account
-  submitted, and only those can be changed or deleted from your account.
+  submitted, and only those can be changed or deleted from your account. On a shared
+  number you also see the **Common** templates made for everyone: they can be sent, not
+  edited or deleted. A template name another account already uses can't be requested
+  again.
 </Note>
 
 ## Send with a template
@@ -74,8 +93,11 @@ approved again.
 - For a template that opens your catalogue, a broadcast lets you choose the product
   shown on its card — or leave it empty to open the catalogue itself.
 
+- **Send WhatsApp** also sends a template with an image, video or PDF header: choose the
+  file to go with it. Such a send goes to up to 20 people at once.
+
 Some approved templates can't be sent from these screens yet, and are greyed out with
-the reason: one with an image or other media header, one whose header has a variable,
+the reason: a media-header template in a broadcast, one whose header has a variable,
 and one with a button that needs its own value.
 
 ## From your own software

@@ -47,7 +47,9 @@ reseller it belongs to), its **Product**, **Status**, wallet **Balance**, messag
 **Sent** in the last 30 days, and when it **Joined**.
 
 Search by company name or email. You can also narrow the list by the date the account
-joined, by product, or to one reseller's customers. Sort by name, balance, messages sent
+joined, by product, to one reseller's customers, or, with FireFlo gateway 0.17.0, by
+**gateway tag** (the tags accounts have now; see
+[Gateway account tags](/operators/channel-connections#gateway-account-tags)). Sort by name, balance, messages sent
 or joining date.
 
 ## A customer's page
@@ -138,6 +140,14 @@ doesn't change the product.
 
 To undo an override, select **Follow the plan**. The account goes back to whatever its
 product says. A withdrawn module can't be switched on for one customer.
+
+#### How they send
+
+Below the modules, **How they send** has a row for each channel the customer has (SMS,
+WhatsApp, RCS): what it sends on right now, and **May connect their own**. For a
+reseller's customer the reseller decides this, and the row says so. Staff and the
+reseller also see how the customer's WhatsApp and RCS connect, the number or bots in
+use, and its units.
 
 #### SMS message types
 
@@ -281,6 +291,13 @@ delivered and failed counts.
 Select **Suspend** at the top of the customer's page and confirm. Nobody at the
 customer can sign in, and anything still running stops. Their data, settings and
 history are kept. Select **Reactivate** to put everything back.
+
+A suspended account, and every account below a suspended reseller, **sends nothing** on
+any channel. A single send is refused with the code `suspended` ("This account is
+suspended…"); its broadcasts wait instead of failing.
+
+An account that signed up and is still **awaiting approval** is refused on SMS, WhatsApp
+and RCS alike (`awaiting_approval`).
 
 <Warning>
   Suspending is different from **Payment due**. A customer whose payment is due can

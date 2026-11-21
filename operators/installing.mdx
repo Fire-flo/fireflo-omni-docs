@@ -332,6 +332,78 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.11.0
+
+Release **1.11.0-ed595a2** makes SMS, WhatsApp, RCS, the Inbox and resellers behave
+alike, adds Jio Business Messaging as a second RCS provider, and adds gateway account
+tags. It works with any FireFlo gateway 1.10.3 works with; **gateway account tags need
+FireFlo gateway 0.17.0**, and on an older gateway the tag screens don't appear.
+
+Run the upgrade as usual, at a quiet time. It creates one new table (RCS callbacks
+received) and a few new fields, and turns the countries typed on RCS bots into country
+codes; a country it can't match is kept and marked for staff. Nothing has to be set.
+Existing RCS bot access stays as staff gave it, and every customer may still connect its
+own WhatsApp or RCS until its reseller switches that off.
+
+Two optional settings, set on the server:
+
+| Setting | What it does |
+| :--- | :--- |
+| `RCS_CALLBACK_LOG_DAYS` | Days RCS callbacks received are kept. 7 unless set. |
+| `RCS_MEDIA_MAX_BYTES` | The largest incoming RCS file kept. 100 MB unless set. |
+
+Read before upgrading — what customers and API clients notice:
+
+- **A suspended account, or one below a suspended reseller, sends nothing** on any
+  channel. Single sends are refused; its broadcasts wait instead of failing.
+- **An account awaiting approval is refused on WhatsApp and RCS too**, as it already was
+  on SMS.
+- **RCS needs RCS in the plan**, or switched on for the account by staff, on every path,
+  the Inbox and the API included. An account that sent RCS without it is now refused.
+- **SMS broadcasts pause instead of failing** when a reseller's customer runs out of
+  units or the reseller out of credit, and carry on when units arrive. A refusal the
+  gateway reports late, and sends over the gateway's gRPC stream, still fail.
+- **A message type with no price is free below a reseller too**: no units are needed.
+- **A reseller's own WhatsApp number is never held by the reseller's balance**: Meta bills
+  the reseller, and OMNI takes no money for it.
+- **Replies to a platform RCS bot that several customers share reach no customer.** They
+  are recorded for staff under Callbacks received. A bot given to exactly one account
+  works as before; unsubscribes are still applied.
+- **A marketing WhatsApp template sent from the Inbox or Send WhatsApp honours a
+  marketing STOP.** It was treated as transactional.
+- **One STOP or START confirmation per person** on a shared WhatsApp number.
+- **Refusal codes are the same on every channel.** A reseller's customer without units
+  now gets `no_units` instead of `insufficient_balance`. API clients that match on the
+  old code need the new one. See [Errors](/developers/errors#why-a-send-was-refused).
+- **An RCS suggested-reply tap is a reply** in the Inbox.
+- **An SMS reply sent from the Inbox no longer appears in the broadcasts list.**
+- **RCS routing reads a number's country from the country list used for prices.**
+- **Moving a customer to another reseller** returns its unused units to the reseller
+  that gave them and drops the old reseller's shared number and passed-on bots.
+
+### Upgrading to 1.10.1
+
+Install **1.10.1** rather than 1.10.0; from 1.9.7 or 1.10.0 it is the usual upgrade. The
+1.10 releases create the tables for WhatsApp shared numbers and their unsubscribes, and
+turn each connection's shared number into its default shared number.
+
+- **Shared WhatsApp numbers become send-only.** A customer who sends from a shared
+  number no longer gets replies in the Inbox. Customers who need replies connect their
+  own number or get a hosted one. See
+  [Shared WhatsApp numbers](/operators/channel-connections#shared-whatsapp-numbers).
+- Since 1.9.7, WhatsApp template headers, the file chosen on Send WhatsApp and profile
+  pictures go from the browser straight to the API, at Meta's sizes (images up to 5 MB,
+  video up to 16 MB, PDF up to 100 MB). As for contact imports, the panel must
+  know the API's public address (`API_PUBLIC_URL`), and the web server in front of the
+  API must accept bodies of that size.
+
+Optional settings, set on the server:
+
+| Setting | What it does |
+| :--- | :--- |
+| `WHATSAPP_WEBHOOK_LOG_DAYS` | Days WhatsApp webhooks received are kept. 7 unless set. |
+| `WHATSAPP_MEDIA_MAX_BYTES` | The largest incoming WhatsApp file kept. 100 MB unless set. |
+
 ### Upgrading to 1.5.4
 
 Release 1.5.4 brings price history, the [country directory](/operators/countries), SMS

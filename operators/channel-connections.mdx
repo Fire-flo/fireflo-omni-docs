@@ -1,6 +1,6 @@
 ---
 title: "Channel connections"
-description: "How to set up the shared connection customers send through when they don't bring their own, test it, host WhatsApp numbers, run RCS bots and routes, and switch a channel off for everyone."
+description: "How to set up the shared connection customers send through when they don't bring their own, test it, host and share WhatsApp numbers, run RCS providers, bots and routes, and switch a channel off for everyone."
 ---
 
 Every channel can connect a customer in one of two ways: through **your shared
@@ -49,14 +49,26 @@ connection have nothing to send through on that channel.
       </Tab>
       <Tab title="WhatsApp">
         Under **Meta app**: your app's **Access token** (a permanent system-user token),
-        **App ID** and **App secret**. All three are needed.
+        **App ID** and **App secret**, all three needed, and the **Meta API version** (for
+        example `v27.0`; empty keeps the default). Set the webhook version in the Meta app
+        to the same.
 
-        Under **Shared number**: the **Phone number ID** of the number customers without
-        their own send from, and the **WhatsApp Business Account ID** your hosted numbers
-        live in.
+        Under **WhatsApp Business Account**: the **WhatsApp Business Account ID** your
+        hosted and shared numbers sit in. In Meta it is under WhatsApp → API Setup; a
+        Business portfolio ID, app ID or phone number ID there is named as wrong.
 
-        Under **Webhook**, copy the **Callback URL** and **Verify token** into your Meta
-        app's WhatsApp configuration, then subscribe it to messages.
+        Under **Pace**: **Messages per second**, the most each of this connection's
+        numbers sends each second. 500 unless you change it; 0 is no limit. A number can
+        have its own. When Meta answers "too fast", the number is slowed down instead of
+        its messages failing.
+
+        Under **Embedded Signup**: switch on **Connect with Facebook** for customers on
+        this app and enter its **Configuration ID**. Customers then connect their own
+        WhatsApp Business account in a Meta popup.
+
+        Copy the **Callback URL** and **Verify token** into your Meta app's WhatsApp
+        configuration, then subscribe it to messages. Meta can verify the address before
+        the connection is in use.
       </Tab>
       <Tab title="Voice">
         Your voice organisation's **Integration key** (needed) and **Callback signing
@@ -77,6 +89,17 @@ connection have nothing to send through on that channel.
   </Step>
 </Steps>
 
+A connection opens in a panel beside the list, in tabs: **Connection**, **Message
+types**, **Customers** and, on a gateway with account tags, **Tags** for an SMS gateway;
+**Connection**, **Shared numbers** and **Webhooks check** for WhatsApp. Save, Save and
+test and Cancel sit at the foot of the panel.
+
+**SMS pace.** An SMS gateway connection has **Messages per second**: OMNI's own pace for
+the whole gateway, across every broadcast and send, however OMNI talks to it. Empty or 0
+is no limit, the default. A message of several parts counts once here. The gateway's own
+limits, and each customer's limits set at the gateway, still apply. SMPP traffic that
+customers send straight to the gateway doesn't pass through OMNI and isn't paced here.
+
 Secrets are encrypted when stored and never shown again. To keep a stored secret, leave
 its field empty when you save. Changing any field marks the connection **Not tested**
 until you test it again.
@@ -95,30 +118,112 @@ and save to take the number away.
 Hosted numbers share your WhatsApp Business Account, so they share its templates. Each
 hosted customer sees only the templates they submitted.
 
+## Shared WhatsApp numbers
+
+A WhatsApp connection can have several **shared numbers**, in its **Shared numbers** tab:
+numbers of your WhatsApp Business Account that several customers send from. Add a
+number, label it, choose the **default**, offer it to all, chosen or no resellers, and
+set it up (registration, display name, picture, SIP). Each number has its own
+**Customers** (search, status filter, when each was put on it, and **Move** to another
+number) and **Unsubscribes** (search, filters, Export and Remove).
+
+- **One shared number per customer**, chosen by staff on the customer, or by a reseller
+  for its own customers. A reseller that connected its own WhatsApp Business Account
+  with Connect with Facebook can share its own numbers between its customers.
+- **Shared numbers are send-only.** Replies don't reach any customer's Inbox; messages
+  are followed in the message log, and a reaction shows on the message's row.
+- **Anti-spam buttons.** A number can add quick-reply buttons, such as "Stop promotions"
+  or "Report", to every template requested on it. A press, or a STOP text, puts the
+  person on the number's unsubscribe list: later messages to them from that number are
+  refused and not charged. "Report" also tells staff and the customer's reseller. A
+  person gets one STOP or START confirmation per shared number.
+- **Templates.** A customer on a shared number sees the templates it requested and the
+  **Common** templates made for everyone.
+
+A reseller's own WhatsApp number is billed to the reseller by Meta. OMNI takes no money
+for it, so an empty reseller wallet doesn't pause those sends.
+
+## Webhooks check and webhooks received
+
+**Webhooks check**, on a WhatsApp connection, shows whether your WhatsApp Business
+Account's webhooks are **Subscribed** to the app (with **Subscribe** when not: without it
+Meta sends no replies or delivery reports), where Meta sends them, with **Send them
+here**, a **Send a test webhook** button, and when the last webhook arrived.
+
+**Webhooks received** (WhatsApp) and **Callbacks received** (RCS) are one page with the
+same layout: every request the provider sent to that connection, newest first, with
+filters by kind, result, period and day, a search, paging, and what the provider sent and
+what OMNI did with it when you open a row. Records are kept for 7 days. On WhatsApp, a
+refused request's content isn't kept.
+
+## Gateway account tags
+
+With FireFlo gateway 0.17.0 or newer, the SMS gateway can carry **account tags**: names
+such as "otp" or "premium" put on gateway accounts, which the gateway's routing rules,
+prices and filters can use. Tags are made and given their meaning in the gateway's own
+control panel. OMNI lets staff choose which of them it may use and put them on customers'
+gateway accounts. The gateway keeps the tags; OMNI stores no copy.
+
+**Tags are for staff only.** Customers and resellers never see them. On an older gateway
+the tag screens don't appear and nothing else changes.
+
+- **Tags tab** on an SMS gateway connection: **Load from the gateway** reads its tags;
+  tick **Use** for each one OMNI may use, and **Give to new customers** for those every
+  new gateway account on this connection should get. **Save tags**.
+- **A customer's tags**: the **Gateway tags** line on the customer's SMS gateway account
+  card. Add and remove tags; each change is written straight to the gateway. A
+  reseller's customer shows its reseller's tags, read only: its units account carries
+  them at the gateway.
+- **Automatic tags** for new gateway accounts can be set in three places: on the
+  connection, on a reseller (**Tags for new gateway account**), and on a plan
+  (**Gateway tags for new customers**, under [Products and plans](/operators/products-and-plans)).
+  They are put on **once, when the gateway account is made**. Changing them later only
+  affects accounts made after; an existing account's tags are edited on its card.
+- **Filter by gateway tag** in [Platform → Customers](/operators/customers#the-list) and in
+  [Usage](/analytics/usage). The filter reads the tags accounts have now.
+
 ## RCS: providers, bots and routes
 
-RCS has a page of its own with three tabs:
+RCS has a page of its own:
 
-- **Connections**: your logins at RCS providers. Select **Add connection**, choose the
-  **Provider**, give it a **Name**, and enter the login. Paste the **Callback URL** it
-  shows into the provider, so delivery reports, replies, taps and template status reach
-  OMNI. Each connection can be tested, switched off or deleted.
-- **Bots and access**: the bots on each connection. Providers don't list their bots, so
-  add each with **Add bot**, with its id, name, type and the countries it is launched in.
-  Then choose which accounts can use it. Only those accounts can send through it.
-  Deleting a bot removes the routes through it.
+- **Connections**: your logins at RCS providers, **SmartPing India** or **Jio Business
+  Messaging**. Select **Add connection**, choose the **Provider**, give it a **Name**,
+  and enter the login. A connection opens in a panel with three tabs: **Connection**,
+  its bots, and **Callbacks check**, which shows the callback address to give the
+  provider, when the last callback arrived, and a test that sends a harmless sample to
+  that address. Each connection can be tested, switched off or deleted, and can have a
+  **Messages per second** limit, shared by everything that sends through it (Jio 10 by
+  default; SmartPing no limit).
+- **Jio Business Messaging**: one connection is one Assistant. Enter its **Assistant
+  ID** and **Secret key**, the **sign-in address** and **messaging address** Jio gave
+  you, the Assistant's name and category, and its countries. Register the connection's
+  callback address in Jio's console as the Assistant's webhook. Templates need no
+  approval at Jio. Not yet tried against Jio's live service.
+- **Bots**: providers don't list their bots, so add each with its id, name, type and
+  the **countries** it sends to, chosen from a list (several per bot; a country can be on
+  several bots). Then choose which accounts can use it: a searched, paged list of the
+  accounts given the bot, or **Every customer may use it**, a standing switch that
+  includes accounts made later and resellers' customers (accounts given the bot one by
+  one keep it when the switch goes off). Resellers can pass on bots you gave them to
+  their own customers; taking a bot back from a reseller takes it back from its
+  customers. Deleting a bot removes the routes through it.
 - **Default routes**: for each country, the bot that sends there. A default route is used
   by every account that has no route of its own for that country, through bots it is
   allowed to use.
+
+**Replies to a bot several customers share** reach no customer: they are recorded for
+staff under **Callbacks received**. A bot given to exactly one account delivers its
+replies to that account as before. Unsubscribes from such a bot are still applied.
 
 See [RCS](/channels/rcs) for how customers see bots and routes.
 
 ## Who may connect their own
 
 Any customer can connect their own provider account for a channel their product
-includes, with one exception. A reseller can keep a customer on the SMS gateway it sells
-them. The customer then can't connect their own SMS gateway. See
-[Resellers](/operators/resellers#their-own-sms-gateway).
+includes, with one exception. A reseller can keep a customer on what it sells them, per
+channel: its SMS gateway, its WhatsApp number, or the RCS bots it passes on. The customer
+then can't connect their own on that channel. Hosted WhatsApp numbers are outside this
+switch. See [Resellers](/operators/resellers#how-they-send).
 
 ## Switching a channel off for everyone
 

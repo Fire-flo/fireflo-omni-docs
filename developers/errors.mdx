@@ -52,6 +52,29 @@ and it is used instead.
 | 409 | `idempotency_in_progress` | A request with that `Idempotency-Key` is still being answered |
 | 429 | `rate_limited` | Too many requests from this key; wait for `Retry-After` seconds |
 
+## Why a send was refused
+
+When a channel won't take a message for reasons of account, money or consent, the reason
+has one code, the same on SMS, WhatsApp and RCS. It is the `code` on a message's refused
+attempt (see [Messages with failover](/developers/messages-with-failover#how-a-step-hands-over)),
+and the words beside it name the channel and, where it matters, the message type.
+
+| Code | What happened |
+| :--- | :--- |
+| `no_units` | An account below a reseller has no units of the message's type left. The words name the type and who gives the units. |
+| `reseller_paused` | The reseller's money for the channel has run out, or can't cover this send now. Sends below it wait until it is topped up. |
+| `insufficient_balance` | An account that pays in money can't cover the send. |
+| `not_in_plan` | The account's plan doesn't include the channel. |
+| `awaiting_approval` | The account signed up and isn't approved yet. |
+| `suspended` | The account, or a reseller above it, is suspended. |
+| `unsubscribed` | The person unsubscribed from this channel in their messaging app, or from the number it would come from. |
+
+<Warning>
+From OMNI 1.11.0, an account below a reseller that has no units gets `no_units`. It used
+to get `insufficient_balance`. If your program matches on the old code for that case,
+match on `no_units` too.
+</Warning>
+
 Some sending endpoints add codes of their own — for example `no_channel` when a message
 has nowhere to go. Each [API reference](/api-reference/overview) page lists the codes it
 can return.

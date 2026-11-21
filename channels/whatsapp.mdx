@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp"
-description: "How to connect WhatsApp — on a number FireFlo hosts or your own WhatsApp Business Account — and how conversations, the 24-hour window, media, buttons and reactions work."
+description: "How to connect WhatsApp — on a hosted or shared number or your own WhatsApp Business Account — set up your numbers, and how conversations, the 24-hour window, media, buttons and reactions work."
 ---
 
 WhatsApp is OMNI's two-way channel. People write to you and you answer in the
@@ -16,25 +16,37 @@ Open **WhatsApp → Settings**. Under **How you connect**, choose one of two:
 
 <Tabs>
   <Tab title="Without WABA">
-    FireFlo hosts a WhatsApp number for you. There is no Meta setup, and replies come to
-    your Inbox.
+    You send from a number your provider gives you. There is no Meta setup.
 
-    Until your own number is ready, you send from **FireFlo's shared number**. FireFlo
-    sets up a number of your own — ask support@fireflo.au. Once it is ready, Settings
-    shows your number, **hosted by FireFlo**, with nothing more to set up.
+    - **A hosted number**: a number of your own, kept in your provider's WhatsApp
+      Business Account. Settings shows it, **hosted by FireFlo**, with nothing more to
+      set up. Replies come to your Inbox.
+    - **A shared number**: one of the provider's numbers, shared by several customers.
+      Staff, or your reseller, choose which one you send from. **A shared number is
+      send-only**: people's replies don't reach your Inbox, and its messages open no
+      Inbox conversation. Follow them in the message log. If you need replies, connect
+      your own number or ask for a hosted one.
 
-    On a hosted number you see and use only the templates your account submitted.
+    On a hosted number you see and use only the templates your account submitted. On a
+    shared number you also see the **Common** templates made for everyone: they can be
+    sent, not edited or deleted.
   </Tab>
   <Tab title="With my own WABA">
-    Your number, in your own Meta Business account and app. You need, from Meta:
+    Your number, in your own Meta Business account. There are two ways in:
 
-    - the **Phone number ID** (WhatsApp Manager → Phone numbers);
-    - the **WhatsApp Business Account ID**;
-    - an **Access token** — a permanent system-user token;
-    - the **App secret** (App settings → Basic), which proves each call comes from your
-      app.
+    - **Connect with Facebook**: sign in to Meta in a popup and pick your WhatsApp
+      Business account. No IDs or tokens to copy. It is always shown; when your provider
+      hasn't made it available yet, it says so.
+    - **Enter the details yourself**, from your own Meta app:
+      - the **Phone number ID** (WhatsApp Manager → Phone numbers);
+      - the **WhatsApp Business Account ID**;
+      - an **Access token**, a permanent system-user token;
+      - the **App secret** (App settings → Basic), which proves each call comes from your
+        app;
+      - optionally **Messages per second** (see [Send rate](#send-rate)).
 
-    **Save and test** checks them with Meta straight away.
+    **Save and test** checks them with Meta straight away. Messages on your own account
+    are billed to you by Meta; they use no OMNI units and no money from your wallet.
   </Tab>
 </Tabs>
 
@@ -42,39 +54,56 @@ Open **WhatsApp → Settings**. Under **How you connect**, choose one of two:
   <img src="/images/channels/whatsapp-settings.png" alt="The WhatsApp settings page" />
 </Frame>
 
-### Finishing your own WABA
+If you are a reseller's customer, the page also says who bills you, and your reseller
+decides whether you may connect your own account; if not, that choice is hidden.
 
-With your own WABA, two more sections appear in Settings.
+### Callback URL for your Meta app
 
-<Steps>
-  <Step title="Callback URL for your Meta app">
-    In Meta for Developers, open your app → WhatsApp → Configuration. Paste the
-    **Callback URL** and **Verify token** shown in OMNI, then click Verify and save. Under
-    Webhook fields, subscribe to `messages`. The section turns green as soon as Meta's
-    first call arrives.
-  </Step>
-  <Step title="Number and webhooks">
-    OMNI checks the number with Meta. If the number isn't registered yet, enter its
-    six-digit **Two-step PIN** (set in Business Manager) to register it. If webhooks
-    aren't subscribed, choose **Subscribe to webhooks** — inbound messages then reach
-    OMNI.
-  </Step>
-</Steps>
+With your own Meta app, paste the **Callback URL** and **Verify token** shown in OMNI
+into Meta for Developers (your app → WhatsApp → Configuration), then click Verify and
+save. Under Webhook fields, subscribe to `messages`. The section turns green as soon as
+Meta's first call arrives. If you make a new verify token, paste it into Meta again.
 
-If you make a new verify token, paste it into Meta again.
+### Numbers
+
+**Numbers** lists every number in your WhatsApp Business Account. A line at the top says
+whether the account's webhooks are subscribed and where Meta sends them, with
+**Subscribe** when they aren't: without it Meta sends no replies and no delivery reports.
+Each number shows its display name and its name review, its registration, its quality and
+daily limit, and calls. The number OMNI sends from is marked **In use**.
+
+On a hosted number you see that number; on a shared number you see it read-only.
+
+**Set up** on a row opens the number beside the list, in four tabs:
+
+| Tab | What you do there |
+| :--- | :--- |
+| **Use** | On your own WABA, **Use this number** makes it the number messages, broadcasts and replies go out from. Also the number's own **Messages per second**. |
+| **Registration** | Register the number once before it can send, with the six-digit two-step PIN set on it. |
+| **Profile** | Request a new display name (Meta reviews it; once approved the number is registered again), and change the profile picture and the About line. |
+| **Calling (SIP)** | Voice calls over SIP. See below. |
+
+**Webhooks** on a row opens what Meta sent for that number: messages, statuses, calls,
+and template and account notices, with filters by kind, result and day, a search, and
+what Meta sent when you open a row.
 
 ### Voice calls over SIP
 
-On your own WABA, Settings also shows **Voice calls over SIP**: the WhatsApp calling
-settings Meta holds for your number, read live. It shows whether calling and SIP are on,
-the server Meta calls in to, and the SIP credentials your phone system needs (the
-password only when you choose **Show password**; OMNI stores none of it). **Copy guide**
-gives the whole setup as text for whoever runs your phone system. You can switch the key
-exchange between Meta's default and SDES — SDES is the fix when calls connect with no
-audio — or disconnect, so Meta stops sending calls to your SIP server.
+In a number's **Calling (SIP)** tab: enter your SIP server's host name and port, see what
+to enter on your PBX, show the SIP password (read from Meta when you ask, never stored in
+OMNI) or reset it, choose the media encryption (SDES, which most PBXs need, or DTLS), and
+turn SIP off so Meta stops sending calls to your server. **Copy set-up guide** gives the
+values as text for whoever runs your phone system. It works on hosted numbers too. Meta
+requires a daily messaging limit of 2,000 or more before calling can be switched on.
 
-This section isn't shown on a hosted or shared number. It is separate from
-[Voice](/channels/voice).
+This is separate from [Voice](/channels/voice).
+
+### Send rate
+
+**Messages per second** caps how fast your numbers send: on the connection, and, to
+override it, on a number. The default is 500 per sending number; 0 means no limit. When
+Meta answers that a number is sending too fast, OMNI slows that number down instead of
+failing the messages.
 
 ## Conversations and the 24-hour window
 
@@ -88,22 +117,32 @@ reply box then points you to **Send WhatsApp** to send a template. See
 
 Inside the window, the Inbox can send:
 
-- **Text**, including saved quick replies.
-- **Media** — an image, video, audio file or document, up to 16 MB, with a caption.
-- **Reply buttons** — a question with up to three buttons of up to 20 characters each.
-  The person's tap comes back as their answer.
-- **Reactions** to the person's messages.
+- **Text**, including saved quick replies, and a **reply that quotes** one of the
+  person's messages.
+- **Media**: images up to 5 MB, video and audio up to 16 MB, documents up to 100 MB,
+  with their file name and a caption.
+- **Reply buttons** (up to three, of up to 20 characters each) and **list menus**. The
+  person's tap comes back as their answer.
+- **Reactions** to the person's messages, with eight emoji. Press one again to take it
+  back.
+- **Products**, with the [Catalogue](/batteries/catalogue) battery.
 
-When you open a thread, the person's messages are marked as read on their phone.
+A **template** can be sent from inside the conversation at any time. When the window is
+closed, the reply box becomes a template picker with a preview; the time left in an open
+window is shown. Attachments and list menus outside the window are refused with a plain
+message.
 
-People can send you text, media, button taps and reactions; all of it lands in their
-WhatsApp thread.
+Your messages show **sent, delivered and read ticks**. A failed one shows Meta's reason in
+plain words. When you open a thread, the person's messages are marked as read on their
+phone.
 
-<Note>
-  WhatsApp also supports **list menus** — up to ten rows across up to ten sections — and
-  **product cards**. OMNI uses them where a battery needs them, such as Calendar's list of
-  free times and Catalogue's products.
-</Note>
+People can send you text, media, locations, contact cards, button taps, answers to
+WhatsApp forms, orders and reactions. A reaction sits on the message it reacts to; it is
+not a new unread message and doesn't start an AI agent or workflow. A chat that started
+from an ad shows a banner saying so.
+
+On a send-only shared number there is no Inbox thread, and the Inbox doesn't offer
+WhatsApp under **Reply via**.
 
 ## Send WhatsApp
 
@@ -117,12 +156,18 @@ WhatsApp thread.
     and runs as a [broadcast](/using/broadcasts).
   </Step>
   <Step title="Template">
-    Choose an approved template and fill in its blanks. The **From** line shows your
-    WhatsApp Business number.
+    Choose an approved template and fill in its blanks. The **From** line shows the
+    number it goes from. For a template with an image, video or PDF header, choose the
+    file to go with it; such a send goes to up to 20 people at once (broadcasts don't
+    take these templates yet).
   </Step>
-  <Step title="Send now or later">
-    Under **More options**, **Send later** schedules it; until then you can cancel it or
-    send it early. People who opted out are left out.
+  <Step title="Check the cost and send">
+    Beside **Send**, the page shows what the send will cost before you confirm: the
+    amount and whether it comes from your WhatsApp pocket or your wallet; for a
+    reseller's customer, the units it uses and how many are left; on your own WhatsApp
+    account, **Billed by your provider**. Type names are the ones on your price list. Under
+    **More options**, **Send later** schedules it; until then you can cancel it or send
+    it early. People who opted out are left out.
   </Step>
 </Steps>
 
@@ -153,7 +198,13 @@ outbound **Conversations**; **Agent load** (open threads by assignee, right now)
 
 **STOP** stops a person on every channel; do-not-contact and quiet hours are always
 honoured. With the [Customer data](/batteries/customer-data) battery, people can stop
-WhatsApp alone, or WhatsApp marketing alone.
+WhatsApp alone, or WhatsApp marketing alone. A **marketing** template is checked against
+a marketing stop wherever it is sent from, the Inbox and Send WhatsApp included.
+
+**On a shared number**, a STOP text, or a press of one of the number's anti-spam buttons
+(such as "Stop promotions"), puts the person on that number's unsubscribe list: later
+messages to them from that number are refused and not charged. A person gets one STOP or
+START confirmation from a shared number, however many customers send from it.
 
 ## What batteries add on WhatsApp
 

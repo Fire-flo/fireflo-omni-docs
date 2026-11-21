@@ -77,12 +77,20 @@ current prices. Units are read-only here.
 
 ## When something runs out
 
-- **A customer has no units** of a kind: its sends of that kind are refused, and a broadcast
-  pauses until units arrive.
+- **A customer has no units** of a kind: its sends of that kind are refused with
+  `no_units`, and a broadcast pauses until units arrive, on SMS, WhatsApp and RCS alike.
+- **A kind has no price** for the reseller: it needs no units and is free below the
+  reseller.
 - **The reseller's money runs out** on a channel: sends on that channel pause for every
   account below it, whatever units they hold, and carry on when money arrives.
 - **A price changes**: units never change. Only what each later message costs the
   reseller does.
+- **The reseller's own WhatsApp number** is billed to the reseller by Meta. OMNI takes
+  no money for it, so an empty wallet never pauses those sends.
+
+**Moving a customer to another reseller** (staff) returns its unused units to the
+reseller that gave them, and drops the old reseller's shared WhatsApp number and the RCS
+bots it passed on.
 
 ## SMS below a reseller
 
@@ -137,23 +145,41 @@ From its **Customers** page, a reseller can:
   wallet can't cover a charge, that customer is paused until it can, and a top-up tries
   again at once.
 - **Narrow where it sends**, choosing allowed countries from the reseller's own.
-- **Decide about SMS** (see below).
+- **Decide how they send** on each channel (see below), and **pass on RCS bots** you gave
+  the reseller to its customers.
 - **Suspend** a customer, and let them back in.
 
 The customer runs its own team. The reseller can see who can sign in, but can't change
 them.
 
-### Their own SMS gateway
+### How they send
 
-When it sets a customer up, and later on that customer's page, a reseller decides whether
-the customer **May connect their own SMS gateway**. Turned off, the customer stays on the
-SMS connection the reseller provides. Where the reseller's SMS runs on your connection,
-the choice isn't offered: the customer gets a login under the reseller's gateway account.
-Other channels aren't affected.
+On each customer's page, **How they send** has a row for SMS, WhatsApp and RCS, with
+**May connect their own** beside each:
+
+- **SMS**: when it sets a customer up, and later, a reseller decides whether the customer
+  may connect its own SMS gateway. Where the reseller's SMS runs on your connection, the
+  choice isn't offered: the customer gets a login under the reseller's gateway account.
+- **WhatsApp**: off, the customer sends from the number the reseller gives it. Hosted
+  WhatsApp numbers are outside this switch.
+- **RCS**: off, the customer sends through the bots the reseller passes on.
+
+The switch is checked on every way of connecting. Switching it off while a customer is on
+its own connection moves it back. Every customer may connect its own WhatsApp or RCS until
+its reseller switches that off.
+
+### RCS bots passed on
+
+A reseller can pass on RCS bots you gave it to its own customers, and a sub-reseller can
+pass them further. Taking a bot back from a reseller takes it back from its customers.
+A bot set to **Every customer may use it** has nothing to pass on. See
+[Channel connections](/operators/channel-connections#rcs-providers-bots-and-routes).
 
 ### Suspension
 
 A reseller can suspend one of its customers. Nobody there can sign in until the reseller
-lets them back in, and anything still running stops. Their data, settings and credit are
+lets them back in, and anything still running stops. A suspended account, and every
+account below a suspended reseller, sends nothing on any channel: single sends are
+refused and broadcasts wait. Their data, settings and credit are
 kept. This is the reseller's own switch. It is separate from **Suspend** on the
 customer's page under Platform → Customers, which only staff use.

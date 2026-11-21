@@ -163,8 +163,12 @@ type is switched on. Where trying again can help, the notice has **Set up again*
       was paused because your wallet couldn't cover it. Only you can change these: they
       are charged to your wallet.
     - **Your terms**: a note only you see, and whether they can sign in.
-    - **How they send**: allow or stop their own SMS gateway, and make them a sub-reseller.
-    - **Suspend**: nobody at the customer can sign in until you **let them back in**.
+    - **How they send**: one row for each channel they have (SMS, WhatsApp, RCS),
+      saying what it sends on right now, with **May connect their own** beside it. See
+      [How they send](#how-they-send).
+    - A switch to make them a sub-reseller.
+    - **Suspend**: nobody at the customer can sign in until you **let them back in**,
+      and nothing is sent for it on any channel meanwhile.
   </Tab>
   <Tab title="Units">
     **Their units**, each kind with its status, **Give units**, and **Their unit history**.
@@ -214,11 +218,46 @@ type is switched on. Where trying again can help, the notice has **Set up again*
 Credit you move shows on your [Transactions](/using/billing#transactions) as *Credit
 allocated*, and on theirs as *Credit received*.
 
+## How they send
+
+**How they send**, on a customer's page, has a row for each channel the customer has:
+
+- **SMS**: on the gateway you sell them, or a gateway of their own.
+- **WhatsApp**: the number they send from (yours, or the platform's default number),
+  or their own WhatsApp account. Messages on their own account use no units.
+- **RCS**: the bots they may use, with **Choose bots** or **Change bots**, or their own
+  RCS provider. Messages on their own provider use no units. When a bot is shared by
+  several customers, the row says replies to it are not delivered to them.
+
+**May connect their own** decides whether the customer may bring its own connection for
+that channel. Off, the choice is hidden from them and they send on what you give them.
+Switching it off while they are on their own connection asks first, and moves them back
+to yours. The switch is checked on every way of connecting. Hosted WhatsApp numbers are
+outside it. Every customer may connect its own WhatsApp or RCS until you switch this
+off.
+
+Staff and you also see a **WhatsApp** and an **RCS** block on the customer's page: how
+it connects, the number or bots in use, and its units.
+
+## Pass on RCS bots
+
+Bots FireFlo gave you can be passed on to your own customers. In **RCS → Settings**, open
+a bot under **Your bots**; its **Customers** tab lists the customers that have it, with
+their units left and since when. **Add customers** gives it to more of your customers;
+**Remove** takes it back. A customer that is itself a reseller can pass it on further;
+taking a bot back from it takes it back from its customers too, and you are told how
+many first.
+
+If FireFlo lets every customer use a bot, there is nothing to pass on: the tab says so.
+If FireFlo takes a bot back from you, it is taken back from your customers too.
+
 ## What a customer can and can't do
 
 - A customer runs its own account: its team, contacts, channels and messages.
 - A customer can never do more than you can. Its roles are limited to what your account
   may do, and its allowed countries to yours.
+- A message type that has no price for you needs no units: your customer can send it
+  free of units.
 - A customer sees its units, not your prices, and never your balance. On its SMS
   dashboard, its SMS settings and in its API it sees the units it holds of each SMS type.
 

@@ -88,6 +88,12 @@ as each one arrives.
     of segments, and how many messages that makes for everyone you picked. A preview
     shows the message as it will arrive. Confirm to send.
 
+    Beside **Send**, and on the review, the page shows the **cost** before you confirm:
+    the amount and where it comes from; for a reseller's customer, the units it uses and
+    how many are left; on your own gateway, **Billed by your provider**; for SMS charged
+    at the gateway, **Charged at the gateway when sent** with the gateway balance last
+    read. Type names are the ones on your price list.
+
     A send from a file, a segment or an audience opens a **review** first: how many will
     be sent, how many are skipped and why (with the skipped rows as a CSV), and about how
     many message parts. A row whose value doesn't fit a blank, such as letters in a
@@ -175,6 +181,11 @@ samples. For sending from your own software, most integrations use the
 - When your provider enforces approval, a message from an unapproved sender ID, or one
   that matches no approved template, is refused. See
   [Sender IDs, templates and stamps](/channels/sms-sender-ids-and-stamps).
+- An SMS reply sent from the Inbox stays in the conversation; it doesn't appear in the
+  broadcasts list.
+- For a reseller's customer, an SMS broadcast **pauses** when the customer runs out of
+  units, or the reseller out of credit, and carries on when units arrive. A refusal the
+  gateway reports late still fails that message.
 
 ## What batteries add on SMS
 

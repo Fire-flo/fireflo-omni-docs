@@ -1,6 +1,6 @@
 ---
 title: "RCS"
-description: "How RCS reaches people with rich cards and buttons, how bots and routes by country decide who sends each message, and how to send RCS and read its figures."
+description: "How RCS reaches people with rich cards and buttons, how bots and routes by country decide who sends each message, the providers you can connect, and how to send RCS and read its figures."
 ---
 
 RCS puts rich messages — cards, carousels, pictures and buttons — into the phone's own
@@ -8,17 +8,21 @@ messages app, from a verified business sender called a **bot**. Each message goe
 through the bot that sends to the person's **country**, using a **template** that bot has
 approved.
 
-**The plan must include RCS.** The menu then shows an **RCS** section with Dashboard,
-Send RCS, Templates and Settings.
+**The plan must include RCS**, or staff must have switched it on for your account. This
+holds on every path: Send RCS, broadcasts, the Inbox and the API. The menu then shows an
+**RCS** section with Dashboard, Send RCS, Templates and Settings.
 
 ## How RCS sends
 
 Three things decide whether a message can go to a number:
 
 1. **A route for its country.** A route names the bot that sends to one country. A
-   number in a country with no route is skipped.
-2. **The bot.** Each bot is approved by the provider for some countries ("launched in")
-   and is of one type: **Promotional**, **Transactional** or **OTP**.
+   number in a country with no route is skipped. A number's country is read from the
+   same country list used for prices, so the bot chosen and the price charged always
+   agree.
+2. **The bot.** Each bot is approved by the provider for some countries, chosen from a
+   list (several per bot; a country can be on several bots), and is of one type:
+   **Promotional**, **Transactional** or **OTP**.
 3. **The template's approval on that bot.** Every bot approves templates separately. If
    the routed bot hasn't approved the template yet, that number is skipped, with the
    reason.
@@ -32,18 +36,33 @@ Open **RCS → Settings**. Under **How you connect**, choose one of two:
 
 <Tabs>
   <Tab title="FireFlo's bots">
-    Bots FireFlo runs and routes by country. Nothing to set up. The **Bots** section
-    lists the bots FireFlo shares with you; ask FireFlo to add one.
+    Bots FireFlo runs and routes by country. Nothing to set up. **Your bots** lists the
+    bots you may use, with the countries each sends to and its approved templates; ask
+    FireFlo, or your reseller, to add one.
 
     If Settings says FireFlo hasn't routed a bot for you yet, ask support@fireflo.au.
+
+    A bot that several customers share is **send only**: replies to it reach no
+    customer, so they don't come to your Inbox. Send RCS and the bot's card say so. A
+    bot given to your account alone works as before.
   </Tab>
   <Tab title="My own provider account">
     Your provider login and your own bots. Choose your **provider** and enter the login
     it asks for; **Save and test** checks it. Your provider must allow OMNI's server to
-    connect to your account.
+    connect to your account. Messages on your own account use no OMNI units.
 
-    Then copy the **Callback URL** from Settings and send it to your provider, asking
-    them to set it as the callback for your bots. It carries delivery reports, replies,
+    Two providers are offered:
+
+    - **SmartPing India**: one login, several bots.
+    - **Jio Business Messaging**: one connection is one Assistant. Enter its **Assistant
+      ID** and **Secret key**, and the **sign-in address** and **messaging address** Jio
+      gave you. Put the connection's callback address into Jio's console as the
+      Assistant's webhook. Templates need no approval at Jio and can be used at once:
+      text, rich card and carousel. OMNI's Jio connection has not yet been tried against
+      Jio's live service.
+
+    For SmartPing, copy the **Callback URL** from Settings and send it to SmartPing,
+    asking them to set it as the callback for your bots. It carries delivery reports, replies,
     button taps and template approvals. The section turns green as soon as the provider's
     first call arrives.
 
@@ -52,14 +71,27 @@ Open **RCS → Settings**. Under **How you connect**, choose one of two:
   </Tab>
 </Tabs>
 
+If you are a reseller's customer, the page says who bills you, and your reseller decides
+whether you may connect your own provider account; if not, that choice is hidden.
+
 ### Bots
 
-On your own provider account, **Add bot** under **Bots**:
+On your own provider account, **Add bot** under **Your bots** (on Jio, the connection's
+one Assistant is its bot):
 
-- **Bot id** — from your provider;
-- **Name** — as the bot shows on phones;
-- **Type** — Promotional, Transactional or OTP;
-- **Launched in** — the countries the bot is approved for.
+- **Bot id**, from your provider;
+- **Name**, as the bot shows on phones;
+- **Type**: Promotional, Transactional or OTP;
+- **Countries**: the countries the bot is approved for, chosen from the list.
+
+A bot opens beside the list, with what it sends to, the templates on it, its callbacks
+and its set-up.
+
+### Send rate
+
+A connection can have a **Messages per second** limit, shared by everything that sends
+through it. Jio connections start at 10 a second; SmartPing has no limit unless you set
+one.
 
 ### Routes
 
@@ -77,27 +109,37 @@ RCS sends approved templates only — never typed text. See
 
 ## Send RCS
 
-**RCS → Send RCS** sends one approved template to numbers, contacts, segments or a file.
+**RCS → Send RCS** sends one approved template, laid out like Send WhatsApp.
 
 <Steps>
+  <Step title="To">
+    Type numbers or pick contacts (up to 500), or choose a file (CSV, XLSX or XLS), a
+    segment or, with Customer data, an audience. Each number goes through the bot its
+    country routes to; the page says which bot will send.
+  </Step>
   <Step title="Template">
     Choose a template approved by at least one of your bots.
   </Step>
-  <Step title="To">
-    Enter numbers or pick contacts (up to 500), pick segments, or **Upload a file** (CSV,
-    XLSX or XLS). Each number goes through the bot its country routes to.
-  </Step>
   <Step title="Fill the variables">
-    Give a value for each `{{variable}}` in the template, then send. With a file or a
-    segment in To, a variable can take a field instead, and the send is reviewed first
+    Give a value for each `{{variable}}` in the template. With a file, a segment or an
+    audience in To, a variable can take a field instead, and the send is reviewed first
     and runs as a [broadcast](/using/broadcasts).
+  </Step>
+  <Step title="Check the cost and send">
+    Beside **Send**, the page shows what it will cost: the amount, or for a reseller's
+    customer the units it uses and how many are left, or **Billed by your provider** on
+    your own provider account. **Send later** schedules it.
   </Step>
 </Steps>
 
 For more people, send a [broadcast](/using/broadcasts) on RCS: choose the template and
 fill each variable from a column of your list or with your own text. The preview shows
-the message as the first person will see it, and each row goes from the bot its country
-routes to.
+the message as the first person will see it. **Who sends it** shows, for each country,
+how many people and which bot sends to them, and how many people will be skipped and
+why.
+
+RCS is charged by type, named for what is charged: **Text up to 160 characters**,
+**Long text**, and **Rich card, carousel or media**.
 
 A broadcast on RCS also shows **Button taps**: how many people tapped a button, as a
 share of those sent, and which buttons.
@@ -112,14 +154,19 @@ country picks the bot, and the template must be approved on that bot. When it ca
 the route is tried. Delivery and reads are reported, so a step can wait for either, and
 the message is filed in the person's Inbox thread.
 
-## Replies and taps
+## Replies, taps and the Inbox
 
 - A reply lands in the [Inbox](/using/inbox), in the person's RCS thread, with the
   broadcasts they were sent filed into it.
-- A tap on a **quick reply** button counts as an answer, so it shows in the thread too.
-  Taps on every kind of button are counted for the broadcast's figures.
-- RCS takes no typed replies: in the Inbox, the reply box points you to **Send RCS** to
-  send an approved template instead.
+- A tap on a **quick reply** (suggested reply) button is a reply: an unread message in
+  the Inbox that agents, tickets and workflows see, as a WhatsApp button press is. Taps
+  on every kind of button are counted for the broadcast's figures.
+- The Inbox shows **sent, delivered and read ticks** on RCS messages, failures in words,
+  and places and files the person sends.
+- You can send an approved template from inside the conversation. Typed free-form
+  replies stay off on RCS.
+- Replies to a bot that several customers share reach no customer (see
+  [How you connect](#how-you-connect)).
 
 ## The RCS dashboard
 
@@ -133,6 +180,10 @@ and replies; and the **Most tapped buttons**.
 **STOP** stops a person on every channel; do-not-contact and quiet hours are always
 honoured. With the [Customer data](/batteries/customer-data) battery, people can stop
 RCS alone, or RCS marketing alone.
+
+When a person unsubscribes in their messaging app and the provider tells OMNI, that
+stops **RCS only**, not SMS or WhatsApp. A later subscribe from them lifts it.
+Unsubscribes from a shared bot are applied too.
 
 ## What batteries add on RCS
 

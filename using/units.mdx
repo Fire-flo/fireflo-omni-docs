@@ -60,8 +60,12 @@ A unit works for any country the account is [allowed to send to](/using/billing#
 ## When something runs out
 
 - **No units of a kind:** that account's sends of that kind are refused, with the units
-  held and needed. A broadcast pauses and carries on by itself when units arrive. Other
-  kinds carry on.
+  held and needed, and words that name the type and who gives the units, such as *No
+  RCS Rich card, carousel or media units left. Ask Northwind for more.* The refusal code
+  is `no_units` on every channel. A broadcast pauses and carries on by itself when units
+  arrive, on SMS too. Other kinds carry on.
+- **A kind with no price:** a message type that has no price for the reseller needs no
+  units and is free below the reseller.
 - **The reseller's money runs out:** sends on that channel pause for every account below
   it, whatever units they hold. They carry on when money arrives.
 - **The reseller's money no longer covers the units given out:** its Customers page warns
