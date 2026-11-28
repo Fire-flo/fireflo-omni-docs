@@ -35,7 +35,7 @@ when a page shows a screenshot that isn't there.
 | Get started, Using OMNI, Channels, Batteries, For operators | The product's behaviour, read from the code and checked in the running panel |
 | Developers and the hand-written API reference | The API's code, and requests run against a development API |
 | API reference → Try it | `api-reference/openapi.json`, the API's published description, saved as JSON |
-| Screenshots | `scripts/capture-screenshots.mjs`, on demo data |
+| Screenshots | `images/shots/`: the website's checked light and dark screenshots, copied under the same names; the older `images/<section>/*.png` from `scripts/capture-screenshots.mjs` |
 
 **The code is authoritative for every fact.** Pages carry no provenance — the site is
 public — so when something looks wrong, start from the product, then this repo's history.
@@ -49,7 +49,13 @@ node scripts/refresh-openapi.mjs            # reads http://localhost:8200/v1/ope
 node scripts/check.mjs                       # then write a page for any new operation
 ```
 
-### Recapturing screenshots
+### Screenshots
+
+The light and dark pairs in `images/shots/` are copied from the website's screenshot set, under the
+same names, with the website's checked alt text. Copy only what a page uses. `node scripts/check.mjs`
+fails when a pair is missing its other half or an image has no alt text.
+
+The older single pictures were made by the capture script below:
 
 On a development panel and API, with the demo data loaded (`manage.py seed_dev` on the
 API — development databases only):

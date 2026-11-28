@@ -110,6 +110,17 @@ for (const [file, text] of Object.entries(texts)) {
   for (const found of text.matchAll(/src="(\/images\/[^"]+)"/g)) {
     if (!existsSync(join(ROOT, found[1]))) problems.push(`${file}: ${found[1]} is missing`);
   }
+  for (const found of text.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\balt="[^"]+"/.test(found[0])) problems.push(`${file}: an image with no alt text (${found[0].slice(0, 80)})`);
+  }
+  // A screenshot from images/shots/ comes as a pair: the light picture, then the dark one.
+  for (const found of text.matchAll(/src="\/images\/shots\/([^"]+)-(light|dark)\.webp"/g)) {
+    const other = found[2] === "light" ? "dark" : "light";
+    const className = found[2] === "light" ? "block dark:hidden" : "hidden dark:block";
+    if (!text.includes(`src="/images/shots/${found[1]}-${other}.webp"`)) problems.push(`${file}: ${found[1]} has no ${other} picture`);
+    const tag = text.slice(text.lastIndexOf("<img", found.index), text.indexOf(">", found.index) + 1);
+    if (!tag.includes(`className="${className}"`)) problems.push(`${file}: ${found[1]}-${found[2]} needs className="${className}"`);
+  }
 }
 
 if (problems.length) {
