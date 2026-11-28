@@ -5,11 +5,12 @@ description: "What the Modules page shows about the channels, batteries and OMNI
 
 OMNI is built from **modules**:
 
-- **Channels** carry messages and calls: SMS, WhatsApp, RCS and Voice.
-- **Batteries** add what the panel can do beyond messaging: AI Agents, Calendar,
+- **Channels** carry messages and calls: SMS, WhatsApp, RCS, Email and Voice.
+- **Batteries** add what the panel can do beyond messaging, such as AI Agents, Calendar,
   Catalogue, Customer data, Pipelines and Tickets.
-- **Pluggable modules** sit in front of everything else. The **OMNI API** is one. They
-  are optional: without them, every channel and battery works as before.
+- **Plugins and platform modules** sit around everything else: the **OMNI API**,
+  Analytics and Archive, and the platform modules **Team**, **Social** and **Queues**.
+  They are optional: without them, every channel and battery works as before.
 
 **Platform → Modules** shows which of these your deployment carries, at what version, and
 how many accounts use each. It is the page to open when something seems to be missing.
@@ -31,7 +32,8 @@ Three things must all be true:
    [override](/operators/customers#modules). A channel also needs a connection, shared or
    their own.
 
-A module with no plan feature is on for everyone it reaches.
+A module with no plan feature (such as Team, Archive and Analytics) is on wherever it is
+loaded. It has **no switch** on this page: its panel says how to stop loading it instead.
 
 ## Turning a module on for customers
 
@@ -55,20 +57,45 @@ Each issue is spelled out above the list:
 | **Is missing something it needs** | It depends on another module that isn't loaded at a version it accepts. |
 | **Is switched on and nobody has it** | No account's plan includes it. Not a fault, but worth knowing. |
 
-Each module's row shows its badges (**Not loaded**, **Version mismatch**, **Off for
-everyone**), what it depends on, its version, and how many accounts use it. For a
-channel, that's accounts that have it configured. For anything else, it's accounts whose
-plan includes it.
+Find a module by name, or narrow the list to **Has a problem**, **Not used** or **Off or
+not loaded**. Each module's row shows what turns it on (a plan feature), what it
+**needs**, how many accounts use it, and its **state**. For a channel, the count is
+accounts that have it configured. For anything else, it's accounts whose plan includes
+it.
+
+| State | What it means |
+| :--- | :--- |
+| **On** | Loaded and working. |
+| **Limited** | Working, with something paused because a module it works better with is off. |
+| **Off** | Switched off, or off because a module it needs is off. |
+| **Held** | Can't run: what it needs is missing at start-up, or its versions don't fit. The other modules keep running. |
+
+## Modules that need each other
+
+A module says what it needs and what it works less well without. The **Versions and
+needs** tab of a module's panel shows them.
+
+- **Switching a module off asks first** when other modules need it, lists them, and
+  switches them off with it.
+- **Editing a product** so that its customers lose a module asks in the same way.
+- **A module whose need is missing when the server starts is held**, and the others keep
+  running.
 
 ## Switching a module off for everyone
 
+<Frame caption="One module's panel: who has it, and Switch off for everyone.">
+  <img className="block dark:hidden" src="/images/shots/operators-modules--module-light.webp" alt="One module's panel: how many accounts use it, and Switch off for everyone." />
+  <img className="hidden dark:block" src="/images/shots/operators-modules--module-dark.webp" alt="One module's panel: how many accounts use it, and Switch off for everyone." />
+</Frame>
+
 <Steps>
   <Step title="Open the module">
-    Select **Manage** on its row.
+    Select **Manage** on its row. Its panel opens beside the list, with the tabs **For
+    every account**, **Its data** and **Versions and needs**.
   </Step>
   <Step title="Switch it off">
     Under **For every account**, select **Switch off for everyone**. The page tells you
-    how many accounts have it.
+    how many accounts have it, and which other modules go off with it.
   </Step>
 </Steps>
 

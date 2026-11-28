@@ -1,18 +1,21 @@
 ---
 title: "Channel connections"
-description: "How to set up the shared connection customers send through when they don't bring their own, test it, host and share WhatsApp numbers, run RCS providers, bots and routes, and switch a channel off for everyone."
+description: "How to set up the shared connection customers send through when they don't bring their own, follow every customer's traffic on a channel, host and share WhatsApp numbers, run RCS providers and bots, offer Email, and switch a channel off for everyone."
 ---
 
 Every channel can connect a customer in one of two ways: through **your shared
 connection**, or through **their own** provider account. **Platform → Channels** is
-where you set up the shared connection for each channel. It also holds the switch that
-turns a channel on or off for every account.
+where you set up the shared connection for each channel and follow the traffic on it. It
+also holds the switch that turns a channel on or off for every account.
+
+Each channel has a tab, with its icon, and **All channels** covers them together. Each
+channel shows its top three countries over the last 24 hours.
 
 <Frame caption="Platform → Channels: each channel down the side, with how its shared connection stands.">
   <img src="/images/operators/channels.png" alt="The Platform Channels page, listing SMS, WhatsApp, RCS and Voice with status badges, and the chosen channel's setup form." />
 </Frame>
 
-The list shows each channel with a badge:
+Each channel shows a badge:
 
 | Badge | Meaning |
 | :--- | :--- |
@@ -24,6 +27,27 @@ The list shows each channel with a badge:
 | **Not working** | The last test failed. The page shows the error. |
 
 For RCS, the badge counts your provider connections instead.
+
+## A channel's views
+
+Each channel, and **All channels**, has four views:
+
+| View | What it shows |
+| :--- | :--- |
+| **Set-up** | The connection and its settings, as described below. |
+| **Charts** | Sent, delivered, failed, awaiting a receipt and customers sending; messages per hour by outcome, connection or customer; traffic by connection; why messages failed, with the code; the top customers and top countries. |
+| **Broadcasts** | Every customer's broadcasts on the channel. |
+| **Delivery report** | Every message on the channel. A row opens what was sent and each status with its time, the error code and the charge. |
+
+**Broadcasts** and **Delivery report** show every customer's messages in full, so they
+need the **Traffic** area of a staff login's [Team level](/operators/team#levels) (Owner,
+Admin and Support). Downloads take up to 5,000 broadcasts or 50,000 messages, one large
+download at a time per login. Each download and each opened message is written to
+[Activity](/operators/team#activity).
+
+Every table on these pages has a search box, quick buttons with counts, and pages of 25,
+50 or 100 rows. Where a form asks for **One customer**, type to find it: the search
+covers every customer.
 
 ## Who uses the shared connection
 
@@ -39,7 +63,7 @@ connection have nothing to send through on that channel.
 
 <Steps>
   <Step title="Open the channel">
-    Select the channel in the list.
+    Open the channel's tab, on its **Set-up** view.
   </Step>
   <Step title="Fill in the connection">
     <Tabs>
@@ -93,6 +117,12 @@ A connection opens in a panel beside the list, in tabs: **Connection**, **Messag
 types**, **Customers** and, on a gateway with account tags, **Tags** for an SMS gateway;
 **Connection**, **Shared numbers** and **Webhooks check** for WhatsApp. Save, Save and
 test and Cancel sit at the foot of the panel.
+
+**SMS message types and their consent check.** On an SMS gateway's **Message types**
+tab, each type has a **Consent check**: **Transactional** or **Marketing**. An SMS sent
+from the Inbox with a Marketing type is refused for a person who stopped SMS offers. A
+type with nothing set follows its name: "promo" or "marketing" in its name or label means
+Marketing. The choice is kept when the list is loaded from the gateway again.
 
 **SMS pace.** An SMS gateway connection has **Messages per second**: OMNI's own pace for
 the whole gateway, across every broadcast and send, however OMNI talks to it. Empty or 0
@@ -184,7 +214,8 @@ the tag screens don't appear and nothing else changes.
 
 ## RCS: providers, bots and routes
 
-RCS has a page of its own:
+RCS has a page of its own. Its list shows who each connection is for (a customer, or
+shared) and its health.
 
 - **Connections**: your logins at RCS providers, **SmartPing India** or **Jio Business
   Messaging**. Select **Add connection**, choose the **Provider**, give it a **Name**,
@@ -198,7 +229,7 @@ RCS has a page of its own:
   ID** and **Secret key**, the **sign-in address** and **messaging address** Jio gave
   you, the Assistant's name and category, and its countries. Register the connection's
   callback address in Jio's console as the Assistant's webhook. Templates need no
-  approval at Jio. Not yet tried against Jio's live service.
+  approval at Jio.
 - **Bots**: providers don't list their bots, so add each with its id, name, type and
   the **countries** it sends to, chosen from a list (several per bot; a country can be on
   several bots). Then choose which accounts can use it: a searched, paged list of the
@@ -211,11 +242,56 @@ RCS has a page of its own:
   by every account that has no route of its own for that country, through bots it is
   allowed to use.
 
+Routes a customer made before keep working; staff change them from Platform. A customer
+who sends through your bots doesn't see or edit routes.
+
 **Replies to a bot several customers share** reach no customer: they are recorded for
 staff under **Callbacks received**. A bot given to exactly one account delivers its
 replies to that account as before. Unsubscribes from such a bot are still applied.
 
-See [RCS](/channels/rcs) for how customers see bots and routes.
+**Hourly sign-in check.** Each active connection signs in to its provider once an hour;
+no message is sent. After two failures in a row, staff who see Channels get a notice in
+the panel.
+
+### A bot for one customer
+
+A bot can be set up for one customer alone: **Add connection → For one customer**, or
+**Set up a bot** under RCS on the [customer's page](/operators/customers#rcs-bot-for-this-customer).
+Three steps: the provider login, a test, then the bot.
+
+Save it as **Being set up** to show the bot to the customer while nothing is sent
+through it yet.
+
+- A bot set up for one customer can't be given to another, so its replies always reach
+  that customer's Inbox. It is charged like any of your bots.
+- A country with no route goes to the customer's bot that covers it.
+- The customer sees, on **Channels → RCS**, the bots and their health only: connected to
+  the provider, delivery reports arriving, the last message sent, whether replies reach
+  the Inbox, and whether the provider slowed sending. No login, callback log or set-up.
+- For RCS, **May connect their own** is off for a customer unless it was switched on. A
+  customer already on its own provider login keeps it.
+
+See [RCS](/channels/rcs) for how customers see bots.
+
+## Email
+
+**Platform → Channels → Email** is the staff side of the [Email](/channels/email) channel:
+
+- **Connections**: Amazon SES or any SMTP server, as your own service that customers can
+  send through. A customer may bring its own where you allow it.
+- **Identities**: sending domains or single addresses, with the DNS records to add and
+  their state. A platform identity can be offered to everyone, or to chosen customers
+  under **Who may use it** (each found by typing).
+- **Suppression**: addresses and whole domains that are never sent to, for the platform
+  and for each account. Bounces, spam reports and unsubscribes are added by themselves.
+- **Events** and **Health**: what happened to the emails sent, and bounce and spam
+  rates per identity. Above the limits, a warning comes first, then marketing email is
+  paused by itself.
+
+**Set up Email for this customer** lets staff set up Email for one customer.
+
+Email for customers is separate from [System email](/operators/domains-and-email#system-email),
+which sends the platform's own sign-in links, invitations and notices.
 
 ## Who may connect their own
 

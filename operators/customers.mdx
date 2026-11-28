@@ -31,7 +31,19 @@ customer's wallet from its page.
 
 ## The list
 
-The chips along the top filter by status and show how many accounts are in each:
+**Figures** at the top count the customers (and how many are resellers or under one),
+new ones this month, messages sent in the last 30 days, money held in wallets and
+pockets, plans paid this month, and the accounts with **No account manager** (**Show
+them** lists them). **Hide** folds the figures to one slim line; **Show figures** opens
+them again. The choice is remembered on this browser.
+
+**Needs action** has a card each for **Pending approval**, **Payment due**, **Low
+balance**, **Trial ending in 7 days** and **Suspended**, with how many accounts are in
+it. Select a card to list them.
+
+Above the table, chips filter by status (**All**, **Trial**, **Active**,
+**Complimentary**) and by kind (**Everyone**, **Direct**, **Resellers**, **Under a
+reseller**). What each status means:
 
 | Status | What it means |
 | :--- | :--- |
@@ -42,23 +54,50 @@ The chips along the top filter by status and show how many accounts are in each:
 | **Suspended** | Switched off by staff. Nobody there can sign in. |
 | **Resellers** | Accounts that resell OMNI to customers of their own. |
 
-Each row shows the **Company** with its owner's email and how many people it has (for a
-reseller, how many customers). It also shows who it is **Under** (FireFlo, or the
-reseller it belongs to), its **Product**, **Status**, wallet **Balance**, messages
-**Sent** in the last 30 days, and when it **Joined**.
+Each row shows the **Company** with its owner's email and how many people it has, and
+who it is under (FireFlo, or the reseller it belongs to). It also shows its **Product and
+plan**, its **Account manager**, its **State**, wallet **Balance** (with what is in
+pockets), messages **Sent** in the last 30 days, and when it **Joined**.
 
 Search by company name or email. You can also narrow the list by the date the account
-joined, by product, to one reseller's customers, or, with FireFlo gateway 0.17.0, by
-**gateway tag** (the tags accounts have now; see
+joined, by product, to one reseller's customers, by **account manager** (or **No
+account manager**), or, with FireFlo gateway 0.17.0, by **gateway tag** (the tags
+accounts have now; see
 [Gateway account tags](/operators/channel-connections#gateway-account-tags)). Sort by name, balance, messages sent
-or joining date.
+or joining date. **Export** downloads the list as it is filtered; **Clear filters**
+starts again.
+
+Once the filter cards scroll out of view, the filters you chose stay under the top bar as
+a row of chips.
+
+**Set an account manager for several accounts:** tick them, choose **Set account
+manager**, pick a Team user, then **Apply**. See [Team](/operators/team#account-managers).
+A staff login limited to the accounts it manages sees **Showing only your accounts**.
 
 ## A customer's page
 
-The top of the page shows the company, its status, its owner's email and the
-**Suspend** button. The tabs below hold everything else.
+<Frame caption="A customer's page: figures, the account manager, and the tabs that hold the rest.">
+  <img className="block dark:hidden" src="/images/shots/operators-customers--customer-light.webp" alt="One customer's page for the operator: its product, trial and balance, and its account manager." />
+  <img className="hidden dark:block" src="/images/shots/operators-customers--customer-dark.webp" alt="One customer's page for the operator: its product, trial and balance, and its account manager." />
+</Frame>
+
+The top of the page shows the company, its status, its owner's email, and the
+**Activity** and **Suspend** buttons. **Activity** lists what your people did on this
+account (see [Team](/operators/team#activity)).
+
+Under it is the **Account manager** line: the Team user who looks after this account,
+with **Set** to choose one. Until someone is set, the account is seen only by Team users
+with **Allow all customers and resellers**.
+
+The tabs below hold everything else: **Overview**, **Users**, **Modules**, **Billing**,
+**Usage** and **Broadcasts**, and for a reseller **Customers** and **Reseller**.
 
 ### Overview
+
+Figures across the top: the **Wallet** (and what is in pockets), messages **Sent** in the
+last 30 days, the **Subscription**, how many **Channels** are on, and **Users**. Under
+them, **Needs attention** lists anything that needs staff, and at the foot the latest
+broadcasts and the latest activity.
 
 **Account** shows the company, owner, time zone, who it is under, whether it is a
 reseller, its number of people and when it joined. Select **Edit** to change:
@@ -82,10 +121,43 @@ the account is paid until. From here you can:
 - **Extend the trial.** Enter 1 to 365 days and select **Extend**. The days are added
   to the trial's current end, or to today if the trial has already ended.
 
-### Team
+### Sending
+
+**Sending**, on the Overview, shows what the account sent in the last 30 days, **Where it
+sends** (its countries, each opening the Usage tab for that country), and where it may
+send.
+
+**Allowed countries**: where this account may send, on every channel. Choose **All
+countries**, or **Only these countries** and type each country or its code. For a
+reseller's customer, you can choose only from the countries its reseller may send to.
+Narrowing a reseller's list narrows its customers' lists to fit.
+
+A message to a number in any other country is refused before it is sent, on every
+channel, and isn't charged. A broadcast lists the rows it left out, by country. The
+account sees the list, read-only, under **Settings**.
+
+For SMS, a change waits to apply on the gateway like a price change: the account's gateway
+prices then cover its allowed countries only.
+
+<Note>
+  SMS an account sends straight to the gateway over its own SMPP login, not through OMNI,
+  is not checked against this list by OMNI. The gateway refuses it only when it is set to
+  refuse messages no rate prices and has no default rate covering those countries. See
+  [Pricing](/operators/pricing#allowed-countries-and-sms-sent-straight-to-the-gateway).
+</Note>
+
+A country switched off in the [country directory](/operators/countries) is closed to every
+account, whatever its list says.
+
+**Speed limit · SMS**, for an account below a reseller: messages a second it may send
+over SMPP and through OMNI and the HTTP API. Each field has one short line and an info
+button. For staff the button sets out the **Gateway key**, the **Scope**, **What it
+limits**, the **Precedence** and what happens **Over the limit**.
+
+### Users
 
 Everyone who can sign in, with their roles, when they last signed in, and whether they
-are active or still have an invitation pending. The customer runs their own team. This
+are active or still have an invitation pending. The customer manages its own users. This
 tab is for reading.
 
 ### Customers (resellers only)
@@ -141,6 +213,13 @@ doesn't change the product.
 
 To undo an override, select **Follow the plan**. The account goes back to whatever its
 product says. A withdrawn module can't be switched on for one customer.
+
+#### RCS bot for this customer
+
+Under **RCS**, **Set up a bot** sets up an RCS bot for this customer alone, in three
+steps: the provider login, a test, then the bot. It can be saved as **Being set up**,
+which shows the bot to the customer but sends nothing through it. See
+[RCS: a bot for one customer](/operators/channel-connections#a-bot-for-one-customer).
 
 #### How they send
 
@@ -254,38 +333,16 @@ top-level reseller, so there is no balance to adjust and no payment to record on
 Its units come from its reseller; the whole tree is on the top-level reseller's
 [Reseller tab](/operators/resellers#the-reseller-tab).
 
-### Sending
-
-**Allowed countries**: where this account may send, on every channel. Choose **All
-countries**, or **Only these countries** and type each country or its code. For a
-reseller's customer, you can choose only from the countries its reseller may send to.
-Narrowing a reseller's list narrows its customers' lists to fit.
-
-A message to a number in any other country is refused before it is sent, on every
-channel, and isn't charged. A broadcast lists the rows it left out, by country. The
-account sees the list, read-only, under **Settings**.
-
-For SMS, a change waits to apply on the gateway like a price change: the account's gateway
-prices then cover its allowed countries only.
-
-<Note>
-  SMS an account sends straight to the gateway over its own SMPP login, not through OMNI,
-  is not checked against this list by OMNI. The gateway refuses it only when it is set to
-  refuse messages no rate prices and has no default rate covering those countries. See
-  [Pricing](/operators/pricing#allowed-countries-and-sms-sent-straight-to-the-gateway).
-</Note>
-
-A country switched off in the [country directory](/operators/countries) is closed to every
-account, whatever its list says.
-
 ### Usage
 
 Messages sent over the last 30 days, per channel, with a chart of messages sent per day.
+Filter by channel, dates and **country**. **Hide** folds the figures at the top.
 
 ### Broadcasts
 
 The customer's broadcasts, newest first, with their channel, status, recipients,
-delivered and failed counts.
+delivered and failed counts. **Hide** folds the figures at the top, and the channel
+filters stay under the top bar as chips once they scroll out of view.
 
 ## Suspending an account
 

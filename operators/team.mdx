@@ -1,0 +1,115 @@
+---
+title: "Team"
+description: "How your own people work on the Platform pages: Platform → Users, the five Team levels, account managers, the Allow all customers and resellers switch, and the Activity record."
+---
+
+The **Team** module is for the platform's own people: your staff. It gives each staff
+login a **level** that decides what it may open and change under Platform, lets you give
+each customer an **account manager**, and keeps a record of what your people did.
+
+Team is a platform module with no plan feature: it is on wherever it is loaded, and has
+no switch on [Modules](/operators/modules). Where it isn't loaded, staff logins have no
+levels.
+
+<Note>
+  "Team" means the platform's own people. A customer's or reseller's own people page is
+  called **Users**; see [Users and roles](/using/team-and-roles).
+</Note>
+
+## Platform → Users
+
+**Platform → Users** holds every login in one place, in tabs:
+
+- **Team**: your own staff.
+- **Reseller** and **Customer**: every reseller's and every customer's login, in one
+  searchable list.
+- **Activity**: what your people and resellers' people did (see [Activity](#activity)).
+- **Levels**: the fixed table of what each level may see or change in each area.
+
+From here you can **invite** a staff login, **change its level**, **switch it off**,
+**reset its two-factor sign-in** and **remove** it.
+
+- **One Owner always remains.**
+- **Nobody changes themselves.** Nobody can change their own level or switch themselves
+  off; someone else does it.
+- **A password link or a two-factor reset for a staff login needs the Owner.**
+
+## Levels
+
+Each staff login has one of five levels: **Owner**, **Admin**, **Billing**, **Support**
+or **Read-only**. The level decides which Platform pages the login may open, and on which
+of them it may change things. A page a level may only read shows no buttons.
+
+The levels are fixed in the release and can't be edited. The **Levels** tab shows, for
+every level, what it may see and change in each area. Two areas need a word more:
+
+| Area | Levels | What it covers |
+| :--- | :--- | :--- |
+| **Diagnostics** | Owner, Admin | Every service's log lines and the background workers, on [Diagnostics](/operators/diagnostics). |
+| **Traffic** | Owner, Admin, Support | Every customer's messages and broadcasts, and their downloads, on the views of [Platform → Channels](/operators/channel-connections#a-channels-views). |
+
+**With Traffic**, a staff login sees each customer's messages in full, the number and the
+text, and may download up to 50,000 messages or 5,000 broadcasts at a time. One large
+download runs at a time per login.
+
+**Without Traffic**, a login doesn't see customers' messages and broadcasts on the channel
+pages, and sees the [Queues](/operators/queues) pages without any broadcast, customer or
+person name.
+
+What is written down, for each login, in [Activity](#activity): each download, each
+message opened, each log download and each log search. A search for a number is kept as
+"a number ending 4412".
+
+## Account managers
+
+Every customer and every reseller can have an **account manager**: one of your Team
+users.
+
+- **On the customer's page**, the **Account manager** line under its name: select
+  **Set** and choose who.
+- **For several at once**, on **Platform → Customers**: tick the customers, choose
+  **Set account manager**, then **Apply**.
+
+The customers list has an **Account manager** column, a filter by manager or **No
+account manager**, and a figure counting the accounts that have none. See
+[Customers](/operators/customers#the-list).
+
+## Allow all customers and resellers
+
+Each Team user has a switch, **Allow all customers and resellers**, on **Platform →
+Users → Team**. It is on by default, in an invitation too. An Owner always sees every
+account, whatever the switch says.
+
+**With the switch off**, a person works only with the accounts they manage. Managing a
+reseller covers every customer under it. Everything else is left out for them: the
+customers list and its totals, search and the export, a customer's pages, usage reports,
+billing, each customer's channel settings and connections, domains and sign-in pages, the
+mail record, the archive, and the Users and Activity lists.
+
+- Their customers list says **Showing only your accounts**, and still shows who manages
+  each.
+- Another account's address shows **Customer not found**.
+- **An account with no manager** is seen only by people with the switch on.
+- **A person with the switch off who creates a customer** becomes its account manager.
+- **Switching off or removing a Team user** leaves the accounts they managed with no
+  manager. The confirmation says so.
+
+**Who sets it:** the Owner and Admins, for both the switch and account managers.
+Platform-wide settings (channels, products, prices, countries) stay governed by each
+person's level, not by the accounts they manage.
+
+Resellers have the same for their own people, on a plan with Reseller levels. Your
+manager for a reseller is separate from the reseller's own, and isn't shown to the
+reseller. See [Users and roles](/using/team-and-roles#reseller-levels-and-account-managers).
+
+## Activity
+
+**Platform → Users → Activity** lists what your Team and resellers' people did, by
+person, customer, area and date. A customer's page has an **Activity** button that opens
+the same list for that customer.
+
+Every change of an account manager or of the switch is written there, with who made it,
+as are the downloads, opened messages and log searches above.
+
+A reseller sees its own people's activity on its customers, under **Resellers →
+Activity**.

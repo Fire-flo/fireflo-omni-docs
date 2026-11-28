@@ -1,6 +1,6 @@
 ---
 title: "Domains and email"
-description: "How to put a reseller's own web address live, set up the email server every message to customers goes through, open self-signup, and tell customers how to pay."
+description: "How to put a reseller's own web address live, set up the system email server and read its record of sent mail, open self-signup, and tell customers how to pay."
 ---
 
 ## Domains
@@ -32,7 +32,8 @@ copy:
 - a **TXT** record, which proves the domain is the reseller's. Without it, anyone could
   point an address at the panel and claim someone else's brand.
 
-The reseller checks its records from its Branding page.
+The reseller checks its records from its Branding page. Staff can run the same DNS check
+for a reseller from **Platform → Domains**.
 
 ### Put a domain live
 
@@ -67,17 +68,24 @@ Anyone who signs up there becomes that reseller's customer and waits for that re
 approval. **Stop sign-up** closes it again and keeps the reseller's own choice, so
 allowing it later brings it back as it was.
 
-Self-signup on the platform (under Email, below) is the master switch: while it is off,
+Self-signup on the platform (under System email, below) is the master switch: while it is off,
 no address takes sign-ups.
 
 Select **Take it off** to undo this. The address stops serving the reseller's brand, and
 links go back to your own panel's address.
 
-## Email
+## System email
 
-**Platform → Email** holds the email server, self-signup, and your payment instructions.
+**Platform → System email** holds the email server the platform's own mail goes
+through (sign-in links, invitations and notifications), a record of what it sent,
+self-signup, and your payment instructions.
 
-<Frame caption="Platform → Email: the email server, self-signup and how customers pay.">
+<Note>
+  System email is separate from the [Email channel](/channels/email) customers send with.
+  Its staff side is on [Platform → Channels → Email](/operators/channel-connections#email).
+</Note>
+
+<Frame caption="Platform → System email: the email server, self-signup and how customers pay.">
   <img src="/images/operators/email.png" alt="The Email page, with the SMTP server form, the self-signup switch and the payment instructions box." />
 </Frame>
 
@@ -104,6 +112,12 @@ trial reminders and payment receipts.
 
 Changing the host, port, security, username, password or from address marks the server
 untested again. Send another test afterwards.
+
+### What was sent
+
+System email keeps a record of each email it sent: to whom, what it was, and whether it
+went. Bounces and spam reports are not recorded. **Hide** folds the figures above the
+list to one line.
 
 ### Self-signup
 

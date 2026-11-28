@@ -332,9 +332,79 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.21.1 from 1.11.0
+
+Release **1.21.1** goes straight on from any 1.11.x and works with any FireFlo gateway
+1.11.0 works with. Run the upgrade as usual, at a quiet time, and **not around 20 past
+the hour**: a table it changes waits behind the hourly recount. No setting has to be added.
+
+- **Installed as root:** after the upgrade, run `sudo fireflo-omni status` once. It ends
+  with one line for every service that should run and doesn't, and exits with an error
+  when there is one.
+- **`sudo fireflo-omni services`** makes the services match the settings: what they call
+  for is written, enabled and running, and what they no longer call for is stopped and
+  removed. Restarting, enabling or disabling a module and switching the queue engine run
+  it too.
+- **The API** runs 2 processes of 6 threads: 12 requests at a time. The upgrade rewrites
+  the service files, so send slots raised by hand there must be raised again.
+- **SMS callbacks are accepted only from the gateway**: from the addresses the account's
+  gateway host name resolves to, or from this server. If the gateway reaches OMNI through
+  NAT, a load balancer or from another address, set `SMS_CALLBACK_ALLOWED_IPS` to that
+  address (comma-separated; `*` accepts any). The gateway retries meanwhile. Receipts over
+  the gateway's gRPC stream are not affected.
+- **New modules are off until you enable them**: Email, Social, Meta, Google Ads, Short
+  links (`shorturl`), Queues (`kafka`, see [Queues](/operators/queues)) and Lead finder
+  (`leadfinder`), with `sudo fireflo-omni modules enable <name>`. Lead finder needs no
+  platform key: each customer enters its own.
+- **Short links needs a short domain**, saved on **Platform → Short links**, that has
+  passed its check once: a DNS record pointing it at the API's server, a valid
+  certificate for that exact name, the name in `DJANGO_ALLOWED_HOSTS`, and a
+  reverse-proxy rule sending that host to the API (not the panel) with the Host header
+  unchanged and the visitor's address passed on. The page shows the rule for nginx, Caddy
+  or Apache, filled in. Customers also need "Short links" on their plan.
+- **Files sent with messages**: the reverse proxy in front of the API must pass `/api/f/`
+  through without any sign-in, and allow request bodies up to 100 MB (the 215 MB for
+  audience uploads covers it). Uploads are refused until the API has a public HTTPS
+  address.
+
+Optional settings, set on the server:
+
+| Setting | What it does |
+| :--- | :--- |
+| `OMNI_API_RATE` | Calls a minute per API key. 600 unless set. |
+| `OMNI_API_ACCOUNT_RATE` | Calls a minute across all of an account's keys. 1,200 unless set. |
+| `OMNI_API_MAX_KEYS` | API keys an account may have in use. 25 unless set. |
+| `THROTTLE_EVENTS_IP` | Website tracking events a minute from one address. 300 unless set. |
+| `FORMS_FIRST_MESSAGES_PER_FORM_DAY` | A public form's first messages a day. 500 unless set. |
+| `FORMS_FIRST_MESSAGES_PER_ACCOUNT_DAY` | First messages from all of an account's forms a day. 2,000 unless set. |
+| `BOOKING_CODES_PER_ACCOUNT_DAY` | Booking codes an account sends a day. 500 unless set. |
+| `SENT_FILES_PUBLIC_URL` | The address files sent with messages are served from. The API's public address unless set. |
+| `SHORTURL_API_UPSTREAM` | The API address shown in the short domain's reverse-proxy rule. Read from the install unless set. |
+| `OMNI_DIAG_*` | What [Diagnostics](/operators/diagnostics#optional-settings) keeps. |
+
+Email also has optional settings for how long email events are kept (30 days) and the
+largest arrived attachment kept (10 MB); Queues has its own, on [Queues](/operators/queues#optional-settings).
+
+Read before upgrading — what customers, staff and API clients notice:
+
+- **A customer's or reseller's people page is called Users.** "Team" is the platform's
+  own people, on **Platform → Users**.
+- **With the Team module, each staff login has a level.** At the upgrade every superuser
+  becomes Owner and every other staff login Admin. A password link or two-factor reset
+  for a staff login then needs the Owner. See [Team](/operators/team).
+- **Send is one page for every channel**; each channel's old Send address lands there.
+- **The Delivery report lists sent messages only**, and opens on the last 7 days. Replies
+  stay in the Inbox.
+- **The Routes API is removed**: `/v1/routes` answers 410. A message carries its own steps.
+- **Test keys never send**, on any route that sends.
+- **`/v1` follows a person's panel roles**, and nobody can make a key wider than their
+  own roles.
+- **API limits per account**: 1,200 calls a minute across all keys, and at most 25 keys.
+- **SMS callbacks come only from the gateway** (see above).
+
 ### Upgrading to 1.11.0
 
-Release **1.11.0-ed595a2** makes SMS, WhatsApp, RCS, the Inbox and resellers behave
+Release **1.11.0** makes SMS, WhatsApp, RCS, the Inbox and resellers behave
 alike, adds Jio Business Messaging as a second RCS provider, and adds gateway account
 tags. It works with any FireFlo gateway 1.10.3 works with; **gateway account tags need
 FireFlo gateway 0.17.0**, and on an older gateway the tag screens don't appear.

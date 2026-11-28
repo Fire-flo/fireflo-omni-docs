@@ -7,27 +7,43 @@ A **product** (customers see it as their **plan**) is what an account is on. It 
 monthly price, the length of the free trial, and what the account may use: channels,
 batteries, the OMNI API, seats and access features. Every account is on one product.
 
-**Platform → Products** lists your products down the side and opens the chosen one
-beside them.
+**Platform → Products** lists your products, with figures on top: how many products
+there are and how many are offered at signup, how many customers are on each, roughly
+what the plans bring in a month, and the product chosen by default at signup. Two views
+sit above the list: **Products** and **Compare and edit**.
 
-<Frame caption="Platform → Products: the products down the side, the chosen one's editor beside them.">
+<Frame caption="Platform → Products: each product's price, trial, customers, signup badge and what it includes.">
   <img className="block dark:hidden" src="/images/shots/operators-products-light.webp" alt="The products list with prices and customer counts, and one product's included features." />
   <img className="hidden dark:block" src="/images/shots/operators-products-dark.webp" alt="The products list with prices and customer counts, and one product's included features." />
 </Frame>
 
-Each product in the list shows its monthly price and how many customers are on it, with
-a badge:
+Each product in the list shows its price, trial, how many customers are on it, its
+channels and modules, and how many users it allows, with a badge **At signup**:
 
-- **On signup**: new customers can choose it on the signup page.
+- **Offered**: new customers can choose it on the signup page. **Default** marks the one
+  chosen for them unless they pick another.
 - **Hidden**: active, but not offered at signup. Staff and resellers can still put
   customers on it.
 - **Inactive**: can't be chosen or switched to.
+
+## Compare and edit
+
+<Frame caption="Compare and edit: every product side by side, with what each includes and its limits.">
+  <img className="block dark:hidden" src="/images/shots/operators-products--compare-light.webp" alt="The products side by side, with what each includes and its limits." />
+  <img className="hidden dark:block" src="/images/shots/operators-products--compare-dark.webp" alt="The products side by side, with what each includes and its limits." />
+</Frame>
+
+**Compare and edit** puts every product in a column and every channel and module in a
+row, grouped as channels, batteries and the rest. Tick a box to include something, and
+type a ceiling where it has one. A tinted box is changed and not saved yet; saving
+applies the change to every customer on that product.
 
 ## Create or change a product
 
 <Steps>
   <Step title="Open the product">
-    Select a product in the list, or **New product** below it.
+    Select **Edit** on a product, or **New product**. The product opens in an editor of
+    its own.
   </Step>
   <Step title="Set the basics">
     - **Name**, as customers see it.
@@ -44,8 +60,8 @@ a badge:
     - **Active**: an inactive product can't be chosen or switched to.
   </Step>
   <Step title="Choose what's included">
-    Switch on each feature the product includes. Where a feature has a ceiling, set it
-    in **up to**. Leave it empty for no limit.
+    Tap each channel and module the product includes. Where a feature has a ceiling, set
+    it under **Limits**. Leave it empty for no limit.
   </Step>
   <Step title="Save">
     Select **Save**.
@@ -67,8 +83,9 @@ Under **What's included**:
 | **Single sign-on** | Signing in through the customer's own identity provider. |
 | **Reseller accounts** | Says the product includes reselling. An account only becomes a reseller when you [turn it on](/operators/resellers#make-an-account-a-reseller) from its page. |
 
-Under **Channel modules**: **SMS**, **WhatsApp**, **RCS** and **Voice**. A customer
-sees a channel only when their product includes it.
+Under **Channels**: **SMS**, **WhatsApp**, **RCS**, **Email** and **Voice**. A customer
+sees a channel only when their product includes it. Batteries and platform modules are
+included the same way, each as its own tile.
 
 With FireFlo gateway 0.17.0, a product that includes SMS also has **Gateway tags for new
 customers**: gateway account tags put on the gateway account of each new customer on this
@@ -80,10 +97,9 @@ badged **switched off** has been turned off for every account. Select the badge 
 it under [Channels](/operators/channel-connections).
 
 <Note>
-  The **Calendar**, **Catalogue**, **Customer data** and **Tickets** batteries aren't
-  set on this screen. To give one to a single customer, or take it away, use the
-  **Modules** tab on [their page](/operators/customers#modules). To switch one off for
-  everyone, use [Modules](/operators/modules).
+  To give a module to a single customer, or take it away, use the **Modules** tab on
+  [their page](/operators/customers#modules). To switch one off for everyone, use
+  [Modules](/operators/modules).
 </Note>
 
 Message credit and channel connections are not part of a product. Credit is the
@@ -94,7 +110,9 @@ Connections are set on each channel's settings and under
 ## What a change does to customers
 
 - **Features and limits** change straight away for every customer on the product, except
-  where you've set an [override](/operators/customers#modules) for one account.
+  where you've set an [override](/operators/customers#modules) for one account. A change
+  that takes a module away from customers asks first, and says which other modules go
+  with it.
 - **The monthly price** applies to customers who join or move to the product after the
   change. Customers already on it keep the price on their subscription. To change one
   customer's price, edit it on [their page](/operators/customers#overview).

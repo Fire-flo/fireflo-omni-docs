@@ -1,0 +1,185 @@
+---
+title: "Queues"
+description: "The Queues module: a staff dashboard of every queue of bulk work, and Apache Kafka as an optional engine, set up in five steps and switched on the server by command."
+---
+
+Preparing and sending broadcasts, delivery receipts, providers' webhooks, customers'
+webhooks, imports and exports all pass through **queues**. **Queues** is a platform
+module for staff: a dashboard of every queue, and **Apache Kafka** as an optional engine
+for that work, per server.
+
+Nothing changes in how work is processed until a server is switched to Kafka by command.
+On the built-in engine, the default, the module only adds the dashboard.
+
+**Who can use it:** platform staff whose [Team level](/operators/team#levels) includes
+the **Channels** area. Without the **Traffic** area, the pages show no broadcast,
+customer or person name. A staff login limited to the accounts it manages sees only
+those.
+
+## Enabling the module
+
+Queues isn't loaded until you ask for it, on the server:
+
+```bash
+sudo fireflo-omni modules enable kafka
+```
+
+It then adds **Queues** to the Platform menu. A gear at the top right of the dashboard
+opens **Set-up**; Set-up has a link back to Queues at its top.
+
+## The dashboard
+
+<Frame caption="Platform → Queues: the path of work, work in and out, and every queue.">
+  <img className="block dark:hidden" src="/images/shots/operators-queues-light.webp" alt="The Queues dashboard with the path of work, a chart of work in and out, and the table of every queue." />
+  <img className="hidden dark:block" src="/images/shots/operators-queues-dark.webp" alt="The Queues dashboard with the path of work, a chart of work in and out, and the table of every queue." />
+</Frame>
+
+The dashboard answers **"is work moving, and where is it waiting?"**
+
+- **The engine in use**: built-in queues or Kafka, beside the title.
+- **Period**: **Live**, **1 hour**, **24 hours** or **7 days**. **Live** updates by itself;
+  **Paused** stops it. Live rates are taken over the last 10 seconds.
+- **Channel**: all work, or SMS, WhatsApp, RCS, Email, Voice or other work.
+- **Figures**: waiting now, the oldest waiting, what came in and went out, what was tried
+  again, and dead letters.
+- **Work in and out per minute**, with **Waiting** and **Age of the oldest** as other
+  views.
+- **The path**: from waiting to prepare, to waiting to send, at the provider, receipts
+  waiting, and webhooks to customers waiting.
+- **Every queue**: one row per queue, for each channel and provider, with how much is
+  waiting, the oldest, in and out per second, its workers and its state. A queue opens in
+  a panel of its own.
+- **Jobs** and **workers**.
+
+A figure that can't be read shows **unknown**, never 0, and the page says since when it
+couldn't be read. The **attention line** and **To do** say what needs doing, and name any
+queue workers that are not running, with the command to start them.
+
+## Set-up
+
+<Frame caption="Set-up: five numbered steps, with the one command that switches the server.">
+  <img className="block dark:hidden" src="/images/shots/operators-queues--setup-light.webp" alt="Queues set-up for Kafka: connected and tested, the queues created, and the one command that switches the server over." />
+  <img className="hidden dark:block" src="/images/shots/operators-queues--setup-dark.webp" alt="Queues set-up for Kafka: connected and tested, the queues created, and the one command that switches the server over." />
+</Frame>
+
+Set-up is five numbered steps, each with its state. A banner on top says where the
+server stands and which step is next.
+
+<Steps>
+  <Step title="Connect">
+    The Kafka connection: the broker's address, its security and the sign-in. OMNI keeps
+    it, with the password protected, or reads it from the server's settings file.
+  </Step>
+  <Step title="Test">
+    **Test connection** runs each step in turn: reach the broker, sign in, read what is
+    there, make and remove a throw-away queue, check that OMNI's queues are present, and
+    send one test record and read it back. Each step shows a tick or a cross with one
+    plain sentence. A connection can be tested before it is saved.
+  </Step>
+  <Step title="Create the queues">
+    **Create the queues** is a button of its own. The step shows how many of OMNI's
+    queues are present.
+  </Step>
+  <Step title="Switch">
+    The command that switches this server, with **Copy**. Switching is never a button:
+    see [Switching the engine](#switching-the-engine).
+  </Step>
+  <Step title="After the switch">
+    The queue workers, which run only once the server is switched to Kafka. On the
+    built-in queues this step reads **Not needed**.
+  </Step>
+</Steps>
+
+Who switched the engine, and when, is shown on Set-up.
+
+## Switching the engine
+
+Switching is a command, run on the server as the OMNI user:
+
+```bash
+fireflo-omni queues switch kafka --restart
+```
+
+It tests the connection, refuses new bulk work for a moment, waits until the built-in
+queues are empty, writes the setting, starts the four queue services (`omni-queue-send`,
+`omni-queue-ingest`, `omni-queue-jobs` and `omni-queue-prepare`) and restarts. While it
+runs, starting a broadcast, an import or an export answers "Queues are being switched;
+try again in a few minutes." Nothing is lost or sent twice.
+
+Going back works the same way:
+
+```bash
+fireflo-omni queues switch celery --restart
+```
+
+- **Without `--restart`** the command says that nothing reads the new engine's queues
+  until the services are restarted, and exits with an error.
+- **Going back** doesn't wait for customers' webhooks sitting in the long "try again"
+  queues: the other engine finds each one again in its own time. Records that exist only
+  on the broker (receipts, incoming provider webhooks) are waited for, and named with when
+  they are due.
+- **`queues switch` and `queues drain` stop at once** on a held queue, or a queue no
+  worker reads, name it and say what to run.
+
+## What differs on Kafka
+
+- **One queue per kind of work**: preparing; sending, per channel and provider (SMS by
+  gateway kind, WhatsApp, each RCS provider, Email by SES and by SMTP, Voice); SMS
+  receipts; incoming provider webhooks, per channel; customers' webhooks; imports;
+  exports; six "try again later" queues; and dead letters. Every name starts with the
+  server's prefix, and OMNI never reads another product's queues on a shared broker.
+- **The database stays the truth.** A record read twice does nothing the second time; one
+  that is lost is found and published again.
+- **No silent fallback.** With the broker away, new broadcasts are refused before
+  anything is charged, and what is already queued waits.
+- **Each provider has its own backlog.** A broadcast's messages go on their provider's
+  queue as they are prepared, so a slow provider holds up no other. A queue more than the
+  "behind" limit late refuses new broadcasts for that provider.
+- **No queue worker, no new broadcast.** While no queue worker is running for its queue, a
+  new broadcast is refused ("Queues are not being read: no queue worker is running for …
+  Start the queue workers (fireflo-omni restart) and try again."), and an import or export
+  started then ends as failed with the same sentence. Incoming provider webhooks and
+  receipts are still accepted and kept.
+- **No limit of two broadcasts at a time per account**: each account keeps its order and
+  its turn inside a provider's queue.
+- **Imports and exports** run one at a time per jobs worker, with no 30-minute limit.
+- **A provider's webhook** is answered at once and applied by a worker. When the broker
+  refuses it, it is answered 503, so the provider tries again.
+- **A customer's endpoint that doesn't answer** delays that endpoint's other webhooks in
+  the same batch.
+- **Memory**: on a small server the four queue workers use about 0.6 GB together. A busy
+  server should give Kafka memory of its own.
+
+## Paused, failed and held queues
+
+- **Pause a queue**: staff can pause a queue with a reason, and resume it.
+- **Dead letters**: a record that failed for good is kept as a dead letter with its
+  reason, and can be replayed.
+- **A held queue**: a queue whose place is lost is held, never rewound. A worker that has
+  never read a queue needs nothing: it reads what waits there. A held queue says so in
+  `fireflo-omni queues holds`, in the worker's log, and on the dashboard's attention line
+  and To do. To read the records waiting there:
+
+  ```bash
+  fireflo-omni queues anchor <queue> --to earliest
+  ```
+
+  `--to latest` would skip them. The command says when no worker is running to apply it.
+
+The `fireflo-omni queues` commands are `test`, `describe`, `lag`, `holds`, `init`,
+`anchor`, `drain`, `switch` and `replay`.
+
+## Optional settings
+
+Set on the server; none has to be added.
+
+| Setting | What it does | Default |
+| :--- | :--- | :--- |
+| `OMNI_QUEUE_ENGINE` | The engine: `celery` (the built-in queues) or `kafka`. Written by `queues switch`. | `celery` |
+| `KAFKA_BOOTSTRAP_SERVERS` | The broker's address, when the connection is read from the settings file. | |
+| `KAFKA_SECURITY_PROTOCOL` | The broker's security, with the sign-in settings beside it. | |
+| `KAFKA_TOPIC_PREFIX` | What every queue name starts with. | `omni.` |
+| `KAFKA_GROUP_PREFIX` | What every worker group's name starts with. | `omni-` |
+| `KAFKA_PARTITIONS` | Partitions per queue. | 3 |
+| `KAFKA_RETENTION_HOURS` | How long the broker keeps records. | 168 |
+| `QUEUE_BEHIND_SECONDS` | How late a provider's queue may run before new broadcasts for it are refused. | 600 |

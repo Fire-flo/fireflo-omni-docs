@@ -18,6 +18,10 @@ account sees it. If someone who isn't staff opens a Platform address, the panel 
 them away. If they try to save a change, they get "Only FireFlo platform staff can change
 this."
 
+With the **Team** module, each staff login also has a **level** (Owner, Admin, Billing,
+Support or Read-only) that decides which Platform pages it may open and which it may
+change, and can be limited to the customers it manages. See [Team](/operators/team).
+
 <Note>
   Platform settings are shared by every account. A change here reaches all your
   customers, usually the next time they load a page. Each page below says what a change
@@ -28,8 +32,12 @@ this."
 
 <CardGroup cols={2}>
   <Card title="Customers" icon="building" href="/operators/customers">
-    Every account: its product, status, wallet, team, modules and usage. Record payments,
+    Every account: its product, status, wallet, users, modules and usage. Record payments,
     extend trials, suspend and reactivate.
+  </Card>
+  <Card title="Team" icon="users" href="/operators/team">
+    Your own people on Platform → Users: their levels, the accounts each manages, and a
+    record of what they did.
   </Card>
   <Card title="Products" icon="box" href="/operators/products-and-plans">
     What customers can be on: the monthly price, the trial, seat limits, and which
@@ -45,21 +53,35 @@ this."
     number's country, and countries switched off.
   </Card>
   <Card title="Channels" icon="tower-broadcast" href="/operators/channel-connections">
-    The shared connections customers send through when they don't bring their own. Also
-    the switch that turns a channel off for everyone.
+    The shared connections customers send through when they don't bring their own, and
+    every customer's traffic on each channel. Also the switch that turns a channel off
+    for everyone.
   </Card>
   <Card title="Modules" icon="cubes" href="/operators/modules">
-    The channels, batteries and OMNI API this deployment carries, their versions, and
-    who uses each.
+    The channels, batteries, plugins and platform modules this deployment carries, their
+    versions, what each needs, and who uses each.
+  </Card>
+  <Card title="Queues" icon="layer-group" href="/operators/queues">
+    Every queue of bulk work, how much waits and how fast it moves, and Kafka as an
+    optional engine.
+  </Card>
+  <Card title="Diagnostics" icon="stethoscope" href="/operators/diagnostics">
+    Every service's log lines, the background workers and their tasks, in the panel.
   </Card>
   <Card title="Archive" icon="box-archive" href="/operators/archive">
     Old records kept as files instead of lost, how long each kind stays, and how the
     database's tables are holding up.
   </Card>
   <Card title="Domains and email" icon="globe" href="/operators/domains-and-email">
-    Resellers' own web addresses, the email server, self-signup, and how customers pay.
+    Resellers' own web addresses, System email and its record of sent mail, self-signup,
+    and how customers pay.
   </Card>
 </CardGroup>
+
+**Platform → Short links** holds the short domain that links in customers' messages are
+shortened to, with a five-step check of it and a test link, and switches to turn off one
+link or all of an account's links. The short domain needs some set-up on the server first:
+see [Upgrading to 1.21.1](/operators/installing#upgrading-to-1211-from-1110).
 
 The Platform section also holds **Roles**, the set of roles and permissions every
 account shares. Only staff change them. See [Team and roles](/using/team-and-roles).
@@ -82,6 +104,6 @@ See [Resellers](/operators/resellers).
 ## How customers pay you
 
 Payment is **offline** for now. A customer pays by bank transfer or cheque, following the
-instructions you set under [Email](/operators/domains-and-email#how-customers-pay). You
+instructions you set under [System email](/operators/domains-and-email#how-customers-pay). You
 then record the payment on their page. Message credit is separate: it is the customer's
 prepaid **wallet**, which you top up from the same page.
