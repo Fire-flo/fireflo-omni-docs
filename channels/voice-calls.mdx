@@ -51,12 +51,17 @@ it is:
 ### A call's page
 
 Open a call to see its recording and its facts: the direction, your number it rang on,
-the number it showed as, who took it or placed it, its length, why it ended and — on your
-own Voice — what it was charged.
+the number it showed as, who took it or placed it, its outcome, its length, why it ended
+and — on your own Voice — what it was charged.
 
 - **Recordings** play in OMNI, and you can skip through them.
 - **What was said** shows the conversation's summary, its flags and each turn, when
   Voice has them.
+
+<Frame caption="A call's page: its outcome and length, the recording, and what was said.">
+  <img className="block dark:hidden" src="/images/shots/more-channels-voice--call-light.webp" alt="One call's page with its outcome, length, the recording and what was said." />
+  <img className="hidden dark:block" src="/images/shots/more-channels-voice--call-dark.webp" alt="One call's page with its outcome, length, the recording and what was said." />
+</Frame>
 
 ### On the contact
 
@@ -80,6 +85,11 @@ first; when you pick up, Voice dials the person.
     Voice dials them. **Follow the call** opens its page.
   </Step>
 </Steps>
+
+<Frame caption="Place a call: your phone rings first, then Voice dials the person.">
+  <img className="block dark:hidden" src="/images/shots/more-channels-voice--click-to-call-light.webp" alt="The Place a call page: your phone rings first, then Voice dials the person." />
+  <img className="hidden dark:block" src="/images/shots/more-channels-voice--click-to-call-dark.webp" alt="The Place a call page: your phone rings first, then Voice dials the person." />
+</Frame>
 
 If it can't ring, OMNI says why — for example, your phone isn't online, or Voice is
 busy. The call goes into the call log and the contact's timeline with who placed it.
@@ -107,7 +117,8 @@ of your IVRs.
     with **Runs on calls you place**, design it and publish it.
   </Step>
   <Step title="Start a broadcast on Voice">
-    Choose the IVR. For each `{{tag}}` it says, give a column of your list or your own
+    Choose **Voice** on the [Send page](/using/send), or start a **New broadcast** on
+    Voice, and choose the IVR. For each `{{tag}}` it says, give a column of your list or your own
     text — **What the IVR says for each person**.
   </Step>
   <Step title="Choose the number and the hours">
@@ -115,9 +126,9 @@ of your IVRs.
     **days** calls may be made default to Monday to Saturday, 09:00 to 20:00, in the
     account's time zone.
   </Step>
-  <Step title="Send">
-    People who opted out or are marked do-not-contact are left out. Voice rings the
-    rest within the calling hours.
+  <Step title="Review and send">
+    Every Voice send goes through **Review** first. People who opted out or are marked
+    do-not-contact are left out. Voice rings the rest within the calling hours.
   </Step>
 </Steps>
 

@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp"
-description: "How to connect WhatsApp — on a hosted or shared number or your own WhatsApp Business Account — set up your numbers, and how conversations, the 24-hour window, media, buttons and reactions work."
+description: "How to connect WhatsApp — on a hosted or shared number or your own WhatsApp Business Account — set up your numbers, send templates and catalogues, read the WhatsApp dashboard, and how conversations, the 24-hour window, media, buttons and reactions work."
 ---
 
 WhatsApp is OMNI's two-way channel. People write to you and you answer in the
@@ -8,7 +8,8 @@ WhatsApp is OMNI's two-way channel. People write to you and you answer in the
 has approved. Delivery and read receipts come back on their own.
 
 **The plan must include WhatsApp.** The menu then shows a **WhatsApp** section with
-Dashboard, Send WhatsApp, Templates and Settings.
+Dashboard, Send WhatsApp, Templates and Settings — and **Send catalogue** where a
+catalogue can be sent (see [Send catalogue](#send-catalogue)).
 
 ## How you connect
 
@@ -45,15 +46,11 @@ Open **WhatsApp → Settings**. Under **How you connect**, choose one of two:
         app;
       - optionally **Messages per second** (see [Send rate](#send-rate)).
 
-    **Save and test** checks them with Meta straight away. Messages on your own account
+    **Save and test** checks them with Meta straight away. A number that is already
+    active on another account is refused when you save it. Messages on your own account
     are billed to you by Meta; they use no OMNI units and no money from your wallet.
   </Tab>
 </Tabs>
-
-<Frame caption="WhatsApp settings: how you connect, the callback URL, the number and its webhooks.">
-  <img className="block dark:hidden" src="/images/shots/whatsapp-numbers-light.webp" alt="The numbers list with display names, registration, quality and limits, and one number's panel open." />
-  <img className="hidden dark:block" src="/images/shots/whatsapp-numbers-dark.webp" alt="The numbers list with display names, registration, quality and limits, and one number's panel open." />
-</Frame>
 
 If you are a reseller's customer, the page also says who bills you, and your reseller
 decides whether you may connect your own account; if not, that choice is hidden.
@@ -67,13 +64,18 @@ Meta's first call arrives. If you make a new verify token, paste it into Meta ag
 
 ### Numbers
 
-**Numbers** lists every number in your WhatsApp Business Account. A line at the top says
+**WhatsApp → Settings → Numbers** lists every number in your WhatsApp Business Account. A line at the top says
 whether the account's webhooks are subscribed and where Meta sends them, with
 **Subscribe** when they aren't: without it Meta sends no replies and no delivery reports.
 Each number shows its display name and its name review, its registration, its quality and
 daily limit, and calls. The number OMNI sends from is marked **In use**.
 
 On a hosted number you see that number; on a shared number you see it read-only.
+
+<Frame caption="WhatsApp → Settings → Numbers: each number's display name, registration, quality and daily limit, with one number open beside the list.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-numbers-light.webp" alt="The numbers list with display names, registration, quality and limits, and one number's panel open." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-numbers-dark.webp" alt="The numbers list with display names, registration, quality and limits, and one number's panel open." />
+</Frame>
 
 **Set up** on a row opens the number beside the list, in four tabs:
 
@@ -112,9 +114,10 @@ WhatsApp lets a business write freely to someone only for **24 hours after their
 message**. Inside that window you can send anything from the Inbox. Outside it, you can
 only send an **approved template** — which is how a conversation restarts.
 
-The Inbox shows when a thread's window is closed ("window closed · templates only"); the
-reply box then points you to **Send WhatsApp** to send a template. See
-[WhatsApp templates](/channels/whatsapp-templates).
+The Inbox shows when a thread's window is closed ("window closed · templates only");
+send a template from **⋯ → Template** in the reply box. In **Advanced** the template
+panel adds the language, category and price, the header by link or by file, and the
+ending of a link button. See [WhatsApp templates](/channels/whatsapp-templates).
 
 Inside the window, the Inbox can send:
 
@@ -147,37 +150,57 @@ WhatsApp under **Reply via**.
 
 ## Send WhatsApp
 
-**WhatsApp → Send WhatsApp** starts conversations with an approved template.
+WhatsApp is sent from the [Send page](/using/send), which works the same way for every
+channel: **Who**, **From**, **Message** and **When**, with the message drawn on a phone
+as WhatsApp shows it. **WhatsApp → Send WhatsApp** opens it with WhatsApp chosen; its
+own address still works. Sends start conversations with an approved template.
 
 <Steps>
-  <Step title="To">
-    Numbers, contacts, segments, or **Upload a file** (CSV, XLSX or XLS). Typed numbers
-    and contacts go up to 500 at a time. With a file, a segment or an audience, each
-    template variable offers **Type a value** or a field, and the send is reviewed first
-    and runs as a [broadcast](/using/broadcasts).
+  <Step title="Who">
+    Type numbers, pick contacts, or choose a file (CSV, XLSX or XLS), a segment or, with
+    Customer data, an audience. A send to more than 10 typed numbers, or to a file, a
+    segment or an audience, is reviewed first and runs as a
+    [broadcast](/using/broadcasts).
   </Step>
-  <Step title="Template">
-    Choose an approved template and fill in its blanks. The **From** line shows the
-    number it goes from. For a template with an image, video or PDF header, choose the
-    file to go with it; such a send goes to up to 20 people at once (broadcasts don't
-    take these templates yet).
+  <Step title="From and Message">
+    **From** shows the number it goes from. Choose an approved template and fill in its
+    blanks: **Type a value**, or with a file, a segment or an audience in Who, a field,
+    so each person gets their own value.
   </Step>
-  <Step title="Check the cost and send">
-    Beside **Send**, the page shows what the send will cost before you confirm: the
-    amount and whether it comes from your WhatsApp pocket or your wallet; for a
-    reseller's customer, the units it uses and how many are left; on your own WhatsApp
-    account, **Billed by your provider**. Type names are the ones on your price list. Under
-    **More options**, **Send later** schedules it; until then you can cancel it or send
-    it early. People who opted out are left out.
+  <Step title="A link or a file, where the template takes one">
+    A template with a **picture, video or PDF header** can go to any number of people,
+    be scheduled and be used in a broadcast. **Attach a file** stores the file and sends
+    its link; **Paste a link** takes one link for everyone, or a column so each person
+    gets their own. The same goes for a link button with a changing part — its address
+    starts with what Meta approved and only the ending changes — and for a button made
+    with **Opens a file chosen when sending**.
+  </Step>
+  <Step title="When, cost and send">
+    **When** sends now or later; until then you can cancel it or send it early. Beside
+    **Send**, the page shows what the send will cost before you confirm: the amount and
+    whether it comes from your WhatsApp pocket or your wallet; for a reseller's customer,
+    the units it uses and how many are left; on your own WhatsApp account, **Billed by
+    your provider**. Each message is priced by its template's category — marketing,
+    utility or authentication — and type names are the ones on your price list. People
+    who opted out are left out.
   </Step>
 </Steps>
 
-<Frame caption="Send WhatsApp: an approved template to numbers, contacts or segments.">
+<Frame caption="Send with WhatsApp chosen: an approved template, its blanks and the phone preview.">
   <img className="block dark:hidden" src="/images/shots/whatsapp-send-light.webp" alt="Send WhatsApp with a template chosen, its blanks filled and the phone preview." />
   <img className="hidden dark:block" src="/images/shots/whatsapp-send-dark.webp" alt="Send WhatsApp with a template chosen, its blanks filled and the phone preview." />
 </Frame>
 
-You can also start from a contact's page with **Send WhatsApp**.
+<Frame caption="A marketing template sent to an audience, its blank filled from each contact's name.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-send--filled-light.webp" alt="Send WhatsApp with a marketing template chosen for an audience, its blank filled from each contact's name, and the phone preview." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-send--filled-dark.webp" alt="Send WhatsApp with a marketing template chosen for an audience, its blank filled from each contact's name, and the phone preview." />
+</Frame>
+
+**Send a test to me**, beside the cost, sends the message as it is filled in to your own
+number (not offered for a send with a header file). It is a real message and is charged
+like one. Replies come back into the
+person's thread in the Inbox. You can also start from a contact's page with **Send
+WhatsApp**.
 
 Your own systems can send WhatsApp through the OMNI API's
 [messages](/developers/messages-with-failover) — on its own or as a step in a route such
@@ -185,16 +208,46 @@ as *WhatsApp, then SMS*. Inside the 24-hour window that can be text, a picture, 
 voice note or document from your link, reply buttons or a list menu; outside it, an
 approved template.
 
+## Send catalogue
+
+With the [Catalogue](/batteries/catalogue) battery, **WhatsApp → Send catalogue** sends
+products from your catalogue: the whole catalogue, a set, chosen products or one
+product, to one person, several people or a segment. You can also send them from a
+contact. Orders people place from a WhatsApp cart land in Catalogue as orders.
+
+Send catalogue is offered only on **your own WhatsApp Business Account with a Meta
+catalogue connected**. On a shared number there is no Send catalogue, and the Catalogue
+pages show their WhatsApp parts only once a Meta catalogue is connected.
+
+<Frame caption="Send catalogue: products chosen, and the product message as it shows on a phone.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-catalogue-light.webp" alt="Send catalogue with products chosen and the product message shown on a phone." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-catalogue-dark.webp" alt="Send catalogue with products chosen and the product message shown on a phone." />
+</Frame>
+
 ## The WhatsApp dashboard
 
-**WhatsApp → Dashboard** shows, for the period you pick: **Open conversations**,
-**Messages sent**, **Read rate** and **Median first reply**; a chart of inbound and
-outbound **Conversations**; **Agent load** (open threads by assignee, right now);
-**Template health**, synced live from Meta; and **Recent campaigns**.
+**WhatsApp → Dashboard** is laid out like every channel's
+[dashboard](/using/dashboard): pick **Today**, **7 days**, **30 days** or **Custom**, and
+each figure is compared with the period before.
 
-<Frame caption="The WhatsApp dashboard.">
+- **Messages sent**, **Delivered** (the share of messages that got an answer), **Read**
+  — which says its base, such as "3 of 4 delivered" — **Replies**, **Open
+  conversations** with the time to a first reply, and **Cost**, shown only to people who
+  may see Billing.
+- **Messages per day**, and the path **from sent to reply**. Read is not reported for
+  people who switched read receipts off.
+- **Conversations** in and out, **Agent load** (open threads by assignee, right now) and
+  **Template health**: each number's quality and daily limit, read from Meta.
+- **What went wrong**, **by country**, **when people reply** and recent broadcasts.
+
+<Frame caption="The WhatsApp dashboard: six figures, messages per day, the path from sent to reply and template health.">
   <img className="block dark:hidden" src="/images/shots/whatsapp-dashboard-light.webp" alt="The WhatsApp dashboard with its figures, the path from sent to reply and the template health card." />
   <img className="hidden dark:block" src="/images/shots/whatsapp-dashboard-dark.webp" alt="The WhatsApp dashboard with its figures, the path from sent to reply and the template health card." />
+</Frame>
+
+<Frame caption="Further down: what went wrong, by country, when people reply and recent broadcasts.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-dashboard--breakdowns-light.webp" alt="The lower half of the WhatsApp dashboard over 30 days: what went wrong, by country, when people reply and recent broadcasts." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-dashboard--breakdowns-dark.webp" alt="The lower half of the WhatsApp dashboard over 30 days: what went wrong, by country, when people reply and recent broadcasts." />
 </Frame>
 
 ## Opt-outs
@@ -217,7 +270,7 @@ WhatsApp works with no battery at all. Each one below adds to it when it is in y
 | :--- | :--- |
 | [AI Agents](/batteries/ai-agents) | An agent answers in free text inside the 24-hour window, and with an approved template outside it. When no template fits, it drafts one and submits it to WhatsApp (after approval, if your policy says so). An inbound message or a button tap starts or continues a workflow; questions go as reply buttons. Reminder stories go on WhatsApp first. You can ask about a WhatsApp broadcast's results in plain words. |
 | [Calendar](/batteries/calendar) | Appointment messages with **Confirm**, **Reschedule** and **Cancel** buttons inside the window, and the approved reminder template outside it; a tap changes the appointment. A list of times that are really free, where a tap books one. The one-time code for booking online, with its own template. |
-| [Catalogue](/batteries/catalogue) | On your own WABA: products edited in OMNI are pushed to your Meta catalogue, and people get native product cards and product lists they can order from. On a hosted or shared number: the picture, the price and a link. A WhatsApp cart becomes an order — and a deal too, with Pipelines. |
+| [Catalogue](/batteries/catalogue) | On your own WABA with a Meta catalogue connected: products edited in OMNI are pushed to your Meta catalogue, **Send catalogue** sends native product cards and product lists people can order from, and broadcasts offer catalogue templates. A WhatsApp cart becomes an order — and a deal too, with Pipelines. On a shared number there is no Send catalogue. |
 | [Customer data](/batteries/customer-data) | Someone can stop WhatsApp marketing or WhatsApp updates without stopping everything. You can require a recorded opt-in before WhatsApp marketing, add your own stop and start words with an optional confirmation reply, show WhatsApp on the preference page, use an audience as a WhatsApp broadcast's recipients, and build audience rules on WhatsApp consent. Messages feed last engaged, reply rate and preferred channel. |
 | [Pipelines](/batteries/pipelines) | WhatsApp messages show on a deal's timeline; a contact's deals show beside their WhatsApp thread. |
 | [Tickets](/batteries/tickets) | A WhatsApp conversation can be raised as a ticket, and closing or assigning it keeps the ticket in step. |

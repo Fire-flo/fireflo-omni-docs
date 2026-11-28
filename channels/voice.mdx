@@ -67,6 +67,10 @@ Voice organisation**, because Voice bills the organisation that places the calls
 On FireFlo's organisation, Voice in a broadcast reads "Needs your own Voice
 organisation", and **Voice → Voice agents** explains how to connect it.
 
+Voice has its place on the [Send page](/using/send) beside the other channels. A send on
+Voice goes through Review and runs as a
+[voice broadcast](/channels/voice-calls#voice-broadcasts).
+
 The rest differs only in who does what:
 
 | | Your own Voice | FireFlo's Voice |
@@ -80,13 +84,23 @@ The rest differs only in who does what:
 
 ## The Voice dashboard
 
-**Voice → Dashboard** reports on the call log over 24 hours, 7 or 30 days: **Calls** (in
-and out, with the change on the period before), **Answered** %, **Missed**, and **Talk
-time** with the average length. On your own organisation it adds what Voice charged.
+**Voice → Dashboard** reports on the call log on the same layout as every channel's
+[dashboard](/using/dashboard): pick **Today**, **7 days**, **30 days** or **Custom**.
 
-A chart shows incoming, outgoing and missed calls per hour or day, and the breakdowns
-show calls and answers **by kind**, **by your number**, **by IVR** and **by agent** (a
-person or a voice agent).
+- **The figures**: **Calls** (in and out), **Answered** %, **Missed**, and **Talk time**
+  with the average length, each compared with the period before. On your own
+  organisation it adds what Voice charged, shown only to people who may see Billing.
+- **An attention line** when something needs action, as a sentence such as "4 missed
+  calls in the last 7 days have not been called back."
+- **A chart** of incoming, outgoing and missed calls per hour or day, and the path
+  **from ring to conversation**.
+- **The breakdowns**: calls and answers **by kind**, **by your number**, **by IVR** and
+  **by agent** (a person or a voice agent).
+
+Each call is placed on the day and hour it **started**. **Wait before answer** uses
+Voice's own times; a call whose wait can't be known is left out. A figure Voice doesn't
+record — such as calls outside working hours, all lines busy, or voicemails — is left
+out, not estimated.
 
 <Frame caption="The Voice dashboard.">
   <img src="/images/channels/voice-dashboard.png" alt="The Voice dashboard with call totals, a chart and breakdowns" />

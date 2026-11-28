@@ -1,6 +1,6 @@
 ---
 title: "SMS"
-description: "How to connect SMS, send to numbers, contacts and segments, read the SMS dashboard, and what SMS does with and without batteries."
+description: "How to connect SMS, send it from the Send page, read the SMS dashboard, reply by SMS in the Inbox, and what SMS does with and without batteries."
 ---
 
 SMS sends text messages from your **sender IDs**, using your approved **templates**
@@ -8,15 +8,17 @@ where your provider requires them. Replies land in the [Inbox](/using/inbox), ev
 message is on the contact's timeline, and delivery reports come back on their own.
 
 **The plan must include SMS.** The menu then shows an **SMS** section with Dashboard,
-Send SMS, Sender IDs, Templates and Settings.
+Send SMS, Sender IDs, Templates and Settings, and **API & playground** for people who
+may configure channels.
 
 ## Set up SMS
 
 <Steps>
   <Step title="Choose how you connect">
-    Open **SMS → Settings**. Under **Connection**, choose **FireFlo gateway** (included,
-    nothing to set up) or **My own gateway**, and for your own enter its address, login
-    and password. **Save and test** checks the login straight away.
+    Open **SMS → Settings**. Under **Connection**, **Default** is the FireFlo gateway,
+    managed by FireFlo, with nothing to set up. **My own gateway** takes your own
+    gateway's address, login and password, where your provider allows it; **Test
+    connection** checks the login straight away.
   </Step>
   <Step title="Set your default country">
     Under **Numbers**, the **Default country** is used for numbers typed without a
@@ -33,9 +35,24 @@ Send SMS, Sender IDs, Templates and Settings.
   </Step>
 </Steps>
 
-<Frame caption="SMS settings: connection, callback URLs, numbers, delivery reports and stamps on one page.">
+On the FireFlo gateway, Settings shows the gateway, the message types on offer, the
+connection's state and your SMS balance. To send from your own SMPP client straight to
+the gateway, **Create SMPP login** makes a login for it.
+
+<Frame caption="SMS → Settings: the FireFlo gateway connection, its message types, its state and the SMS balance.">
   <img className="block dark:hidden" src="/images/shots/sms-connector-light.webp" alt="SMS settings with the managed connection, its message types, state and balance." />
   <img className="hidden dark:block" src="/images/shots/sms-connector-dark.webp" alt="SMS settings with the managed connection, its message types, state and balance." />
+</Frame>
+
+### Delivery reports
+
+Delivery reports come back from the gateway as they happen and update every screen.
+They are always kept in OMNI. Under **Delivery reports** you can also **forward delivery reports to your own
+endpoint**: a copy is posted to your https address as each one arrives.
+
+<Frame caption="Delivery reports: kept in OMNI, with a copy forwarded to your own endpoint if you want one.">
+  <img className="block dark:hidden" src="/images/shots/sms-connector--delivery-reports-light.webp" alt="SMS settings with Delivery reports open: reports are kept in OMNI, and a copy can be forwarded to your own endpoint." />
+  <img className="hidden dark:block" src="/images/shots/sms-connector--delivery-reports-dark.webp" alt="SMS settings with Delivery reports open: reports are kept in OMNI, and a copy can be forwarded to your own endpoint." />
 </Frame>
 
 ### On your own gateway
@@ -46,75 +63,70 @@ Settings shows two **Callback URLs**:
 - **Replies (inbound SMS)** — give this to your gateway provider so replies reach your
   Inbox.
 
-Under **Delivery reports** you can also **forward delivery reports to your own
-endpoint**: reports are always kept in OMNI, and a copy is posted to your https address
-as each one arrives.
-
 ## Send SMS
 
-**SMS → Send SMS** sends straight from the channel.
+SMS is sent from the [Send page](/using/send), which works the same way for every
+channel: **Who**, **From**, **Message** and **When**, with the message drawn on a phone
+beside them. **SMS → Send SMS** opens it with SMS chosen; its own address still works.
+What is particular to SMS:
 
 <Steps>
-  <Step title="To">
-    To has a tab for each source: **Type numbers** (with contacts), **A file** (CSV, XLSX
-    or XLS) and **Segments**.
-    Typed numbers and contacts go up to 500 at a time. With a file, OMNI picks the column
-    that holds the numbers (you can change it) and shows the first rows. A file is the
-    only source for that send. With [Customer data](/batteries/customer-data) on, saved
-    audiences are offered beside segments.
-  </Step>
   <Step title="From">
     Pick one of your approved sender IDs. Where your provider doesn't require approved
     sender IDs, you can also leave it on your gateway login's default.
-  </Step>
-  <Step title="Message type">
-    Shown when your provider has switched SMS types on for your account, such as
-    Transactional or Promotional. It is what the message is priced and routed as. With
-    several types you choose one for each send; with one, the page shows it.
 
-    If the page says **No SMS type is switched on for your account yet**, ask your
+    The **SMS type**, such as Transactional or Promotional, is shown when your provider
+    has switched SMS types on for your account. It is what the message is priced and
+    routed as. With several types you choose one for each send; with one, the page shows
+    it. If the page says **No SMS type is switched on for your account yet**, ask your
     provider to switch one on. Nothing can be sent until then.
   </Step>
   <Step title="Message">
     **Use a template** and fill in its blanks, or **Write a message**. When your account
     sends approved templates only, the page says so and offers templates alone.
 
-    With a file, a segment or an audience in To, each blank offers **Type a value** or a
-    field: a column of the file, or Name, Number and your contact fields. Each person
-    then gets their own value. A written message has chips that insert a field. The
-    preview steps through the rows.
+    With a file, a segment or an audience in Who, each blank offers **Type a value** —
+    the same for everyone — or a field: a column of the file, or Name, Number and your
+    contact fields. Each person then gets their own value, and the preview steps through
+    them. A written message has chips that insert a field.
+
+    Under the message, OMNI shows the encoding (GSM-7 or Unicode), the length and the
+    number of segments. With stamping on, **Stamps on this send** shows the stamps the
+    message will carry; see
+    [Change the stamps of one send](/channels/sms-sender-ids-and-stamps#change-the-stamps-of-one-send).
   </Step>
-  <Step title="Check and send">
-    Under the message, OMNI shows the encoding (GSM-7 or Unicode), the length, the number
-    of segments, and how many messages that makes for everyone you picked. A preview
-    shows the message as it will arrive. Confirm to send.
+  <Step title="When">
+    **Now**, or **Send later** at a date and time; until then you can cancel it or send
+    it early. **Keep trying for** sets how long the carrier retries a phone that's off:
+    the carrier's default, 1 hour, 6 hours, 1 day or 2 days. **High priority** is for
+    codes and alerts that can't wait.
+  </Step>
+  <Step title="Check the cost and send">
+    Beside **Send**, the page shows the **cost** before you confirm: the amount and where
+    it comes from; for a reseller's customer, the units it uses and how many are left; on
+    your own gateway, **Billed by your provider**; for SMS charged at the gateway,
+    **Charged at the gateway when sent** with the gateway balance last read. Type names
+    are the ones on your price list.
 
-    Beside **Send**, and on the review, the page shows the **cost** before you confirm:
-    the amount and where it comes from; for a reseller's customer, the units it uses and
-    how many are left; on your own gateway, **Billed by your provider**; for SMS charged
-    at the gateway, **Charged at the gateway when sent** with the gateway balance last
-    read. Type names are the ones on your price list.
-
-    A send from a file, a segment or an audience opens a **review** first: how many will
-    be sent, how many are skipped and why (with the skipped rows as a CSV), and about how
-    many message parts. A row whose value doesn't fit a blank, such as letters in a
-    digits-only blank, is skipped. The send then runs as a [broadcast](/using/broadcasts).
+    A send to more than 10 typed numbers, or to a file, a segment or an audience, opens
+    the **review** first and then runs as a [broadcast](/using/broadcasts). A row whose
+    value doesn't fit a blank, such as letters in a digits-only blank, is skipped, with
+    the reason.
   </Step>
 </Steps>
 
-**More options** holds three more choices:
-
-- **Send later** — a date and time. Until then you can cancel it or send it early.
-- **Keep trying for** — how long the carrier retries a phone that's off: the carrier's
-  default, 1 hour, 6 hours, 1 day or 2 days.
-- **High priority** — for codes and alerts that can't wait.
-
-Once sent, OMNI opens the send's page under **Broadcasts**, where you can follow it.
-
-<Frame caption="Send SMS: recipients, sender ID, template or free text, and a live preview.">
+<Frame caption="Send with SMS chosen: who it goes to, the sender ID and SMS type, the message, when, and the preview.">
   <img className="block dark:hidden" src="/images/shots/sms-send-light.webp" alt="Send SMS with the sender ID, the SMS type, the message with its character and part count, and the preview." />
   <img className="hidden dark:block" src="/images/shots/sms-send-dark.webp" alt="Send SMS with the sender ID, the SMS type, the message with its character and part count, and the preview." />
 </Frame>
+
+<Frame caption="A template sent to a segment: each blank typed once for everyone, and the preview stepping through the people.">
+  <img className="block dark:hidden" src="/images/shots/sms-send--template-blanks-light.webp" alt="Send SMS with an approved template chosen for a segment and its two blanks typed in, the preview shown per person." />
+  <img className="hidden dark:block" src="/images/shots/sms-send--template-blanks-dark.webp" alt="Send SMS with an approved template chosen for a segment and its two blanks typed in, the preview shown per person." />
+</Frame>
+
+**Send a test to me**, beside the cost, sends the message as it is filled in to your own
+number. It is a real message and is charged like one.
 
 You can also start an SMS from a contact's page with **Send SMS**.
 
@@ -139,53 +151,92 @@ plain one to bring the message back to the longer limit.
 In a broadcast each person's message gets the alphabet its own text needs, so one name in
 another script does not shorten everyone else's.
 
-<Note>
-  Before OMNI 1.6.1 a Unicode message was sent in the standard alphabet: it arrived as
-  question marks and was counted as fewer parts than it really was. From 1.6.1 it arrives
-  readable and is counted correctly, so long Unicode messages take more parts than they
-  appeared to before.
-</Note>
+<Frame caption="A message in Hindi: sent as Unicode, with its length and the number of parts it takes.">
+  <img className="block dark:hidden" src="/images/shots/sms-send--unicode-light.webp" alt="Send SMS with a Hindi message typed, showing the Unicode encoding, its length and the number of parts." />
+  <img className="hidden dark:block" src="/images/shots/sms-send--unicode-dark.webp" alt="Send SMS with a Hindi message typed, showing the Unicode encoding, its length and the number of parts." />
+</Frame>
 
 ## The SMS dashboard
 
-**SMS → Dashboard** shows what the gateway reports live and what OMNI logged, over the
-period you pick:
+**SMS → Dashboard** is laid out like every channel's
+[dashboard](/using/dashboard): pick **Today**, **7 days**, **30 days** or **Custom**, and
+each figure is compared with the period before.
 
-- your **gateway balance**, live;
-- **Submitted** — messages and segments, with an estimated spend;
-- **Delivery rate**, and how many failed;
-- **Traffic** — submitted and failed over time;
-- **What the carrier said** — the delivery report status, kept exactly as the gateway
-  gave it;
-- **Top failure reasons** and **Recent campaigns**;
-- **Registration health** — your sender IDs and templates by status. Only approved ones
-  are offered when you send.
+- **Submitted** (messages and segments), **Delivered**, **Failed**, **Awaiting a report**,
+  **Link clicks** (with Short links) and **Cost** — cost is shown only to people who may
+  see Billing. Delivered is the share of the messages that got an answer.
+- **SMS per day**, and the path **from submitted to reply**: submitted, accepted,
+  delivered, clicked and replied.
+- **What went wrong**: each reason in plain words with the carrier's code beside it, and
+  a link to the Delivery report.
+- **What the carrier said** — the delivery report's status, kept word for word as the
+  gateway gave it. It tells apart **Awaiting a report** (no report yet), **Never sent**
+  and **No stat from the carrier**, and agrees with the figures above it.
+- **By country**, **when people click**, recent broadcasts and the breakdowns by SMS type
+  and by sender ID.
+- **Health**: your gateway account, and your sender IDs and templates by status. Only
+  approved ones are offered when you send.
 
-<Frame caption="The SMS dashboard.">
+<Frame caption="The SMS dashboard: six figures, SMS per day and the path from submitted to reply.">
   <img className="block dark:hidden" src="/images/shots/sms-dashboard-light.webp" alt="The SMS dashboard with its figures, the SMS per day chart and the breakdowns by type, sender and country." />
   <img className="hidden dark:block" src="/images/shots/sms-dashboard-dark.webp" alt="The SMS dashboard with its figures, the SMS per day chart and the breakdowns by type, sender and country." />
+</Frame>
+
+<Frame caption="Further down: what went wrong, what the carrier said word for word, by country and recent broadcasts.">
+  <img className="block dark:hidden" src="/images/shots/sms-dashboard--breakdowns-light.webp" alt="The lower half of the SMS dashboard over 30 days: what went wrong, what the carrier said word for word, by country and recent broadcasts." />
+  <img className="hidden dark:block" src="/images/shots/sms-dashboard--breakdowns-dark.webp" alt="The lower half of the SMS dashboard over 30 days: what went wrong, what the carrier said word for word, by country and recent broadcasts." />
 </Frame>
 
 ## API & playground
 
 People who can configure channels also see **API & playground**, when the plan includes
-API access: the SMS gateway's own API with its documentation, a live runner and code
-samples. For sending from your own software, most integrations use the
-[OMNI API](/developers/overview) instead, which also manages
-[sender IDs](/api-reference/sms/list-senders) and
+API access: the FireFlo gateway's own API — its calls for health, balance, sending and
+sender IDs — with its documentation, a live runner and code samples. For sending from
+your own software, most integrations use the [OMNI API](/developers/overview) instead,
+which also manages [sender IDs](/api-reference/sms/list-senders) and
 [templates](/api-reference/sms/list-templates).
 
-## Replies, opt-outs and limits
+<Frame caption="API & playground: the gateway's own calls, to read and to try.">
+  <img className="block dark:hidden" src="/images/shots/sms-connector--api-light.webp" alt="The SMS API & playground page, listing the gateway's calls for health, balance, sending and sender IDs." />
+  <img className="hidden dark:block" src="/images/shots/sms-connector--api-dark.webp" alt="The SMS API & playground page, listing the gateway's calls for health, balance, sending and sender IDs." />
+</Frame>
 
-- Replies arrive in the [Inbox](/using/inbox) in the person's SMS thread.
+## Replying by SMS in the Inbox
+
+Replies arrive in the [Inbox](/using/inbox) in the person's SMS thread, and you answer
+from the same reply box as on every channel.
+
+- **Sender and type are asked once.** When your account has more than one approved
+  sender ID or more than one SMS type, the first SMS reply to a person asks which to
+  use — "Send this SMS as" — offering first the sender they wrote to. The answer is
+  remembered for that person, on any device, and asked again only when something must
+  be chosen.
+- **One quiet line** under the text shows who the SMS is from, its type, the characters
+  and parts, and how many TLVs go with it. **⋯ → Sender, type and TLVs** changes them.
+  An AI draft a person sends uses that person's remembered values.
+- **A template from the Inbox**: **⋯ → Template** opens one panel, in **Easy** or
+  **Advanced** (remembered for you; Easy at first). Easy is the template, its blanks,
+  the preview and Send. Advanced adds the sender ID, the SMS type, the cost and **Sent
+  with this SMS**: the TLVs with their tag and value, which you can change, add, remove
+  or put back for that one message. With stamping off for your account there is no TLV
+  block. The SMS is sent through the conversation, so it is checked, stamped, charged and
+  filed like a typed reply.
+- **Consent follows the SMS type.** An SMS sent from the Inbox is checked for consent by
+  its type: a type whose consent check is **Marketing** is refused for someone who
+  stopped SMS offers. FireFlo sets the check for each type, as Transactional or
+  Marketing; a type with none set counts as Marketing when "promo" or "marketing" is in
+  its name.
+- An SMS reply sent from the Inbox stays in the conversation; it doesn't appear in the
+  broadcasts list.
+
+## Opt-outs and limits
+
 - **STOP** stops a person on every channel; do-not-contact and quiet hours are always
   honoured. With the [Customer data](/batteries/customer-data) battery, people can stop
   SMS alone, or SMS marketing alone.
 - When your provider enforces approval, a message from an unapproved sender ID, or one
   that matches no approved template, is refused. See
   [Sender IDs, templates and stamps](/channels/sms-sender-ids-and-stamps).
-- An SMS reply sent from the Inbox stays in the conversation; it doesn't appear in the
-  broadcasts list.
 - For a reseller's customer, an SMS broadcast **pauses** when the customer runs out of
   units, or the reseller out of credit, and carries on when units arrive. A refusal the
   gateway reports late still fails that message.

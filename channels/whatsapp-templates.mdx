@@ -1,24 +1,57 @@
 ---
 title: "WhatsApp templates"
-description: "How to make WhatsApp message templates and send them for Meta's approval, edit and delete them, and use them to start conversations and send broadcasts."
+description: "How to make WhatsApp message templates and send them for Meta's approval, read a template's own page — status, quality and history — copy, edit and delete them, and use them to start conversations and send broadcasts."
 ---
 
 A **template** is a message Meta has approved in advance. It is the only thing you can
 send to someone outside the [24-hour window](/channels/whatsapp#conversations-and-the-24-hour-window)
 — so every conversation you start, and every WhatsApp broadcast, uses one.
 
-**WhatsApp → Templates** lists your templates, synced live from Meta. Search by name, or
-filter by status and category.
+## The templates list
 
-<Frame caption="WhatsApp templates, synced live from Meta.">
-  <img className="block dark:hidden" src="/images/shots/whatsapp-templates-light.webp" alt="The template builder with the header, body and buttons on the left and the phone preview on the right." />
-  <img className="hidden dark:block" src="/images/shots/whatsapp-templates-dark.webp" alt="The template builder with the header, body and buttons on the left and the phone preview on the right." />
+**WhatsApp → Templates** lists every template your account has at Meta, read from Meta.
+Search by name, or filter by status and category; search, filters and **New template**
+sit in one bar above the table. Search and filters are kept in the page's address, so
+**← Templates** brings you back to the same view.
+
+The **Quality** column shows how Meta rates each template: **High**, **Medium** or
+**Low**.
+
+Each row's actions are icons, with their name when you point at them: **View**,
+**Copy**, **Edit**, **Use in Send** and **Delete**. An action that isn't allowed for a
+template is greyed, and says why when you point at it. On a phone a row shows the name,
+a short line and the status; the actions are on the template's page.
+
+## A template's page
+
+Click a template to open its own page. It shows, at once:
+
+- **the status and four key figures** — Status, Quality, whether it **Can be sent**, and
+  how many of its broadcast messages were delivered in the last 30 days;
+- **one plain line on what the state means**, such as "Meta approved it. It can be
+  sent.", with Meta's reason when it was rejected;
+- **the message as a phone shows it**, and the template's details: name, language,
+  category, blanks, and who it belongs to;
+- **Reputation**: where the template stands with Meta, from Active to Paused and
+  Disabled, how close it is to being disabled, its rating over time, and what usually
+  helps. Meta gives a colour only, not the numbers behind it;
+- **your broadcasts of the last 30 days** that used it — sent, delivered and failed,
+  each broadcast linked. Single sends are not counted;
+- **History**: when it was submitted, and Meta's notices about its status, quality and
+  category.
+
+The actions are at the top: **Copy**, **Edit**, **Delete** and **Send**. On a phone,
+Copy and Send stay in a bar at the bottom.
+
+<Frame caption="A template's own page: status, quality and delivery, what the state means, the message, its reputation with Meta and the broadcasts that used it.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-templates--template-page-light.webp" alt="An approved template's page with its wording, its rating over time and the broadcasts that used it." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-templates--template-page-dark.webp" alt="An approved template's page with its wording, its rating over time and the broadcasts that used it." />
 </Frame>
 
 ## Make a template
 
 In **WhatsApp → Templates**, choose **New template**. The form is in sections, with a
-live preview of the message beside it.
+live preview of the message on a phone beside it.
 
 <Steps>
   <Step title="Name, category and language">
@@ -28,31 +61,45 @@ live preview of the message beside it.
   </Step>
   <Step title="Header (optional)">
     Text, or an **image**, a **video** or a **PDF**. Files go at Meta's sizes: images up
-    to 5 MB, video (MP4) up to 16 MB, PDF up to 100 MB.
+    to 5 MB, video (MP4) up to 16 MB, PDF up to 100 MB. Meta needs a sample file to
+    review.
   </Step>
   <Step title="Body">
     The message itself. Mark the parts that change with numbered variables, `{{1}}`,
-    `{{2}}` and so on, and give a sample value for each: Meta asks for them.
+    `{{2}}` and so on, and give a sample value for each: Meta refuses variables without
+    samples.
   </Step>
   <Step title="Footer and buttons (optional)">
     A footer, and buttons: **quick reply**, **visit website**, **call number** or **copy
-    code**.
+    code**. A link button can be made with **Opens a file chosen when sending**: you
+    then attach the file each time you send.
   </Step>
   <Step title="Send for approval">
-    A checklist names anything Meta would refuse before it is sent. The template then
-    waits while Meta reviews it.
+    **Before you send** names anything Meta would refuse. The template then waits while
+    Meta reviews it.
   </Step>
 </Steps>
+
+<Frame caption="The template builder: header, body and buttons on the left, the phone preview on the right.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-templates-light.webp" alt="The template builder with the header, body and buttons on the left and the phone preview on the right." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-templates-dark.webp" alt="The template builder with the header, body and buttons on the left and the phone preview on the right." />
+</Frame>
 
 ```text
 Hi {{1}}, your order {{2}} has shipped and arrives {{3}}.
 ```
 
+<Frame caption="An image header, quick reply and website buttons, and the list of what is still missing before it can go to Meta.">
+  <img className="block dark:hidden" src="/images/shots/whatsapp-templates--builder-light.webp" alt="The template builder with an image header, the body written, quick reply and website buttons, the phone preview and a list of what is still missing." />
+  <img className="hidden dark:block" src="/images/shots/whatsapp-templates--builder-dark.webp" alt="The template builder with an image header, the body written, quick reply and website buttons, the phone preview and a list of what is still missing." />
+</Frame>
+
 **Authentication** templates have their own form: the security line, how long the code
 is valid, and the copy-code button.
 
 With the [Catalogue](/batteries/catalogue) battery, the builder also makes **View
-catalog** and **View items** templates.
+catalog** and **View items** templates. A broadcast offers them only when a Meta
+catalogue is connected on your own WhatsApp Business Account.
 
 ## Its status
 
@@ -68,13 +115,17 @@ point at the badge.
 
 Meta decides how long review takes.
 
-## Edit or delete
+## Copy, edit or delete
+
+**Copy** opens the builder filled in from the template, under a new name. Nothing is
+sent to Meta until you submit it. A header picture, video or PDF must be chosen again,
+because Meta does not give the sample back.
 
 **Edit** is offered on approved and rejected templates. You can change the body and
 footer; the edit goes back to Meta, and the template is **Waiting** until it is approved
 again.
 
-**Delete** removes the template at Meta.
+**Delete** asks first, then removes the template at Meta.
 
 <Note>
   On a number FireFlo hosts for you, you see and use only the templates your account
@@ -86,20 +137,20 @@ again.
 
 ## Send with a template
 
-- **Send WhatsApp** offers approved templates only. Fill in each variable, then send to
-  numbers, contacts or segments. See [Send WhatsApp](/channels/whatsapp#send-whatsapp).
+- **Use in Send**, or **Send** on a template's page, opens [Send](/using/send) with the
+  template chosen. Fill in each variable, then send to numbers, contacts, a file, a
+  segment or an audience. See [Send WhatsApp](/channels/whatsapp#send-whatsapp).
 - In a [broadcast](/using/broadcasts), fill each variable from a column of your
-  recipient list (start typing `{{` or pick from the list), or type your own text. The
-  preview shows the message as the first person will see it.
+  recipient list, or type your own text. The preview shows the message as the first
+  person will see it.
+- A template with a **picture, video or PDF header** goes to any number of people, can
+  be scheduled and can be used in a broadcast: attach the file, or paste a link — one
+  for everyone, or a column so each person gets their own.
 - For a template that opens your catalogue, a broadcast lets you choose the product
   shown on its card — or leave it empty to open the catalogue itself.
 
-- **Send WhatsApp** also sends a template with an image, video or PDF header: choose the
-  file to go with it. Such a send goes to up to 20 people at once.
-
-Some approved templates can't be sent from these screens yet, and are greyed out with
-the reason: a media-header template in a broadcast, one whose header has a variable,
-and one with a button that needs its own value.
+A template whose header text has a variable can't be sent from the Send page, and is
+greyed out with the reason.
 
 ## From your own software
 

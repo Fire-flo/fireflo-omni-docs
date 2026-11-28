@@ -1,20 +1,50 @@
 ---
 title: "RCS templates"
-description: "How to write an RCS template — text, rich card, carousel or a message with a file — add buttons and variables, and get it approved by each bot you send through."
+description: "How to write an RCS template — text, rich card, carousel or a message with a file — add buttons and variables, get it approved by each bot you send through, and read its own page."
 ---
 
 Every RCS message is a **template**. You write it once in OMNI, then submit it to each
 bot you send through; **each bot approves it separately**. A number can only be sent a
 template the bot routed to its country has approved.
 
-**RCS → Templates** lists your templates with their type, their variables and their
-**Approval by bot**. Filter by **Waiting for approval**, **Approved somewhere** or
-**Rejected**, or search by name.
+## The templates list
+
+**RCS → Templates** lists your templates with their kind, their blanks and where each
+stands on each of your bots. Filter by **Waiting for approval**, **Approved somewhere**
+or **Rejected**, or search by name; search, filters, **New broadcast** and **New
+template** sit in one bar above the table. Search and filters are kept in the page's
+address, so **← Templates** brings you back to the same view.
+
+Each row's actions are icons, with their name when you point at them: **View**,
+**Copy**, **Edit** and **Delete**. An action that isn't allowed for a template is
+greyed, and says why when you point at it. On a phone a row shows the name, a short line
+and the status; the actions are on the template's page.
+
+<Frame caption="RCS → Templates: each template's kind and where it stands on each bot, with its actions as icons.">
+  <img className="block dark:hidden" src="/images/shots/more-channels-rcs-light.webp" alt="The RCS templates list: each template's kind, its status with each bot, and View, Copy, Edit and Delete." />
+  <img className="hidden dark:block" src="/images/shots/more-channels-rcs-dark.webp" alt="The RCS templates list: each template's kind, its status with each bot, and View, Copy, Edit and Delete." />
+</Frame>
 
 <Note>
-  With no bots yet, templates can be written but not submitted. Set up bots and routes in
-  [RCS settings](/channels/rcs#how-you-connect) first.
+  With no bots yet, templates can be written but not submitted. On your own provider
+  account, add bots in [RCS settings](/channels/rcs#how-you-connect) first; on FireFlo's
+  bots, ask FireFlo or your reseller.
 </Note>
+
+## A template's page
+
+Click a template to open its own page. It shows, at once:
+
+- **the status and four key figures**, and one plain line on what the state means;
+- **the message as a phone shows it**;
+- **Approval by bot**: where the template stands on each bot, with **Check approval**;
+- **Delivery**: sent, delivered, failed and button taps from your broadcasts of the
+  last 30 days, and those broadcasts, each linked. Single sends and sends through the
+  API are not counted;
+- **History**.
+
+The actions are at the top. On a phone, **Copy** and **Send** stay in a bar at the
+bottom. **Edit** opens the builder.
 
 ## Write a template
 
@@ -63,7 +93,7 @@ Each button has text of up to 25 characters and does one thing:
 
 | Button | Does |
 | :--- | :--- |
-| **Open a link** | Opens a web address. Variables work here too: `https://acme.in/pay/{{ref}}`. |
+| **Open a link** | Opens a web address. Variables work here too: `https://acme.in/pay/{{ref}}`. Made with **Opens a file chosen when sending**, it opens a file you attach each time you send. |
 | **Call a number** | Dials the number you give. |
 | **Quick reply** | Sends its text back as the person's answer, into your Inbox. |
 | **Share location** | Asks the person to share where they are. |
@@ -103,19 +133,25 @@ and carousel templates are usable on it at once.
 **Already made it at the provider?** Link a template you made there: choose the **bot**,
 enter **its template id there**, and OMNI asks the provider how it stands.
 
-## Change or delete
+## Copy, change or delete
+
+**Copy** opens the builder filled in from the template, under a new name. Nothing is
+submitted to any bot until you submit it. It is the way to new wording, or a new card
+picture, for a template a bot already has.
 
 A template can be changed only while no bot has it — or every bot turned it down. Once a
-bot has it, the page says so and the content is locked; write a new template for new
-wording.
+bot has it, the page says so and the content is locked; copy it, or write a new
+template, for new wording.
 
 **Delete** removes the template from OMNI. It stays at the provider.
 
 ## Send it
 
-Approved templates are offered in **Send RCS** and in RCS
-[broadcasts](/using/broadcasts), where each `{{variable}}` is filled from a column or
-with your own text. See [Send RCS](/channels/rcs#send-rcs).
+Approved templates are offered on the [Send page](/using/send) with RCS chosen, and in
+RCS [broadcasts](/using/broadcasts), where each `{{variable}}` is filled from a column or
+with your own text. A card's picture is approved with the template, so it can't change
+for one send; the form offers **Copy the template** instead. See
+[Send RCS](/channels/rcs#send-rcs).
 
 ## Who may
 

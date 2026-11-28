@@ -1,6 +1,6 @@
 ---
 title: "RCS"
-description: "How RCS reaches people with rich cards and buttons, how bots and routes by country decide who sends each message, the providers you can connect, and how to send RCS and read its figures."
+description: "How RCS reaches people with rich cards and buttons, how bots chosen by country send each message, bots FireFlo sets up for you, the providers you can connect, and how to send RCS and read its dashboard."
 ---
 
 RCS puts rich messages — cards, carousels, pictures and buttons — into the phone's own
@@ -16,10 +16,11 @@ holds on every path: Send RCS, broadcasts, the Inbox and the API. The menu then 
 
 Three things decide whether a message can go to a number:
 
-1. **A route for its country.** A route names the bot that sends to one country. A
-   number in a country with no route is skipped. A number's country is read from the
-   same country list used for prices, so the bot chosen and the price charged always
-   agree.
+1. **A bot for its country.** On FireFlo's bots, a number goes to the bot routed to its
+   country for your account, or else to your bot that covers that country. On your own
+   provider account, it goes by your [routes](#routes). A number in a country no bot
+   covers is skipped. A number's country is read from the same country list used for
+   prices, so the bot chosen and the price charged always agree.
 2. **The bot.** Each bot is approved by the provider for some countries, chosen from a
    list (several per bot; a country can be on several bots), and is of one type:
    **Promotional**, **Transactional** or **OTP**.
@@ -28,7 +29,7 @@ Three things decide whether a message can go to a number:
    reason.
 
 Skipped numbers aren't sent and show the reason — "No RCS route for…" or "…isn't
-approved on… yet" — so you can fix the route or the approval.
+approved on… yet" — so you can fix the route or the approval, or ask FireFlo to.
 
 ## How you connect
 
@@ -36,17 +37,35 @@ Open **RCS → Settings**. Under **How you connect**, choose one of two:
 
 <Tabs>
   <Tab title="FireFlo's bots">
-    Bots FireFlo runs and routes by country. Nothing to set up. **Your bots** lists the
-    bots you may use, with the countries each sends to and its approved templates; ask
-    FireFlo, or your reseller, to add one.
+    Bots FireFlo runs. Nothing to set up. **Your bots** lists the bots you may use, with
+    the countries each sends to and its approved templates; ask FireFlo, or your
+    reseller, to add one. There is no **Routes** section: each country goes to the bot
+    that covers it, and FireFlo changes routes for you when needed.
 
     If Settings says FireFlo hasn't routed a bot for you yet, ask support@fireflo.au.
 
     A bot that several customers share is **send only**: replies to it reach no
-    customer, so they don't come to your Inbox. Send RCS and the bot's card say so. A
-    bot given to your account alone works as before.
+    customer, so they don't come to your Inbox. Send RCS and the bot's card say so.
+
+    **A bot FireFlo sets up for your account alone** sends only for you, so its replies
+    always reach your Inbox. It is charged like any of FireFlo's bots. Your RCS settings
+    (**Channels → RCS**) show each such bot and its health, with no credentials or set-up
+    to manage:
+
+    - whether it is **connected** to the provider;
+    - whether **delivery reports** are arriving;
+    - the **last message sent**;
+    - whether **replies reach the Inbox**;
+    - whether the provider has **slowed sending**.
+
+    A bot still **being set up** is shown, but nothing is sent through it until it is
+    live.
   </Tab>
   <Tab title="My own provider account">
+    Connecting your own provider account is **off unless FireFlo allows it** for your
+    account (or, for a reseller's customer, your reseller); until then this choice is
+    hidden. An account already on its own provider login keeps it, and the full page.
+
     Your provider login and your own bots. Choose your **provider** and enter the login
     it asks for; **Save and test** checks it. Your provider must allow OMNI's server to
     connect to your account. Messages on your own account use no OMNI units.
@@ -71,8 +90,7 @@ Open **RCS → Settings**. Under **How you connect**, choose one of two:
   </Tab>
 </Tabs>
 
-If you are a reseller's customer, the page says who bills you, and your reseller decides
-whether you may connect your own provider account; if not, that choice is hidden.
+If you are a reseller's customer, the page says who bills you.
 
 ### Bots
 
@@ -95,7 +113,7 @@ one.
 
 ### Routes
 
-The **Routes** section lists, for each country you can reach, the bot that sends there
+On your own provider account, the **Routes** section lists, for each country you can reach, the bot that sends there
 and whether the route is **Yours** or the **FireFlo default**. To add one, pick a
 **Country** and a **Bot**, then **Add route**. Your own route for a country takes the
 place of FireFlo's default; removing it brings the default back.
@@ -109,26 +127,35 @@ RCS sends approved templates only — never typed text. See
 
 ## Send RCS
 
-**RCS → Send RCS** sends one approved template, laid out like Send WhatsApp.
+RCS is sent from the [Send page](/using/send), which works the same way for every
+channel: **Who**, **From**, **Message** and **When**, with the message drawn on a phone.
+**RCS → Send RCS** opens it with RCS chosen; its own address still works. It sends one
+approved template.
 
 <Steps>
-  <Step title="To">
-    Type numbers or pick contacts (up to 500), or choose a file (CSV, XLSX or XLS), a
-    segment or, with Customer data, an audience. Each number goes through the bot its
-    country routes to; the page says which bot will send.
+  <Step title="Who">
+    Type numbers or pick contacts, or choose a file (CSV, XLSX or XLS), a segment or,
+    with Customer data, an audience. More than 10 typed numbers, a file, a segment or an
+    audience go through the review and run as a [broadcast](/using/broadcasts). Each
+    number goes through the bot for its country; the page says which bot will send.
   </Step>
   <Step title="Template">
     Choose a template approved by at least one of your bots.
   </Step>
   <Step title="Fill the variables">
     Give a value for each `{{variable}}` in the template. With a file, a segment or an
-    audience in To, a variable can take a field instead, and the send is reviewed first
-    and runs as a [broadcast](/using/broadcasts).
+    audience in Who, a variable can take a field instead. Where the template takes a
+    link, **Paste a link** gives one for everyone, or a column so each person gets their
+    own; **Attach a file** stores a file and sends its link. A card's picture is
+    approved with the template and can't change for one send: the form says so and
+    offers **Copy the template**.
   </Step>
   <Step title="Check the cost and send">
     Beside **Send**, the page shows what it will cost: the amount, or for a reseller's
     customer the units it uses and how many are left, or **Billed by your provider** on
-    your own provider account. **Send later** schedules it.
+    your own provider account. **When** sends now or later. **Send a test to me** sends
+    the message as filled in to your own number; it is a real message and is charged
+    like one.
   </Step>
 </Steps>
 
@@ -163,17 +190,31 @@ the message is filed in the person's Inbox thread.
   on every kind of button are counted for the broadcast's figures.
 - The Inbox shows **sent, delivered and read ticks** on RCS messages, failures in words,
   and places and files the person sends.
-- You can send an approved template from inside the conversation. Typed free-form
-  replies stay off on RCS.
+- You can send an approved template from inside the conversation, from **⋯ → Template**
+  in the reply box; **Advanced** shows the bot it goes through. Typed free-form replies
+  stay off on RCS.
 - Replies to a bot that several customers share reach no customer (see
   [How you connect](#how-you-connect)).
 
 ## The RCS dashboard
 
-**RCS → Dashboard** shows what went out, what came back and what was tapped, for the
-period you pick: **Messages sent**; **Delivered** (phones that showed it); **Read** (with
-replies); **Button taps** and how many people tapped; a **Traffic** chart of sent, failed
-and replies; and the **Most tapped buttons**.
+**RCS → Dashboard** is laid out like every channel's
+[dashboard](/using/dashboard): pick **Today**, **7 days**, **30 days** or **Custom**, and
+each figure is compared with the period before.
+
+- **Sent**, **Delivered on RCS** (the share of messages that got an answer), **Read** —
+  which says its base, such as "3 of 4 delivered" — **Button taps** and how many people
+  tapped, **Replies**, and **Cost**, shown only to people who may see Billing.
+- **Messages per day**, and the path **from sent to reply**: sent, delivered, read,
+  tapped and replied. Tapped counts people, not taps.
+- **What went wrong**, **by country**, **when people tap**, recent broadcasts with their
+  button taps, the **most tapped buttons**, **by kind of message**, your bots and
+  templates, and a short To do.
+
+<Frame caption="The RCS dashboard: six figures, messages per day, the path from sent to reply and each broadcast's taps.">
+  <img className="block dark:hidden" src="/images/shots/more-channels-rcs--dashboard-light.webp" alt="The RCS dashboard over 30 days, with messages read and the button taps of each broadcast." />
+  <img className="hidden dark:block" src="/images/shots/more-channels-rcs--dashboard-dark.webp" alt="The RCS dashboard over 30 days, with messages read and the button taps of each broadcast." />
+</Frame>
 
 ## Opt-outs
 

@@ -36,7 +36,12 @@ A **sender ID** is the name people see your SMS come from.
   </Step>
 </Steps>
 
-<Frame caption="Sender IDs, with each one's status.">
+<Frame caption="Request a sender ID: the name, a label for you and the reason your provider reads.">
+  <img className="block dark:hidden" src="/images/shots/sms-senders--request-light.webp" alt="The Request a sender ID dialog, with the label and the reason the provider reviews." />
+  <img className="hidden dark:block" src="/images/shots/sms-senders--request-dark.webp" alt="The Request a sender ID dialog, with the label and the reason the provider reviews." />
+</Frame>
+
+<Frame caption="SMS → Sender IDs: each sender ID with its status, its stamps and when it last changed.">
   <img className="block dark:hidden" src="/images/shots/sms-senders-light.webp" alt="The sender IDs list with each sender's status, stamps and when it was updated." />
   <img className="hidden dark:block" src="/images/shots/sms-senders-dark.webp" alt="The sender IDs list with each sender's status, stamps and when it was updated." />
 </Frame>
@@ -68,6 +73,34 @@ A **sender ID** is the name people see your SMS come from.
 A **template** is approved wording with **blanks** for the parts that change: a code, a
 name, an amount.
 
+### The templates list
+
+**SMS → Templates** lists your templates with their wording (blanks drawn as chips),
+status, stamps and when each last changed. Search, the status filter and **New
+template** sit in one bar above the table. Search and filters are kept in the page's
+address, so **← Templates** brings you back to the same view.
+
+Each row's actions are icons, with their name when you point at them:
+
+| Icon | Does |
+| :--- | :--- |
+| **View** | Opens the template. |
+| **Copy** | Opens the template form filled in, under a new name. Nothing is submitted until you submit it. |
+| **Edit** | Changes the template (see the warning below). |
+| **Use in Send** | Opens [Send](/using/send) with this template chosen. |
+| **Withdraw** | Takes back a request still waiting for approval. |
+| **Delete** | Removes the template. |
+
+An action that isn't allowed for a template is greyed, and says why when you point at
+it. On a phone the actions sit under the template's name.
+
+<Frame caption="SMS → Templates: wording with its blanks, status and stamps, and the actions as icons.">
+  <img className="block dark:hidden" src="/images/shots/sms-templates-light.webp" alt="The SMS templates list with each template's name, wording and status." />
+  <img className="hidden dark:block" src="/images/shots/sms-templates-dark.webp" alt="The SMS templates list with each template's name, wording and status." />
+</Frame>
+
+### A new template
+
 <Steps>
   <Step title="Start a template">
     Open **SMS → Templates** and choose **New template**.
@@ -77,16 +110,17 @@ name, an amount.
   </Step>
   <Step title="Write the wording">
     Use **Insert a blank** to add the parts that change. Under the box, OMNI shows an
-    example message the template would accept, with its number of segments.
+    example message the template would accept, with its number of segments, and a
+    preview of how it reads from a sender ID you choose.
   </Step>
   <Step title="Submit for approval">
     Add a **note for the reviewer** if it helps — a registration reference, for example.
   </Step>
 </Steps>
 
-<Frame caption="SMS templates, with their blanks drawn as chips.">
-  <img className="block dark:hidden" src="/images/shots/sms-templates-light.webp" alt="The SMS templates list with each template's name, wording and status." />
-  <img className="hidden dark:block" src="/images/shots/sms-templates-dark.webp" alt="The SMS templates list with each template's name, wording and status." />
+<Frame caption="New template: the wording with its blanks, a note for the reviewer, and the preview from a chosen sender.">
+  <img className="block dark:hidden" src="/images/shots/sms-templates--new-light.webp" alt="The New template dialog with its wording and blanks, a note for the reviewer, and the preview from a chosen sender." />
+  <img className="hidden dark:block" src="/images/shots/sms-templates--new-dark.webp" alt="The New template dialog with its wording and blanks, a note for the reviewer, and the preview from a chosen sender." />
 </Frame>
 
 ### Blanks
@@ -125,10 +159,15 @@ OMNI refuses wording that could never match safely:
 
 ## Many at once
 
-The **⋯** menu on both screens imports and exports the list as a CSV or Excel file. An
+The **⋯** menu on both screens has **Import from CSV or Excel** and **Export CSV**. An
 export has exactly the columns an import reads, so a downloaded list is a working file.
 After an import, OMNI says how many rows were submitted and how many refused, and lets
 you download the refused rows with their reasons.
+
+<Frame caption="The ⋯ menu: import sender IDs from a CSV or Excel file, or export them.">
+  <img className="block dark:hidden" src="/images/shots/sms-senders--import-light.webp" alt="The sender IDs list with its menu open on Import from CSV or Excel and Export CSV." />
+  <img className="hidden dark:block" src="/images/shots/sms-senders--import-dark.webp" alt="The sender IDs list with its menu open on Import from CSV or Excel and Export CSV." />
+</Frame>
 
 ## Stamps
 
@@ -143,6 +182,11 @@ Stamping is one switch: **SMS → Settings → Stamps → Stamp SMS with TLVs**.
 - **Off** (the default): no stamp is added to any SMS, including stamps saved on sender IDs
   and templates. They stay saved and are simply not sent.
 - **On**: every SMS carries the stamps that apply to it.
+
+<Frame caption="Stamps: the switch in SMS settings, and a sender ID's own stamps.">
+  <img className="block dark:hidden" src="/images/shots/sms-stamps-light.webp" alt="A sender ID's stamps being edited, and the stamping switch in SMS settings." />
+  <img className="hidden dark:block" src="/images/shots/sms-stamps-dark.webp" alt="A sender ID's stamps being edited, and the stamping switch in SMS settings." />
+</Frame>
 
 ### Where stamps are set
 
@@ -169,13 +213,27 @@ names: the business's on each sender ID (or on every SMS), the template's on eac
 - **The most specific value wins.** When two sources set the same tag, the template's
   value beats the sender ID's, which beats your account's.
 
+<Frame caption="A stamp added to a sender ID. It applies once the sender ID is approved.">
+  <img className="block dark:hidden" src="/images/shots/sms-stamps--sender-stamps-light.webp" alt="A sender ID's edit dialog with a stamp being added; a sender's stamps apply once it is approved." />
+  <img className="hidden dark:block" src="/images/shots/sms-stamps--sender-stamps-dark.webp" alt="A sender ID's edit dialog with a stamp being added; a sender's stamps apply once it is approved." />
+</Frame>
+
 ### Change the stamps of one send
 
-With stamping on, **Send SMS** and **New broadcast** show **Stamps on this send**: the
+With stamping on, the [Send page](/using/send) and **New broadcast** show **Stamps on this send**: the
 stamps the message will carry, from your settings, the sender ID and the template. For
 that one send you can change a value, remove a stamp or add one. **Reset to the saved
 stamps** undoes your changes. Nothing saved in settings, on the sender ID or on the
 template is changed.
+
+<Frame caption="Stamps on this send: the account's saved stamp, and one more added for this send only.">
+  <img className="block dark:hidden" src="/images/shots/sms-stamps--this-send-light.webp" alt="Send SMS with an approved template and Stamps on this send open: the account's saved stamp and one more added for this send only." />
+  <img className="hidden dark:block" src="/images/shots/sms-stamps--this-send-dark.webp" alt="Send SMS with an approved template and Stamps on this send open: the account's saved stamp and one more added for this send only." />
+</Frame>
+
+In the [Inbox](/channels/sms#replying-by-sms-in-the-inbox), a template sent in
+**Advanced** shows the same stamps as **Sent with this SMS**, to change for that one
+message.
 
 With stamping off, the send pages show no stamps and the message carries none.
 

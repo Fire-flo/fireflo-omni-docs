@@ -1,9 +1,10 @@
 ---
 title: "Channels"
-description: "The four ways OMNI reaches people — SMS, WhatsApp, RCS and Voice — how each connects, what they all share, and what each battery adds on each one."
+description: "The five ways OMNI reaches people — SMS, WhatsApp, RCS, Email and Voice — how each connects, what they all share, and what each battery adds on each one."
 ---
 
-A **channel** is one way of reaching people. OMNI has four:
+A **channel** is one way of reaching people. OMNI has five, and lists them in this order
+everywhere:
 
 <CardGroup cols={2}>
   <Card title="SMS" icon="message" href="/channels/sms">
@@ -14,8 +15,12 @@ A **channel** is one way of reaching people. OMNI has four:
     Two-way conversations, approved templates, media, buttons and reactions.
   </Card>
   <Card title="RCS" icon="message-lines" href="/channels/rcs">
-    Rich cards, carousels and buttons in the phone's own messages app, sent by bots routed
-    by country.
+    Rich cards, carousels and buttons in the phone's own messages app, sent by bots
+    chosen by country.
+  </Card>
+  <Card title="Email" icon="envelope" href="/channels/email">
+    Email from your own domains, with block-built templates, a suppression list and
+    replies in the Inbox.
   </Card>
   <Card title="Voice" icon="phone" href="/channels/voice">
     Numbers, IVRs, click-to-call, voice broadcasts and voice agents, with a call log and
@@ -27,6 +32,11 @@ Each channel is a separate part of the plan. A channel appears in the menu only 
 plan includes it; until it is connected, its section shows **Settings** alone, badged
 **Set up**.
 
+**A channel that is not on for your account is not shown** on Send, New broadcast,
+Broadcasts, the Delivery report, Analytics → Usage and the home dashboard, so those pages
+offer only what you can use. The **Channels** and **Modules** pages, and the pricing
+pages, still list every channel.
+
 ## Shared connection or your own
 
 Every channel connects one of two ways, chosen on its Settings page under **Connection**
@@ -34,9 +44,10 @@ or **How you connect**:
 
 | | The shared connection | Your own connection |
 | :--- | :--- | :--- |
-| **SMS** | FireFlo's SMS gateway. Included, nothing to set up. | Your own gateway's address and login. |
+| **SMS** | The FireFlo gateway. Included, nothing to set up. | Your own gateway's address and login. |
 | **WhatsApp** | A number FireFlo hosts for you, or a shared number (send-only: replies don't reach your Inbox). No Meta setup. | Your number, in your own WhatsApp Business Account (WABA) and Meta app. |
-| **RCS** | Bots FireFlo runs and routes by country. | Your own login at SmartPing India or Jio Business Messaging, and your own bots. |
+| **RCS** | Bots FireFlo runs and routes by country, or bots FireFlo sets up for your account alone. | Your own login at SmartPing India or Jio Business Messaging, and your own bots — when FireFlo allows it. |
+| **Email** | The platform's own sending service, with the identities it shares with you or your own. | Your own Amazon SES or SMTP server — when FireFlo allows it. |
 | **Voice** | FireFlo's Voice organisation, with numbers FireFlo gives you. | Your own Voice organisation, through its integration key. |
 
 The shared connection is the quickest start. Your own connection gives you everything on
@@ -59,14 +70,22 @@ when the plan includes it and a connection is configured — shared or your own.
 The channels differ in what they carry, but the rest of OMNI treats them alike.
 
 <AccordionGroup>
+  <Accordion title="One Send page">
+    [Send](/using/send) is one page for every channel, with the same four steps — Who,
+    From, Message, When — and the message drawn on a phone as that channel's app shows
+    it. Each channel's own **Send** menu item still works and opens Send with that
+    channel chosen. **New broadcast** uses the same builder, with Review as its last
+    step.
+  </Accordion>
   <Accordion title="The Inbox">
-    Replies on SMS, WhatsApp and RCS land in one [Inbox](/using/inbox), in the person's
-    thread for that channel. You answer on whichever channel you pick under **Reply
-    via**. Calls appear on the contact's timeline instead.
+    Replies on SMS, WhatsApp, RCS and Email land in one [Inbox](/using/inbox), in the
+    person's thread for that channel. You answer on whichever channel you pick under
+    **Reply via**. Calls appear on the contact's timeline instead.
   </Accordion>
   <Accordion title="Contacts and their timeline">
     Every message and call is filed against the [contact](/using/contacts), so their
-    page shows one history across all four channels.
+    page shows one history across all five channels. A contact can have an email
+    address, and can exist without a phone number.
   </Accordion>
   <Accordion title="Consent">
     Every channel honours **do-not-contact**, which stops everything, one-time codes
@@ -76,14 +95,14 @@ The channels differ in what they carry, but the rest of OMNI treats them alike.
     person can instead stop one channel, or only its marketing.
   </Accordion>
   <Accordion title="Broadcasts">
-    A [broadcast](/using/broadcasts) can go out on any channel in the plan. People who
-    opted out are left out before anything is sent.
+    A [broadcast](/using/broadcasts) can go out on any channel that is on for your
+    account. People who opted out are left out before anything is sent.
   </Accordion>
   <Accordion title="Cost before sending">
-    Send SMS, Send WhatsApp, Send RCS and a broadcast's Review show what a send will cost
-    before you confirm: the amount, or for a reseller's customer the units it uses and
-    how many are left, or **Billed by your provider** on your own connection. Type names
-    are the ones on your price list.
+    The Send page and a broadcast's Review show what a send will cost before you
+    confirm: the amount, or for a reseller's customer the units it uses and how many are
+    left, or **Billed by your provider** on your own connection. Type names are the ones
+    on your price list.
   </Accordion>
   <Accordion title="Refusals">
     When a send can't go for reasons of account, money or consent, it says why in the
@@ -91,12 +110,20 @@ The channels differ in what they carry, but the rest of OMNI treats them alike.
     [refusal codes](/developers/errors#why-a-send-was-refused). A suspended account sends
     nothing on any channel; its broadcasts wait.
   </Accordion>
+  <Accordion title="Dashboards">
+    The SMS, WhatsApp, RCS, Email and Voice dashboards share one layout: the period,
+    one attention line when something needs action, six figures compared with the
+    period before, a chart per day, the path from sent to reply, what went wrong,
+    where, when people respond, recent broadcasts, the channel's own blocks, health and
+    a short To do. "Sent" and "% delivered" mean the same on every dashboard. See
+    [the dashboard](/using/dashboard).
+  </Accordion>
   <Accordion title="The delivery report">
     What happened to each message — sent, delivered, read, failed and why — is on the
     [delivery report](/using/delivery-report), whatever the channel.
   </Accordion>
   <Accordion title="The OMNI API">
-    The [OMNI API](/developers/overview) sends on every messaging channel, with
+    The [OMNI API](/developers/overview) sends on the messaging channels, with
     [failover](/developers/messages-with-failover) from one to the next, and
     [places calls](/developers/calls) on Voice.
   </Accordion>
@@ -111,10 +138,14 @@ A battery adds the rows below only when it is in the account's plan.
 | :--- | :--- | :--- | :--- | :--- |
 | **AI Agents** | Agents reply by filling in an approved DLT template; draft new templates; run workflows ("Reply 1 or 2"); answer questions about broadcasts. | Agents reply in free text inside the 24-hour window and by template outside it; draft and submit templates; run workflows with reply buttons; answer questions about broadcasts. | Answer questions about broadcasts. Agents don't reply on RCS, since it carries approved templates only. | — |
 | **Calendar** | Reminders, confirmations and booking codes by SMS when there's no WhatsApp route and the text matches a DLT template. | Reminders with Confirm, Reschedule and Cancel buttons; a list of free times to book from; booking codes. | — | — |
-| **Catalogue** | Products as names, prices and a link to your catalogue page. | Products pushed to your Meta catalogue; product cards and lists people can order from (on your own number); carts become orders. | Products as names, prices and a link to your catalogue page. | — |
+| **Catalogue** | Products as names, prices and a link to your catalogue page. | On your own WhatsApp Business Account with a Meta catalogue connected: products pushed to the catalogue; product cards and lists people can order from; carts become orders. | Products as names, prices and a link to your catalogue page. | — |
 | **Customer data** | Per-channel consent, opt-in for marketing, your own stop and start words, the preference page, audiences and traits. | The same. | The same. | Voice appears in consent and on the preference page, so someone can stop calls without stopping messages. |
 | **Pipelines** | Messages on a deal's timeline; a contact's deals beside their thread. | The same. | The same. | — |
 | **Tickets** | Raise a conversation as a ticket that stays in step with it. | The same. | The same. | — |
+
+**On Email**, workflows and AI agents can use Email, Calendar can send its reminders by
+email, Customer data records consent for Email, and a Pipelines form's first message can
+go by email. See [Email](/channels/email#email-with-batteries).
 
 The channel pages say more about each row.
 
