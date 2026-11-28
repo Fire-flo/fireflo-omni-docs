@@ -125,6 +125,10 @@
                 "pages": ["channels/rcs", "channels/rcs-templates"]
               },
               {
+                "group": "Email",
+                "pages": ["channels/email"]
+              },
+              {
                 "group": "Voice",
                 "pages": ["channels/voice", "channels/voice-numbers-and-ivrs", "channels/voice-calls"]
               }
@@ -143,7 +147,9 @@
                   "batteries/catalogue",
                   "batteries/customer-data",
                   "batteries/pipelines",
-                  "batteries/tickets"
+                  "batteries/tickets",
+                  "batteries/short-links",
+                  "batteries/lead-finder"
                 ]
               }
             ]
