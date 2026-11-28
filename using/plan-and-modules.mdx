@@ -3,9 +3,9 @@ title: "Plan and modules"
 description: "What your plan includes, where your subscription stands, how to pay, and which channels and batteries your account has."
 ---
 
-Two screens under **Billing** answer **"what have we got?"**: **Plan** for the
-subscription, and **Modules** for the channels and batteries it gives you. Modules is
-reached from the Plan page: **Your channels and batteries →**.
+Two screens answer **"what have we got?"**: **Plan** for the subscription, and
+**Modules** for the channels and batteries it gives you. Modules is reached from the Plan
+page: **Your channels and batteries →**.
 
 **Who can use them:** Owner, Admin and Billing. Switching to another plan needs the
 **Owner** or **Admin** role.
@@ -54,22 +54,32 @@ What each plan includes, and what it costs, is set by FireFlo. See
   <img className="hidden dark:block" src="/images/shots/billing-plan--modules-dark.webp" alt="The account's Modules: each channel and battery as on, set up, suspended or off." />
 </Frame>
 
-Modules lists, in two sections, what your account has:
+Modules lists what your account has:
 
 - **Channels**: how your messages leave. A channel sends once it is in your plan
   **and** connected.
 - **What else you have**: the batteries, the parts of the panel beyond messaging.
+- **Platform modules**, when your account has any: larger parts of the panel, those your
+  plan includes and those on for everyone.
 
-Each shows one of these states:
+Each shows one of these states, with a line saying why when it isn't simply on:
 
 | State | Meaning |
 | --- | --- |
 | **On** | Your account has it, and it works. A channel whose pocket is empty says so here: its sends wait until money is moved in on [Billing](/using/billing). |
+| **Limited** | It works, but part of it is paused because a module it works with is off. The line says what is paused. |
 | **Set up** | It is in your plan, but not connected yet. Connect it from [Channels](/channels/overview). |
 | **Suspended** | A battery you pay for month by month, off because its fee could not be taken from the wallet. **Renew on Billing** brings it back. |
-| **Off** | It is not in your plan. |
+| **Off** | It is not in your plan, or it was switched off for your account. The line says which. A battery you can buy has **Add it**. |
+| **Held** | It can't run for now: the line reads "Being updated by your provider." |
 
 Things your account can't have at all are left off the list.
+
+### Modules that need each other
+
+Some modules need others to work. When a module is switched off, the modules that need
+it are switched off with it, and whoever switches it off is asked first and told which
+ones go. A module that is off only because something it needs is off says so on its line.
 
 Adding a channel is a change of plan. A battery can also be paid for month by month
 from your wallet — see [Batteries on Billing](/using/billing#batteries) — or switch plan
@@ -77,7 +87,7 @@ above, or write to [support@fireflo.au](mailto:support@fireflo.au).
 
 <CardGroup cols={2}>
   <Card title="Channels" icon="tower-broadcast" href="/channels/overview">
-    SMS, WhatsApp, RCS and Voice.
+    SMS, WhatsApp, RCS, Email and Voice.
   </Card>
   <Card title="Batteries" icon="battery-full" href="/batteries/overview">
     AI Agents, Calendar, Catalogue, Customer data, Pipelines and Tickets.

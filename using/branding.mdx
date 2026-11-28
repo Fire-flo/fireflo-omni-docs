@@ -36,18 +36,25 @@ to your address once it is live.
 Give your customers a panel at an address of your own, such as
 `panel.yourcompany.com`.
 
+<Frame caption="Your own address: the two DNS records to add, each with Copy, and Check DNS.">
+  <img className="block dark:hidden" src="/images/shots/resellers-branding--dns-light.webp" alt="The Branding address section with the two DNS records to add and whether each is found." />
+  <img className="hidden dark:block" src="/images/shots/resellers-branding--dns-dark.webp" alt="The Branding address section with the two DNS records to add and whether each is found." />
+</Frame>
+
 <Steps>
   <Step title="Save your panel's address">
     Enter the address and save it. Changing it later starts the setup again.
   </Step>
   <Step title="Add the records at your DNS provider">
-    The screen shows a **CNAME** record and a **TXT** record. Copy each one to your DNS
-    provider, then choose **Check DNS**. The status moves from *Waiting for your DNS* to
-    *Waiting for your provider* once both are found.
+    The screen shows two records, each with **Copy**: one that points your address at
+    your provider's panel, and a **TXT** record that proves the address is yours. Add
+    both at your DNS provider, then choose **Check DNS**. The status moves from *Waiting
+    for your DNS* to *Waiting for your provider* once both are found.
 
-    The CNAME points at your provider's panel: the address of the reseller above you
-    when it has one of its own, otherwise the main panel. An **A record** to the same
-    server passes the check too, for a domain that cannot hold a CNAME.
+    The first record is a **CNAME** or an **A** record, as the screen names it. It points
+    at your provider's panel: the address of the reseller above you when it has one of
+    its own, otherwise the main panel. An A record to the same server passes the check
+    too, for a domain that cannot hold a CNAME.
   </Step>
   <Step title="Your provider switches it on">
     Your provider adds your address to the panel's server with its certificate, usually

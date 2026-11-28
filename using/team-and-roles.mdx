@@ -1,81 +1,124 @@
 ---
-title: "Team and roles"
-description: "How to add people to your account, give them roles, and make roles of your own."
+title: "Users and roles"
+description: "How to add people to your account, give them roles, make roles of your own, and, for a reseller, decide which customers each person works with."
 ---
 
-Team answers **"who can sign in, and what may each of them do?"** Open it from the
-**Team** icon at the top of the panel.
+Users answers **"who can sign in, and what may each of them do?"** Open **Users** from the
+menu under your name at the top right of the panel.
 
-<Frame caption="Team: everyone who can sign in, with their roles.">
+<Frame caption="Users: everyone who can sign in, with their roles and seats.">
   <img className="block dark:hidden" src="/images/shots/resellers-team-light.webp" alt="The users list with each person's roles and two-factor state, and the Add a user form." />
   <img className="hidden dark:block" src="/images/shots/resellers-team-dark.webp" alt="The users list with each person's roles and two-factor state, and the Add a user form." />
 </Frame>
 
-**Who can use it:** anyone who may see the team (Owner, Admin, Billing, Support and
-Reseller) sees the list. Adding and removing members, and changing roles, needs the
+**Who can use it:** anyone who may see the users (Owner, Admin, Billing, Support and
+Reseller) sees the list. Adding and removing users, and changing roles, needs the
 **Owner** or **Admin** role.
 
 **Plan:** your plan may limit how many people can sign in. Custom roles need a plan
 that includes them.
 
-## Members
+## Users
 
-Each member shows their name, email and roles. *Invitation pending* means they haven't
+Each user shows their name, email and roles. *Invitation pending* means they haven't
 set a password yet; you can send the invitation again. When your plan limits seats,
 the heading shows how many are used.
 
-### Add a member
+### Add a user
 
 <Steps>
   <Step title="Enter who">
-    Under **Add a member**, enter their work email and name.
+    Under **Add a user**, enter their work email and name.
   </Step>
   <Step title="Pick roles">
     Tick one or more roles. You can only pick roles whose permissions you already hold,
     and only an Owner can give the Owner role.
   </Step>
   <Step title="Add">
-    Choose **Add member**. They are emailed a link to set a password. Once every seat is
+    Choose **Add user**. They are emailed a link to set a password. Once every seat is
     used, adding is refused until you remove someone or move to a plan with more.
   </Step>
 </Steps>
 
 ### Change roles or remove someone
 
-Choose **Edit roles** on a member, tick the roles they should hold, and save. Roles you
-can't give or take away are locked. To take someone off the account, remove them.
+Choose **Edit roles** on a user, tick the roles they should hold, and save. Roles you
+can't give or take away are locked. To take someone off the account, choose **Remove**.
 
 Nobody can change their own roles or remove themselves; another Owner or Admin does it.
 
+### Require two-factor sign-in
+
+Switch on **Require two-factor sign-in** and everyone on the account signs in with a code
+from an authenticator app as well as their password. The card says how many people
+haven't set it up yet.
+
 ## Roles
 
-<Frame caption="Roles: FireFlo's shared roles, and your own.">
+<Frame caption="Roles: FireFlo's shared roles, and the permissions a role can carry, by area.">
   <img className="block dark:hidden" src="/images/shots/resellers-team--roles-light.webp" alt="The Roles page with the built-in roles, how many people hold each, and the permissions a role can carry." />
   <img className="hidden dark:block" src="/images/shots/resellers-team--roles-dark.webp" alt="The Roles page with the built-in roles, how many people hold each, and the permissions a role can carry." />
 </Frame>
 
-**Roles** (from the Team screen) lists every role your account can give:
+**Roles** (from the Users screen) lists every role your account can give, with how many
+people hold each and how many permissions it carries:
 
 - **FireFlo's roles**, the same for every account: Owner, Admin, Billing, Support,
   Viewer and Reseller. What each one may do is set out in
   [Plans and roles](/get-started/plans-and-roles).
 - **Your own roles**, marked *Yours*, which only your account can see.
 
+**What a role can carry** lists the permissions grouped by area: the workspace,
+messaging, contacts, billing, channels and each module. A module's roles and permissions
+are offered only while that module is part of your service. Only what your account can
+do is offered.
+
+**Export conversations** lets a person export a conversation from the Inbox. Owner and
+Admin have it; give it to other roles as you need.
+
 ### Make a role of your own
 
 <Steps>
   <Step title="Start a new role">
-    Choose to add a role, and name it after the job, such as "Sales rep".
+    Choose **New role**, and name it after the job, such as "Sales rep".
   </Step>
   <Step title="Pick what it may do">
-    Tick its permissions, grouped by area: workspace, messaging, contacts, billing,
-    channels, downloads and each battery. Only what your account can do is offered;
-    anything your account doesn't have is shown but can't be ticked.
+    Tick its permissions, grouped by area. Anything your account doesn't have is shown
+    but can't be ticked.
   </Step>
   <Step title="Save, then give it">
-    Save the role, then give it to people from **Team** like any other.
+    Save the role, then give it to people from **Users** like any other.
   </Step>
 </Steps>
 
 Making and changing custom roles needs the **Owner** or **Admin** role. On a plan
 without custom roles, the screen says your product doesn't include them.
+
+## Reseller levels and account managers
+
+A reseller's people can be given work on the reseller's own customers. These parts of
+Users appear on a reseller account whose plan includes **Reseller levels**.
+
+### The four customer roles
+
+Four roles for the people who look after your customers: **Customer manager**,
+**Customer billing**, **Customer support** and **Customer viewer**. Give them on
+**Users** like any other role. Whoever holds one reaches only your own customers, and
+only what your account itself may do.
+
+### Account managers
+
+- **Account manager**: each of your customers can have one, chosen from your own users.
+  Set it with **Set** on the customer's page under [Customers](/using/resellers#one-customer).
+  The customers list has an **Account manager** column and a filter by manager.
+- **Allow all customers**: a switch on each of your users. On, the person works with
+  every one of your customers. Off, they work only with the customers they manage.
+- A customer with no account manager is seen only by people with the switch on.
+
+The manager FireFlo gives your own account is separate, and isn't shown to you.
+
+### Activity
+
+**Resellers → Activity** lists what your people did on your customers: by person,
+customer, area and date. Every change of an account manager or of the switch is
+written there, with who made it.

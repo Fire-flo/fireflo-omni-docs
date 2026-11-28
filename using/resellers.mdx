@@ -8,7 +8,10 @@ OMNI for businesses of its own. Each customer is a full OMNI account, under the
 reseller's [brand](/using/branding). It sends with [units](/using/units) the reseller
 gives it; each message is charged to the reseller at the reseller's price.
 
-**Who can use it:** the **Owner** or **Reseller** role.
+Open it from **Billing → Resellers**.
+
+**Who can use it:** the **Owner** or **Reseller** role, and on a plan with Reseller levels
+the four customer roles. See [Users and roles](/using/team-and-roles#reseller-levels-and-account-managers).
 
 **Plan:** the account must be a reseller. FireFlo turns this on; until it does, the
 screen explains that the account isn't set up as a reseller.
@@ -21,7 +24,12 @@ screen explains that the account isn't set up as a reseller.
 
 ## Your customers
 
-At the top of the page:
+<Frame caption="Your customers: each one's status, account manager, units by channel and what you pay for it.">
+  <img className="block dark:hidden" src="/images/shots/resellers-resellers-light.webp" alt="The reseller's customers list with each customer's status, units by channel and monthly cost." />
+  <img className="hidden dark:block" src="/images/shots/resellers-resellers-dark.webp" alt="The reseller's customers list with each customer's status, units by channel and monthly cost." />
+</Frame>
+
+At the top of the page, under **Figures** (**Hide** folds them to one line):
 
 - **You sell units**: 1 unit = 1 message, per channel and product type.
 - **Your pockets pay**: the money that pays for every message your customers send, at your
@@ -33,11 +41,13 @@ If your money runs out on a channel, the page says that every customer's sends t
 paused. If it no longer covers the units your customers hold at your current prices, it
 warns you. Nothing is taken back.
 
-**Unit history** lists the units you gave and took back, and the units you used yourself.
+**Unit history**, at the top right, lists the units you gave and took back, and the units
+you used yourself. See [Units](/using/units#unit-history).
 
-The table lists each customer on one row: its status, its units by channel (for example
-*SMS 1,499 · WhatsApp 1,200*, with **Low** or **None** on a channel that needs units), and
-what **you pay monthly** for it: its plan and any add-ons.
+The table lists each customer on one row: its status, its **Account manager**, its units
+by channel (for example *SMS 1,499 · WhatsApp 1,200*, with **Low** or **None** on a
+channel that needs units), and what **you pay monthly** for it: its plan and any add-ons.
+**Any account manager** narrows the list to one manager's customers.
 
 Your customers hold no money. Their plans and add-ons are charged to your wallet, and
 they send with the units you give them. Each message a customer sends takes one of its
@@ -60,8 +70,10 @@ you see are the gateway's, with when they were read and a **Sync** button. Messa
 customer sends from OMNI, over the API and over its own SMPP login are all counted there.
 The units account holds no money: each message is still charged to you. On an older
 gateway the customer sends under your gateway account and its units are counted in OMNI.
-If the customer sends over SMPP, its login is named there too. Filter by status (*Pending approval*, *Trial*,
-*Active*, *Payment due*, *Suspended*, *Low balance*) or search by name.
+If the customer sends over SMPP, its login is named there too.
+
+Filter by status (*Pending approval*, *Trial*, *Active*, *Payment due*, *Suspended*,
+*Low balance*) or search by name.
 
 ### As a sub-reseller
 
@@ -70,6 +82,11 @@ what it **passed to customers** and what **you hold**. It can pass on only what 
 and asks its own provider for more. It has no pockets and no prices.
 
 ## Set up a customer
+
+<Frame caption="New customer: who they are, their product and trial, and how they send SMS.">
+  <img className="block dark:hidden" src="/images/shots/resellers-resellers--new-customer-light.webp" alt="The New customer dialog a reseller fills in to add an account of its own." />
+  <img className="hidden dark:block" src="/images/shots/resellers-resellers--new-customer-dark.webp" alt="The New customer dialog a reseller fills in to add an account of its own." />
+</Frame>
 
 <Steps>
   <Step title="Start">
@@ -133,6 +150,11 @@ another channel or product type.
 
 Open a customer to manage them. The top of the page tells you where they stand:
 
+<Frame caption="One customer: badges, four figures, the account manager, and the tabs below.">
+  <img className="block dark:hidden" src="/images/shots/resellers-customer-light.webp" alt="A reseller's customer page with its badges, four figures and the Overview, Units and Channels tabs." />
+  <img className="hidden dark:block" src="/images/shots/resellers-customer-dark.webp" alt="A reseller's customer page with its badges, four figures and the Overview, Units and Channels tabs." />
+</Frame>
+
 - **Badges** beside the name: *Waiting for your approval*, *Suspended*, *Sub-reseller*,
   *Payment due*, and when a trial ends.
 - **Who and when**: the owner's email, when they signed up, and when anyone there last
@@ -142,6 +164,10 @@ Open a customer to manage them. The top of the page tells you where they stand:
 - **Four figures**: units left (and whether a type is low or has run out), messages sent
   in the last 30 days with the share delivered, how many people can sign in, and what you
   pay for them each month.
+- **Account manager**: which of your users looks after this customer, with **Set** to
+  choose one. Until someone is set, the customer is seen only by your people with
+  **Allow all customers**. See
+  [Users and roles](/using/team-and-roles#account-managers).
 
 If a channel isn't ready for the customer to send on, a notice above the tabs says why:
 it is still being set up, the gateway refused it (with the gateway's reason), or no SMS
@@ -173,19 +199,16 @@ type is switched on. Where trying again can help, the notice has **Set up again*
   <Tab title="Units">
     **Their units**, each kind with its status, **Give units**, and **Their unit history**.
 
-    For SMS units counted at the gateway you can also set:
-
-    - **Warn below**: the number of units at which the customer's people and yours are
-      emailed, and the kind shows **Low**. Left empty, the line is 10% of the last amount
-      you gave. Everyone is told again at zero.
-    - **Speed limit**: messages a second the customer may send, set separately for SMPP
-      and for sends through OMNI and the HTTP API. It applies to each of its SMS types and
-      comes on top of your own account's limit. Over it, SMPP is answered status `0x58`
-      (throttled) and the HTTP API `429`; OMNI waits and tries again. Empty or 0 means no
-      limit of the customer's own.
+    For SMS units counted at the gateway you can also set **Warn below**: the number of
+    units at which the customer's people and yours are emailed, and the kind shows
+    **Low**. Left empty, the line is 10% of the last amount you gave. Everyone is told
+    again at zero.
   </Tab>
   <Tab title="Usage">
     What they sent in the last 30 days: a total for each channel and a bar for each day.
+
+    **Where it sends**: the countries the customer sends to, as counts of messages only.
+    You never see the text or the numbers.
   </Tab>
   <Tab title="Broadcasts">
     Their broadcasts, newest first: the name, the channel, where it stands, and how many
@@ -193,21 +216,39 @@ type is switched on. Where trying again can help, the notice has **Set up again*
     text or the numbers it went to.
   </Tab>
   <Tab title="Modules">
+    <Frame caption="Modules: what their product includes, each with its state and any limit.">
+      <img className="block dark:hidden" src="/images/shots/resellers-customer--modules-light.webp" alt="A customer's Modules tab: each channel and battery their product includes, shown as on, with any limit." />
+      <img className="hidden dark:block" src="/images/shots/resellers-customer--modules-dark.webp" alt="A customer's Modules tab: each channel and battery their product includes, shown as on, with any limit." />
+    </Frame>
+
     Which modules they have, and whether each comes with their product. To change that,
     change their product or switch a channel under **Overview**.
   </Tab>
   <Tab title="Sending">
-    **Allowed countries**: where they may send, on every channel. Choose **Every country
-    you can send to**, or **Only these countries**. You can choose only from the countries
+    <Frame caption="Sending: where the customer may send, inside your own countries.">
+      <img className="block dark:hidden" src="/images/shots/resellers-customer--countries-light.webp" alt="A customer's Sending tab with Allowed countries, inside the reseller's own." />
+      <img className="hidden dark:block" src="/images/shots/resellers-customer--countries-dark.webp" alt="A customer's Sending tab with Allowed countries, inside the reseller's own." />
+    </Frame>
+
+    **Allowed countries**: where they may send, on every channel. Choose **All
+    countries**, or **Only these countries**. You can choose only from the countries
     your own account may send to. A message to a number anywhere else is refused before
-    it is sent, and isn't charged.
+    it is sent, and isn't charged. SMS the customer sends straight to the gateway over
+    its own SMPP login, not through OMNI, isn't stopped by this list.
+
+    **Speed limit · SMS**, for SMS units counted at the gateway: messages a second the
+    customer may send, set separately for SMPP and for sends through OMNI and the HTTP
+    API. Each field has a short line and an info button that explains it. The limit
+    applies to each of its SMS types and comes on top of your own account's limit. Over
+    it, SMPP is answered status `0x58` (throttled) and the HTTP API `429`; OMNI waits and
+    tries again. Empty or 0 means no limit of the customer's own.
   </Tab>
-  <Tab title="Team">
+  <Tab title="Users">
     **Their people**: who can sign in, their roles, when they last signed in, and
-    invitations still pending. They run their own team. You can send someone a link to
+    invitations still pending. They manage their own users. You can send someone a link to
     set a password: **Send invitation again** for a person who never set one, **Send
-    password link** for a person who forgot theirs. If the email can't be sent, the link
-    is shown so you can pass it on.
+    password link** for a person who forgot theirs. The link is emailed to them; it is
+    never shown to you.
   </Tab>
   <Tab title="Customers">
     Only for a sub-reseller: its own customers, with their product, people and status.
@@ -233,8 +274,8 @@ allocated*, and on theirs as *Credit received*.
 that channel. Off, the choice is hidden from them and they send on what you give them.
 Switching it off while they are on their own connection asks first, and moves them back
 to yours. The switch is checked on every way of connecting. Hosted WhatsApp numbers are
-outside it. Every customer may connect its own WhatsApp or RCS until you switch this
-off.
+outside it. Every customer may connect its own WhatsApp until you switch this off; for
+RCS the switch is off unless it was turned on.
 
 Staff and you also see a **WhatsApp** and an **RCS** block on the customer's page: how
 it connects, the number or bots in use, and its units.
@@ -253,7 +294,7 @@ If FireFlo takes a bot back from you, it is taken back from your customers too.
 
 ## What a customer can and can't do
 
-- A customer runs its own account: its team, contacts, channels and messages.
+- A customer runs its own account: its users, contacts, channels and messages.
 - A customer can never do more than you can. Its roles are limited to what your account
   may do, and its allowed countries to yours.
 - A message type that has no price for you needs no units: your customer can send it

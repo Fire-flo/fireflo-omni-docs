@@ -5,7 +5,7 @@ description: "Your wallet and the pockets set aside from it, your plan and add-o
 
 Billing answers **"how much do we have, and what does sending cost?"**
 
-<Frame caption="Billing: the wallet on top, then Pockets, Plan & add-ons, Allocations and Prices.">
+<Frame caption="Billing: the wallet on top, then Pockets, Plan & add-ons, Allocations, Prices and Usage.">
   <img className="block dark:hidden" src="/images/shots/billing-billing-light.webp" alt="The Billing screen with the wallet, this month's charges and the money in pockets." />
   <img className="hidden dark:block" src="/images/shots/billing-billing-dark.webp" alt="The Billing screen with the wallet, this month's charges and the money in pockets." />
 </Frame>
@@ -25,14 +25,21 @@ At the top, on every tab, is the **wallet**:
   zero, and it is also in the side menu of every screen. **Warn me** sets the amount below
   which you're told it's running low.
 - **Charged in** this month: what messages and calls have cost so far this month, with the
-  number of messages under it. A message can cost less than a paisa or a cent, so this
+  number of messages under it. It includes SMS charged at your SMS gateway, so SMS paid
+  from its pocket counts here too. A message can cost less than a paisa or a cent, so this
   figure shows up to four decimal places when it needs them.
 - **In pockets**: the money set aside in pockets, and how many are open.
 - **Add money**: credit is added by your provider when a payment is received; an account
   never tops itself up. For a reseller's customer, credit comes from the reseller. It also
   shows your plan's next renewal, and **How to pay** opens your [Plan](/using/plan-and-modules).
 
-Below it are four tabs. An account below a reseller sees a different screen: see
+<Frame caption="Warn me: the wallet balance below which you are told it is running low.">
+  <img className="block dark:hidden" src="/images/shots/billing-billing--warn-me-light.webp" alt="The Warn me dialog on the wallet, setting the amount below which you are told it runs low." />
+  <img className="hidden dark:block" src="/images/shots/billing-billing--warn-me-dark.webp" alt="The Warn me dialog on the wallet, setting the amount below which you are told it runs low." />
+</Frame>
+
+Below it are five tabs: **Pockets**, **Plan & add-ons**, **Allocations**, **Prices** and
+**Usage**. An account below a reseller sees a different screen: see
 [Accounts below a reseller](#accounts-below-a-reseller).
 
 ### Pockets
@@ -41,7 +48,13 @@ A pocket is money set aside for one module. While a channel has a pocket it spen
 from that pocket: when the pocket is empty, sends on that channel pause until you move more
 money in, however much the wallet holds. A channel with no pocket spends from the wallet.
 
-Each row shows what is in the pocket, what the module spent this month, and its state:
+<Frame caption="Pockets: each channel's pocket, what it spent this month and whether it can still send.">
+  <img className="block dark:hidden" src="/images/shots/billing-pockets-light.webp" alt="The pockets tab with each channel's pocket, what it spent this month and its state." />
+  <img className="hidden dark:block" src="/images/shots/billing-pockets-dark.webp" alt="The pockets tab with each channel's pocket, what it spent this month and its state." />
+</Frame>
+
+Each row shows what is in the pocket, what the module spent this month (for SMS, what
+your SMS gateway charged), and its state:
 **OK**, **Low**, **Empty — sends paused**, or **Uses wallet** when it has no pocket
 (for SMS on FireFlo's connection, see below).
 
@@ -55,6 +68,11 @@ Each row shows what is in the pocket, what the module spent this month, and its 
   as **Holds money**, with only **Move to wallet**: no new money goes in.
 - Owners and the Billing role may move money, and may move it back to the wallet even
   while a payment is due.
+
+<Frame caption="Move money: from the wallet into a pocket, or back again.">
+  <img className="block dark:hidden" src="/images/shots/billing-pockets--move-money-light.webp" alt="The Move money dialog for the SMS pocket, moving money between the wallet and the pocket." />
+  <img className="hidden dark:block" src="/images/shots/billing-pockets--move-money-dark.webp" alt="The Move money dialog for the SMS pocket, moving money between the wallet and the pocket." />
+</Frame>
 
 #### SMS on FireFlo's connection
 
@@ -84,12 +102,17 @@ spends from the wallet.
   may read slightly high, by what the gateway has set aside for sending.
 - The row says where top-ups of the wallet go: on to this pocket, or staying in the wallet
   until you move them. Change it under **SMS → Settings**.
-- **At the gateway, not in a pocket**: before OMNI 1.5.10 your wallet was copied to the SMS
-  gateway, so some of it is already there. **Create pocket** shows that amount and opens
+- **At the gateway, not in a pocket**: when your wallet was once copied to the SMS
+  gateway, some of it is already there. **Create pocket** shows that amount and opens
   the pocket with it — it moves out of the wallet and nothing more is sent. Leave the
   amount empty to open with just that, or add an amount from what the wallet has left.
 
 ### Plan & add-ons
+
+<Frame caption="Plan & add-ons: your plan, your batteries, and the ones you can add month by month.">
+  <img className="block dark:hidden" src="/images/shots/billing-plan--add-ons-light.webp" alt="Plan & add-ons on Billing, with the batteries the plan leaves out to add month by month." />
+  <img className="hidden dark:block" src="/images/shots/billing-plan--add-ons-dark.webp" alt="Plan & add-ons on Billing, with the batteries the plan leaves out to add month by month." />
+</Frame>
 
 - **Your plan**: its monthly fee, its next renewal and its status, with **Change plan**.
 - **Your batteries**: what each costs a month (or **Included**), when it next renews with
@@ -123,6 +146,15 @@ gateway doesn't charge yet. Until it is applied, messages are charged the previo
 
 Until prices are published for your account, this tab says so. Accounts sending through
 their own gateway or Meta account are never charged here.
+
+### Usage
+
+**Usage** answers **"how much did we send this month, and where?"**: the month's messages
+per channel, by country, with a country filter and a chart by country.
+
+It counts what was handed over to a channel. Messages still waiting, cancelled before
+they were sent, or refused as they were handed over aren't counted as sent. See also
+[Analytics → Usage](/analytics/usage).
 
 ## Accounts below a reseller
 
@@ -234,6 +266,11 @@ cent is kept and still pays for messages, but it isn't shown until it adds up.
 
 The **Wallet and pockets** filter narrows the ledger to the wallet's own lines or to one pocket's. The
 **After** column is the running figure of whichever side the line is on.
+
+<Frame caption="One pocket's lines: what was moved into it, and what each broadcast used.">
+  <img className="block dark:hidden" src="/images/shots/billing-transactions--one-pocket-light.webp" alt="The transactions narrowed to the WhatsApp pocket: its allocation and each broadcast's usage line." />
+  <img className="hidden dark:block" src="/images/shots/billing-transactions--one-pocket-dark.webp" alt="The transactions narrowed to the WhatsApp pocket: its allocation and each broadcast's usage line." />
+</Frame>
 
 Usage is grouped so the ledger stays readable: a line grows while nothing else happens
 on the account, for up to an hour, and the next movement starts a new one.
