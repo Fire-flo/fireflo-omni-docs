@@ -1,45 +1,87 @@
 ---
 title: "Delivery report"
-description: "How to find any message on any channel, see whether it arrived, and export what you see."
+description: "How to find any message you sent on any channel, see whether it arrived and why not, and export what you see."
 ---
 
-The delivery report answers **"did it get there?"** It lists every message, on every
-channel, whether it came from a broadcast, the Inbox, a channel's send screen or the API.
+The delivery report answers **"did it get there?"** It lists every message you sent, on
+every channel, whether it came from a broadcast, the Inbox, the Send page or the API.
+Replies people send you stay in the [Inbox](/using/inbox).
 
-<Frame caption="The delivery report: every message, every channel.">
+<Frame caption="The delivery report: the figures, deliveries over time, why some did not arrive, and by country.">
   <img className="block dark:hidden" src="/images/shots/send-delivery-light.webp" alt="The delivery report with its figures, the reasons messages failed and the message table." />
   <img className="hidden dark:block" src="/images/shots/send-delivery-dark.webp" alt="The delivery report with its figures, the reasons messages failed and the message table." />
 </Frame>
 
 **Who can use it:** anyone who may read messages (Owner, Admin, Support and Viewer).
 
-## Reading it
+## The figures
 
-Each row is one message:
+The report opens on the **last 7 days**; pick other dates in the date filter, where
+**All time** is one click. Dates follow your account's time zone.
 
-| Column | What it says |
-| --- | --- |
-| **When** | When it was sent |
-| **Channel** | The channel it went on |
-| **To** / **From** | The recipient, and the sender it went from |
-| **Message** | What was sent |
-| **Campaign** | The broadcast it belonged to, if any |
-| **Status** | *pending*, *sent*, *delivered*, *read* or *failed* |
-| **DLR** | The delivery report the carrier sent back, as the carrier wrote it (for example `DELIVRD`) |
-| **Kind** | What kind of message it was |
-| **Sent by** | Who or what sent it |
-| **Status updated** | When the status last changed |
+- The channels your account has switched on sit across the top, each with how many
+  messages it sent and the share delivered.
+- **Messages**: how many were sent in the dates chosen.
+- **Delivered**: the share delivered, out of the messages that got an answer ("7,317 of
+  7,874 with an answer").
+- **Failed**: how many failed, and their share of those with an answer.
+- **Still waiting**: no report from the carrier yet.
+- **Read**: only where a channel reports reads (WhatsApp, RCS and Email).
 
-Use the column picker to show or hide columns; the panel remembers your choice.
+A message cancelled before it was sent is not counted as failed; it is counted under
+**All** only.
+
+**Over time** charts delivered, failed and waiting by day; choose a single day to see it
+by hour. **Why some did not arrive** groups the failures by reason: choose a reason to
+list only the messages it stopped. **By country** shows each country's messages and
+delivered share; choose a country to list its messages. *Not recorded* means no country
+was kept for those messages.
+
+<Frame caption="Narrowed to one failure reason: only the messages it stopped.">
+  <img className="block dark:hidden" src="/images/shots/send-delivery--reason-light.webp" alt="The delivery report narrowed to one failure reason, with only the messages it stopped." />
+  <img className="hidden dark:block" src="/images/shots/send-delivery--reason-dark.webp" alt="The delivery report narrowed to one failure reason, with only the messages it stopped." />
+</Frame>
 
 ## Finding messages
 
-- **Search** by recipient.
-- Pick a **date range**, in your account's timezone.
-- Filter by **status** and by **channel**.
+Tabs split the messages by outcome, each with its count: **All**, **Delivered**,
+**Failed**, **Waiting** and **Read**. Then:
+
+- **Search** by recipient;
+- pick a **date range**;
+- pick a **country**;
+- **Clear filters** to start again.
+
+Each row shows when it was sent and on which channel, who it went to and their
+**country**, who it went from, the message and its broadcast, and the status with the
+reason for a failure. **Columns**, at the right of the table's footer, chooses which
+columns show; **Channel**, **Broadcast** and **Cost** are there to tick. See
+[Finding your way](/using/finding-your-way#lists-and-tables).
 
 The [dashboard](/using/dashboard)'s *Needs attention* list links straight to failed
 messages.
+
+## One message
+
+Choose a row to open the message in a panel beside the list. A link to a message opens
+it wherever it is in the list.
+
+<Frame caption="A failed message: what was sent, each status with its time, the error code and the charge.">
+  <img className="block dark:hidden" src="/images/shots/send-delivery--message-light.webp" alt="A failed message open beside the report: what was sent, each status with its time, the error code and the charge." />
+  <img className="hidden dark:block" src="/images/shots/send-delivery--message-dark.webp" alt="A failed message open beside the report: what was sent, each status with its time, the error code and the charge." />
+</Frame>
+
+- **The message** as it was sent, and its broadcast if any.
+- **What was sent**: for an SMS, the sender ID, the SMS type, the template, the coding,
+  the length in characters and parts, the TLVs, our reference and the gateway's message
+  id.
+- **The delivery report**: each status with its time, the carrier's word for it, the
+  **error code** with its meaning, the operator's message id, the done time and the
+  vendor.
+- **The charge**: what the message cost, or that it was not charged.
+
+WhatsApp, RCS, Email and Voice show their own: Meta's code, a bounce's code and words,
+or a call's hang-up cause.
 
 ## Exporting
 
@@ -48,3 +90,6 @@ messages.
 - **Save to downloads** writes the same export in the background and keeps it in
   [Downloads](/using/downloads), to fetch later or share with a colleague who has
   access.
+
+The CSV includes a **Country** column, and the **error code** and **message id** as its
+last two columns.

@@ -4,26 +4,43 @@ description: "How to send one message to many people on any channel, schedule it
 ---
 
 Broadcasts answers **"what have we sent to many people, and how did it go?"** A
-broadcast (a *campaign* in the panel) sends one message to a list or to segments of
-your contacts, on one channel.
+broadcast sends one message to a list, to segments of your contacts or to an audience,
+on one channel. Sends from the [Send](/using/send) page that go through the review are
+listed here too.
 
-<Frame caption="Broadcasts: every campaign across every channel, with its progress.">
+<Frame caption="Broadcasts: every broadcast across every channel, sorted by what it needs.">
   <img className="block dark:hidden" src="/images/shots/send-report--list-light.webp" alt="The broadcasts list sorted into Needs you, Running, Scheduled and Finished, each with its figures." />
   <img className="hidden dark:block" src="/images/shots/send-report--list-dark.webp" alt="The broadcasts list sorted into Needs you, Running, Scheduled and Finished, each with its figures." />
 </Frame>
 
 **Who can use it:** anyone who may read messages sees the list and reports (Owner,
-Admin, Support and Viewer). Starting, pausing, retrying and cancelling a campaign needs
+Admin, Support and Viewer). Starting, pausing, retrying and cancelling a broadcast needs
 permission to send (Owner, Admin and Support).
 
-**Plan:** at least one channel that sends broadcasts must be switched on and connected.
+**Plan:** Broadcasts is in the menu for every account, and past broadcasts stay
+readable. To start one, at least one channel must be switched on and ready.
 
 ## The list
 
-Each campaign shows its channel, status, progress and when it was scheduled, started
-and finished. Search by name, and filter by date, channel and status (*scheduled*,
-*sending*, *sent*, *failed* or *cancelled*). The list refreshes itself while a campaign
-is sending. Choose **Report** to open one.
+The channels your account has switched on sit across the top as tiles, each with how
+many broadcasts it has and the share delivered. Choose a tile to see only that
+channel's broadcasts. A channel that is not on is not shown.
+
+Tabs sort the broadcasts, each with its count:
+
+| Tab | What it lists |
+| --- | --- |
+| **Needs you** | Broadcasts waiting for someone to act |
+| **Running** | Broadcasts sending now |
+| **Scheduled** | Broadcasts set for later |
+| **Finished** | Broadcasts that are done |
+| **All** | Every broadcast |
+
+Each broadcast has one row: its name, channel and who started it; one bar for
+delivered, failed and still waiting, with how many went and the share delivered; and
+when it finished or when it goes. A cancelled broadcast reads **Cancelled · N not
+sent**. Search by name and pick a date. Choose a row, or **Report**, to open it, and
+**Retry failed** to queue the failed messages again.
 
 <Tip>
 Your own systems can start broadcasts too, through the OMNI API — see
@@ -31,38 +48,39 @@ Your own systems can start broadcasts too, through the OMNI API — see
 ones your team starts, and can be paused, resumed or canceled from either side.
 </Tip>
 
-## Starting a campaign
+## Starting a broadcast
 
-Choose **New campaign**. The **New broadcast** page has three steps, the same for every
-channel; the channel you pick supplies the parts it needs.
+Choose **New broadcast**. It uses the same builder as the [Send](/using/send) page, with
+the broadcast's **name** on top and the review as its last step.
 
-<Frame caption="New broadcast: choose the channel, compose on one page, then review.">
+<Frame caption="New broadcast uses the Send builder: the channels, Who, From, Message and When, and the phone preview.">
   <img className="block dark:hidden" src="/images/shots/send-send-light.webp" alt="The Send page with the channel strip, the To box, the message and the phone preview." />
   <img className="hidden dark:block" src="/images/shots/send-send-dark.webp" alt="The Send page with the channel strip, the To box, the message and the phone preview." />
 </Frame>
 
 <Steps>
   <Step title="Channel">
-    Pick the channel to send on. Channels that aren't connected can't be picked.
+    The first step lists your channels as **ready**, or **not ready yet** with what to
+    do. Only channels that are switched on are listed.
   </Step>
-  <Step title="Compose">
-    One page, with a preview beside it. The preview shows the message on a phone,
-    underlines what came from the row, and lists what is still needed under **Before you
-    review**. **Review** stays off until every line is ticked.
+  <Step title="Who, From, Message, When">
+    One page, with the message on a phone beside it. The preview underlines what came
+    from the row and steps through the rows.
 
-    - **Campaign name.**
-    - **To**: **type numbers** (type or paste them; everyone gets the same text),
-      **upload a file** (CSV or Excel, up to ten lakh rows) or choose **contact
-      segments**. For a file, check the column that holds the numbers. You can also save
-      the file's other columns to contact profiles. Batteries can add audiences of their
-      own, such as saved audiences from [Customer data](/batteries/customer-data).
+    - **Who**: **type numbers** (type or paste them; everyone gets the same text),
+      **upload a file** (CSV or Excel, up to ten lakh rows), choose **contact
+      segments**, or an **audience** from [Customer data](/batteries/customer-data).
+      For a file, check the column that holds the numbers. You can also save the file's
+      other columns to contact profiles.
     - **From** and, on SMS, the **message type**. Say whether it is **marketing** (skips
       people who stopped offers) or **an update they expect** (skips only people who
       stopped everything).
     - **Message**, in the form the channel needs: an approved template on WhatsApp or
-      RCS, a sender ID and, where your provider requires one, an approved template on SMS. Each blank can be
-      typed, or filled from a column or contact field so each person gets their own
-      value. The preview steps through the rows. See [Channels](/channels/overview).
+      RCS, a sender ID and, where your provider requires one, an approved template on
+      SMS. Each blank can be typed, or filled from a column or contact field so each
+      person gets their own value. Where a template takes a link or a file, attach one
+      or paste one; see [Send](/using/send#a-link-or-a-file-in-a-template). See
+      [Channels](/channels/overview).
     - **When should it go?**
 
     | Choice | When it sends |
@@ -75,22 +93,21 @@ channel; the channel you pick supplies the parts it needs.
     past, or more than 30 days away are skipped.
   </Step>
   <Step title="Review">
-    See how many messages **will be sent**, how many are **skipped** and why, and, for
-    SMS, about how many parts. The **Cost** row says what it will cost, on every
-    channel: the amount, or for a reseller's customer the units it uses and how many are
-    left, or **Billed by your provider** on your own connection. On RCS, **Who sends
-    it** shows which bot sends to each country. Download the skipped rows, or go back to
-    compose. Nothing is sent or scheduled until you confirm here.
+    The same review as on Send: how many messages **will be sent**, how many are
+    **skipped** and why, the **cost**, and who gets it by country. See
+    [The review](/using/send#the-review). On RCS, **Who sends it** shows which bot sends
+    to each country. Nothing is sent or scheduled until you confirm here.
+
+    Where your account has [AI Agents](/batteries/ai-agents), **Afterwards** hands the
+    people the broadcast reaches to an agent's workflow: only those who reply (the
+    default), everyone it was delivered to, or everyone it was sent to. Up to 50,000
+    conversations start per broadcast.
   </Step>
 </Steps>
 
-The channel's own send page ([Send SMS](/channels/sms), Send WhatsApp, Send RCS) does
-the same for a file, a segment or an audience, without the campaign name and the
-per-row dates.
-
 ### Why rows are skipped
 
-The preview gives a reason for every skipped row, such as:
+The review gives a reason for every skipped row, such as:
 
 - not a valid phone number, or a number Excel shortened;
 - the same number as an earlier row;
@@ -99,27 +116,66 @@ The preview gives a reason for every skipped row, such as:
 - a date that is missing, unreadable, past or too far away;
 - the message can't be written for that row, or the channel can't reach that country.
 
-## A campaign's report
+## A broadcast's report
 
-Open a campaign to see how it is going.
+Open a broadcast to see how it is going.
 
-- **Figures**: recipients, delivered, failed, awaiting a report, and replied.
-- **Details**: the message or template, sender, audience, who was left out, and whether
-  it was marketing or an update.
-- **Delivery**: what carriers reported, why messages failed, and deliveries per hour. The
-  analysis runs by itself when the campaign finishes, and you can refresh it.
-- **Recipients**: every number, its message, status and the carrier's answer or error.
-- **Reports**: choose **Prepare** to write the full report as files you can download.
-  They are kept in [Downloads](/using/downloads).
+<Frame caption="A broadcast's report: its steps as figures, the tabs, and the message beside them.">
+  <img className="block dark:hidden" src="/images/shots/send-report-light.webp" alt="A broadcast's report with its funnel of figures, the phone preview and the details beside it." />
+  <img className="hidden dark:block" src="/images/shots/send-report-dark.webp" alt="A broadcast's report with its funnel of figures, the phone preview and the details beside it." />
+</Frame>
 
-A campaign **waits instead of failing** when it can't send for now: when a reseller's
+The top of the report names the channel, the sender, when it started and who started
+it. The figures follow the people through the channel's own steps: recipients, sent,
+delivered, read where the channel reports it, **visited a link** where the message had
+a short link, and replied; for Voice, called and reached. A line under them says where
+the sending stands, such as how many failed and how many still wait for a report.
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | Deliveries over time, by hour or by day, and **By country**: recipients, delivered, failed and cost per country |
+| **Recipients** | Every number, its message, status and the carrier's answer or error. Filter by country, or by **Not sent** for a cancelled broadcast. The number opens the same panel as in the [Delivery report](/using/delivery-report) |
+| **Links** | Each short link with where it sat in the message, visits, unique visitors and the share of recipients who visited; visits by hour or by day, and devices |
+| **Replies** | The replies the broadcast brought |
+| **Failures** | Why some did not arrive, with how many each reason hit, and what carriers reported |
+
+<Frame caption="Failures: each reason a message did not arrive, with how many it hit.">
+  <img className="block dark:hidden" src="/images/shots/send-report--failures-light.webp" alt="A broadcast's Failures tab: each reason a message did not arrive, with how many it hit." />
+  <img className="hidden dark:block" src="/images/shots/send-report--failures-dark.webp" alt="A broadcast's Failures tab: each reason a message did not arrive, with how many it hit." />
+</Frame>
+
+Everyone in a broadcast shares a short link, so the **Links** tab counts visits, not who
+visited. See [Short links](/batteries/short-links).
+
+<Frame caption="Links: each short link the broadcast carried, and the share of recipients who visited.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-links--broadcast-links-light.webp" alt="A broadcast's Links tab with each short link it carried and the share of recipients who visited." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-links--broadcast-links-dark.webp" alt="A broadcast's Links tab with each short link it carried and the share of recipients who visited." />
+</Frame>
+
+Beside the tabs, **The message** shows the message as a phone showed it, with a switch
+between **As written** and **As one person got it**. The details list the sender, the
+audience, who was left out and whether it was marketing or an update; on SMS also the
+send's coding, validity, type and TLVs. Files attached to the broadcast are listed with
+how often they were opened. A broadcast handed to an agent's workflow shows how many
+conversations started and finished.
+
+The full recipients report can be saved as files to [Downloads](/using/downloads).
+
+### While it runs
+
+A broadcast **waits instead of failing** when it can't send for now: when a reseller's
 customer runs out of units or the reseller out of credit (it carries on when units or
-credit arrive), or while the account, or a reseller above it, is suspended.
+credit arrive), or while the account, or a reseller above it, is suspended or has a
+payment due.
 
-While a campaign runs, you can **Pause** and **Resume** it, or **Cancel** it (what was
-already sent stays sent). When some messages failed and the channel can send again,
-**Retry** queues the failed ones.
+While a broadcast runs, you can **Pause** and **Resume** it, or **Cancel** it: what was
+already sent stays sent, and the rest are counted as **not sent**. When some messages
+failed and the channel can send again, **Retry** queues the failed ones. Retry never
+sends messages given up at a cancel, or messages whose outcome is unknown; when there is
+nothing to retry, it says so.
 
-With [AI Agents](/batteries/ai-agents), you can also **ask about the campaign** in
-plain words. Answers come from the campaign's analysis, never its raw rows, and count
-towards your AI usage.
+### Ask about this broadcast
+
+Where your account has [AI Agents](/batteries/ai-agents), **Ask about this broadcast**
+answers questions about it in plain words. Answers come from the broadcast's analysis,
+never its raw rows, and count towards your AI usage.

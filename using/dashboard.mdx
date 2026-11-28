@@ -1,55 +1,134 @@
 ---
 title: "Dashboard"
-description: "What the dashboard shows: messages sent, replies waiting, what needs attention, and how each channel is doing."
+description: "What the dashboards show: messages sent, replies waiting, what needs attention and how each channel is doing, and how to arrange your own."
 ---
 
 The dashboard answers **"how are we doing, and what needs me now?"** It is the first
-screen after you sign in.
+screen after you sign in. Each channel also has a dashboard of its own.
 
-<Frame caption="The dashboard for a business with WhatsApp and SMS connected.">
+<Frame caption="The main dashboard: messages sent, replies waiting, activity per channel and what needs attention.">
   <img className="block dark:hidden" src="/images/shots/analytics-dashboard-light.webp" alt="The main dashboard with figure cards, the messaging activity chart and the needs-attention list." />
   <img className="hidden dark:block" src="/images/shots/analytics-dashboard-dark.webp" alt="The main dashboard with figure cards, the messaging activity chart and the needs-attention list." />
 </Frame>
 
 **Who can use it:** everyone in the account. What each person sees depends on their
-role: someone who can't read messages sees no message figures, and someone who can't
-see contacts sees no contact figures.
+role: someone who can't read messages sees no message figures, someone who can't see
+contacts sees no contact figures, and only people who may see Billing see costs and the
+balance.
 
-## What is on it
+## The main dashboard
 
-**At the top**, a greeting, your account and plan, and the time window: **24h**,
-**7 days** or **30 days**. With the right role, **New broadcast** and **Open inbox** are
-one click away.
+**At the top**, a greeting, your account and plan, and the period: **Today**, **7 days**
+or **30 days**. With the right role, **New broadcast** and **Open inbox** are one click
+away, and **Customise** arranges the cards.
 
-**Four figures** for the window:
+The standard cards are:
 
-| Tile | What it counts |
+| Card | What it shows |
 | --- | --- |
-| **Messages sent** | Messages sent on every channel, and the share delivered |
+| **Messages sent** | Messages sent on every channel, the share delivered, and the countries sent to today |
 | **Replies waiting** | Unread conversations, with how many are open and unassigned |
 | **Open pipeline** or **Members** | The value of open deals when you have [Pipelines](/batteries/pipelines); otherwise how many people are on the team, and how many are invited |
 | **Balance** or **Contacts** | Your prepaid balance, when your role may see it; otherwise the number of contacts and how many are new |
+| **Messaging activity** | Messages sent per channel across the period |
+| **Needs attention** | What wants doing, each linking to where to do it: messages that failed with the most common reason, conversations nobody is assigned to, an empty balance, and anything a battery flags, such as AI agent plans waiting for approval |
+| **A card per channel** | How each channel's messages did |
+| **Contacts** | The total, how many are new, and how many have opted out |
+| **Recent broadcasts** | The latest broadcasts, each with its channel, how many it went to and the share delivered |
 
-**Messaging activity** charts messages sent per channel across the window.
+Only channels that are on are shown. A card for a channel or module that is not on is
+not drawn, and comes back when it is switched on again.
 
-**Needs attention** lists what wants doing, each linking to where to do it:
+In **Recent broadcasts**, "% delivered" is the only percentage; the channel's own
+figures are counts ("2 opened · 1 bounced"). A cancelled broadcast reads "N ·
+Cancelled". The main dashboard and each channel dashboard use the same words for the
+same broadcast.
 
-- conversations nobody is assigned to;
-- messages that failed, with the most common reason;
-- an empty balance, which means sends will stop;
-- anything a battery flags, such as AI agent plans waiting for approval.
+## Arranging your dashboard
 
-**A card per channel** your account can have. A connected channel shows how its
-messages did. A channel in your plan but not set up, or not in your plan, says so;
-broadcasts and agents skip it until it is connected. An Owner or Admin can set it up
-from the card.
+The main dashboard is a board each person arranges for themselves. Choose
+**Customise**; nothing changes until you press **Save**, and **Cancel** leaves it as it
+was.
 
-**Contacts** shows the total, how many are new, and how many have opted out.
+<Frame caption="Customise: each card can be moved, resized or taken off.">
+  <img className="block dark:hidden" src="/images/shots/analytics-dashboard--customise-light.webp" alt="The main dashboard in Customise mode, each card with handles to move, resize or take it off." />
+  <img className="hidden dark:block" src="/images/shots/analytics-dashboard--customise-dark.webp" alt="The main dashboard in Customise mode, each card with handles to move, resize or take it off." />
+</Frame>
 
-**Recent broadcasts** lists the latest four, with how many each went to and the share
-delivered. Batteries may add cards of their own beside it.
+- **Move** a card by dragging it, or with its arrows.
+- Set its **width**: 1 to 4 columns.
+- **Take it off** with its ×; it asks first.
+- **Add a card** opens the library (below).
+- **Reset to standard** puts the standard cards back.
+
+Your arrangement follows you to every device. Someone who has arranged nothing sees the
+standard dashboard. Whoever may change the account's settings can make their own
+arrangement the standard for everyone.
+
+**Add a card** offers cards from four places:
+
+| Tab | Cards |
+| --- | --- |
+| **Standard** | The cards of the standard dashboard |
+| **From a channel** | Any block of a channel dashboard. A block can also be added from its channel dashboard with **Add to main dashboard** |
+| **From Analytics** | Any saved [Analytics](/analytics/reports) report, and [Usage](/analytics/usage) |
+| **Other services** | Cards from other services your account uses |
+
+<Frame caption="Add a card: the library, here with the blocks from the channel dashboards.">
+  <img className="block dark:hidden" src="/images/shots/analytics-dashboard--add-card-light.webp" alt="The Add a card library open on the dashboard, including blocks from the channel dashboards." />
+  <img className="hidden dark:block" src="/images/shots/analytics-dashboard--add-card-dark.webp" alt="The Add a card library open on the dashboard, including blocks from the channel dashboards." />
+</Frame>
+
+## Channel dashboards
+
+SMS, WhatsApp, RCS, Email and Voice each have a **Dashboard** in their own menu, all on
+one layout.
+
+<Frame caption="A channel dashboard: the period, the attention line, six figures, messages per day and the path from sent to reply.">
+  <img className="block dark:hidden" src="/images/shots/analytics-channels-light.webp" alt="A channel dashboard with six figures, a chart per day and the what-went-wrong and where blocks." />
+  <img className="hidden dark:block" src="/images/shots/analytics-channels-dark.webp" alt="A channel dashboard with six figures, a chart per day and the what-went-wrong and where blocks." />
+</Frame>
+
+- **The period**: Today, 7 days, 30 days or **Custom** dates, compared with the period
+  before.
+- **One attention line** when something needs action, with a link to where to act.
+- **Six figures**, each with its change on the period before. The info button beside a
+  figure says what it counts.
+- **A chart per day**.
+- **The path** from sent to delivered, read and replied; for Voice, from ring to
+  conversation.
+- **What went wrong**, **where** (top countries) and **when people respond**.
+- **Recent broadcasts**, the channel's own blocks, its **health**, and a short **To do**.
+
+Cost is shown only to people who may see Billing. A figure that is not recorded is left
+out, not estimated.
+
+<Frame caption="Custom: choosing the from and to dates.">
+  <img className="block dark:hidden" src="/images/shots/analytics-channels--custom-dates-light.webp" alt="A channel dashboard with Custom open, picking the from and to dates." />
+  <img className="hidden dark:block" src="/images/shots/analytics-channels--custom-dates-dark.webp" alt="A channel dashboard with Custom open, picking the from and to dates." />
+</Frame>
+
+## What "sent" and "% delivered" mean
+
+Every dashboard and the [Delivery report](/using/delivery-report) count the same way:
+
+- **Sent** is every message handed over: delivered, failed (including one refused as it
+  was handed over) and still waiting for an answer. Queued and cancelled messages are
+  not sent.
+- **% delivered** is delivered out of the messages that got an answer, and the line
+  under it says so: "70% delivered · 14 of 20 with an answer".
+- A **Read** figure says what it is a share of ("3 of 4 delivered").
+
+## When the figures were taken
+
+**Today** is always live. **7 days**, **30 days** and **Custom** are one snapshot, so
+every block on the page comes from the same moment; the page says when it was taken
+("as of 18:29 · Refresh"). **Refresh** takes a new one. The attention line, To do and
+health always show the current state.
+
+Dashboards follow your account's time zone, set in Settings.
 
 ## A new account
 
-Until a channel is connected, the message figures are empty and the dashboard points
-you to **Channels**. See the [Quickstart](/get-started/quickstart).
+Until a channel is switched on and ready, the message figures are empty. See the
+[Quickstart](/get-started/quickstart).

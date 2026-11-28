@@ -4,9 +4,10 @@ description: "How to find, add, import, organise and export the people you messa
 ---
 
 Contacts answers **"who do we talk to?"** It is one contact book, shared by every
-channel: a person is one contact, whichever channel they use.
+channel: a person is one contact, whichever channel they use. A contact has a phone
+number, an email, or both. The country shows beside each number.
 
-<Frame caption="Contacts: segments on the left, the chosen segment's contacts in the table.">
+<Frame caption="Contacts: segments on the left, the chosen segment's contacts in the table, with each number's country.">
   <img className="block dark:hidden" src="/images/shots/contacts-contacts-light.webp" alt="The Contacts screen with the segment list, the search box, the letter strip and the contacts table." />
   <img className="hidden dark:block" src="/images/shots/contacts-contacts-dark.webp" alt="The Contacts screen with the segment list, the search box, the letter strip and the contacts table." />
 </Frame>
@@ -20,29 +21,44 @@ Adding, editing, importing, tagging and deleting needs permission to manage cont
 - **Segments** are the groups down the left: *All contacts*, each segment, and the
   contacts in no segment. A contact is in one segment at a time. Make a new segment
   from the list; rename or remove one from the gear beside it.
-- **Fields** are what you know about a person beyond their name and number: an email,
-  a loan amount, a renewal date. **Shared fields** apply to every contact; a segment can
-  also have **fields of its own**. Set them up from the gear beside the segment (or
-  beside *All contacts*, for shared fields). The table's columns follow the segment's
-  fields.
+- **Fields** are what you know about a person beyond their name, number and email: a
+  loan amount, a renewal date, a preferred store. **Shared fields** apply to every
+  contact; a segment can also have **fields of its own**. Set them up from the gear
+  beside the segment (or beside *All contacts*, for shared fields): each field has a
+  type, such as text, number, date or dropdown, and a name to use in messages, such as
+  `{{city}}`. Drag to reorder. The table's columns follow the segment's fields.
 - **Tags** are labels you can put on any contact, in any segment.
+
+<Frame caption="Fields every contact has: the shared fields, their types and their order.">
+  <img className="block dark:hidden" src="/images/shots/contacts-contacts--fields-light.webp" alt="The Fields every contact has panel open over the contact book, listing the shared fields." />
+  <img className="hidden dark:block" src="/images/shots/contacts-contacts--fields-dark.webp" alt="The Fields every contact has panel open over the contact book, listing the shared fields." />
+</Frame>
 
 Renaming a segment moves all its contacts to the new name; past campaigns keep the
 name they were sent with. Removing a segment keeps its contacts, without a segment.
 
 ## Finding people
 
-- **Search** by name or number.
-- Pick a **tag**, or a **letter** from the strip to jump through names.
+- **Search** by name, number or email.
+- Pick a **tag**, contacts **with or without email**, or a **letter** from the strip to
+  jump through names.
 - **Advanced** search looks inside fields: a value, a range of numbers or a range of
   dates.
-- The **column picker** chooses which columns show, per segment.
+- **Columns**, at the right of the table's footer, chooses which columns show, for each
+  list view. Your choice is remembered on this browser only. See
+  [Finding your way](/using/finding-your-way#lists-and-tables).
+
+<Frame caption="Advanced search: looking inside the contacts' fields.">
+  <img className="block dark:hidden" src="/images/shots/contacts-contacts--advanced-light.webp" alt="The contact book with Advanced search open, searching inside the contacts' fields." />
+  <img className="hidden dark:block" src="/images/shots/contacts-contacts--advanced-dark.webp" alt="The contact book with Advanced search open, searching inside the contacts' fields." />
+</Frame>
 
 ## Adding and changing contacts
 
 <Steps>
   <Step title="Add one">
-    Choose **Add contact**, and enter a name, a phone number and, optionally, a segment.
+    Choose **Add contact**, and enter a name, a phone number, an email or both, and,
+    optionally, a segment.
   </Step>
   <Step title="Change many at once">
     Tick contacts in the table to **apply a tag**, **move them to a segment**, or delete
@@ -54,14 +70,28 @@ Selecting a contact opens their [contact page](/using/contact-page).
 
 ## Importing a file
 
+**Import** opens beside the list, in four steps: Upload, Map columns, Options and
+Import.
+
+<Frame caption="Import contacts on its first step, ready for a CSV or Excel file.">
+  <img className="block dark:hidden" src="/images/shots/contacts-imports--upload-light.webp" alt="The Import contacts dialog on its first step, ready for a CSV or Excel file, with the steps that follow." />
+  <img className="hidden dark:block" src="/images/shots/contacts-imports--upload-dark.webp" alt="The Import contacts dialog on its first step, ready for a CSV or Excel file, with the steps that follow." />
+</Frame>
+
 <Steps>
   <Step title="Upload">
-    Choose **Import**, and drop a CSV or Excel file (also TSV or plain text), up to 25 MB.
+    Drop a CSV or Excel file (also TSV or plain text), up to 25 MB.
   </Step>
   <Step title="Map columns">
-    For each column, say what it is: the phone number (required, and only one), the name,
-    an email or customer id to recognise people by, a field, or **+ New field**. Choose
-    **Don't import** to skip a column.
+    For each column, which shows its first values, say what it is: the phone number
+    (only one column), the name, the email or a customer id to recognise people by, a
+    field, or **+ New field** with its name and type. Choose **Don't import** to skip a
+    column.
+
+    <Frame caption="Map columns: each column of the file matched to the number, the name, the email or a field.">
+      <img className="block dark:hidden" src="/images/shots/contacts-imports--mapping-light.webp" alt="The import's mapping step, each column of the uploaded file matched to the number, the name or a field." />
+      <img className="hidden dark:block" src="/images/shots/contacts-imports--mapping-dark.webp" alt="The import's mapping step, each column of the uploaded file matched to the number, the name or a field." />
+    </Frame>
   </Step>
   <Step title="Options">
     Choose what happens when a number is already in your contacts:
@@ -80,6 +110,15 @@ Selecting a contact opens their [contact page](/using/contact-page).
     under **Past imports**.
   </Step>
 </Steps>
+
+**Past imports** lists the files imported in the background, newest first, kept for 30
+days: who imported each, the choice made, its rows, and how many contacts were created,
+updated, skipped and refused. The refused rows can be downloaded.
+
+<Frame caption="Past imports: each file, with how many contacts it created, updated, skipped and refused.">
+  <img className="block dark:hidden" src="/images/shots/contacts-imports-light.webp" alt="The Past imports dialog: each file imported in the background with its status, when it ran, and how many contacts were created, updated, skipped and refused." />
+  <img className="hidden dark:block" src="/images/shots/contacts-imports-dark.webp" alt="The Past imports dialog: each file imported in the background with its status, when it ran, and how many contacts were created, updated, skipped and refused." />
+</Frame>
 
 <Note>
   Importing never deletes contacts or opt-outs. Someone who replied STOP stays stopped,

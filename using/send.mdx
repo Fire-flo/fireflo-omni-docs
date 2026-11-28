@@ -1,0 +1,157 @@
+---
+title: "Send"
+description: "How to send one message to a few people or many, on any channel, from one page: who, from, what and when, then review and send."
+---
+
+Send answers **"how do I get this message to these people?"** It is one page for every
+channel: pick the channel, fill in four sections, check the review, and send.
+
+<Frame caption="The Send page: the channels on top, Who, From, Message and When, and the message on a phone beside them.">
+  <img className="block dark:hidden" src="/images/shots/send-send-light.webp" alt="The Send page with the channel strip, the To box, the message and the phone preview." />
+  <img className="hidden dark:block" src="/images/shots/send-send-dark.webp" alt="The Send page with the channel strip, the To box, the message and the phone preview." />
+</Frame>
+
+**Who can use it:** anyone who may send (Owner, Admin and Support).
+
+**Plan:** Send is in the menu for every account. To send, at least one channel must be
+switched on and ready; with none, the page says why nothing can be sent.
+
+## The channels
+
+The channels your account has switched on sit across the top, each saying whether it is
+ready to send: SMS, WhatsApp, RCS, Email and Voice. A channel that is not on is not
+shown. On a phone the channels are one drop-down. A channel's own **Send** entry in the
+menu opens this page on that channel.
+
+Voice has a place here too: a Voice send goes through the review like any Voice
+broadcast.
+
+## Four sections
+
+The form has the same four sections on every channel. They open one at a time; a
+finished one closes into a single line with **Change**.
+
+| Section | What you choose |
+| --- | --- |
+| **Who** | **Type numbers** (type or paste them), **A file** (CSV or Excel), **Segments** of your contacts, or **An audience** from [Customer data](/batteries/customer-data) |
+| **From** | The sender the channel uses: a sender ID and, on SMS, the message type; a WhatsApp number; an RCS bot; an email address |
+| **Message** | What to send, in the form the channel needs: typed text, or an approved template with its blanks |
+| **When** | Now, or a date and time |
+
+<Frame caption="Who on Segments: two segments chosen, and how many people they reach.">
+  <img className="block dark:hidden" src="/images/shots/send-send--segments-light.webp" alt="The Send page's To box on Segments, with two segments chosen and how many people they reach." />
+  <img className="hidden dark:block" src="/images/shots/send-send--segments-dark.webp" alt="The Send page's To box on Segments, with two segments chosen and how many people they reach." />
+</Frame>
+
+- **Segments**: choose one or more. Someone in two segments gets one message, and people
+  who opted out are skipped. Numbers typed under *Type numbers* go too.
+- **Blanks**: each blank in a template can be typed, or filled from a column or a
+  contact field (such as *Contact: Name*) so each person gets their own value. Some
+  channels refuse an empty value; the form says so. See
+  [Channels](/channels/overview) for what each channel needs.
+
+### Typed numbers
+
+- Up to **10** typed numbers send at once.
+- **More than 10** go through the review and are sent as a broadcast.
+- You can type or paste up to **10,000** numbers. Over that, the button is off and says
+  "Up to 10,000 numbers here. For more, upload a file."
+
+Repeated numbers and lines that are not numbers are left out as you type, and the To
+box says how many are not valid.
+
+### A link or a file in a template
+
+Where a template takes a link or a file — a WhatsApp header picture, video or PDF, a
+link button with a changing part, or a blank in the wording — the form offers:
+
+- **Attach a file**: the file is stored and its link is sent;
+- **Paste a link**: one link for everyone, or a column so each person gets their own.
+
+A link button's address starts with what the provider approved; only the ending
+changes. To attach files to a button, the template's button must be made with *Opens a
+file chosen when sending*. An RCS card picture is approved with the template and can't
+change per send; the form says so and offers **Copy the template**.
+
+### Shorten links
+
+With the [Short links](/batteries/short-links) module, a **Shorten links** switch
+replaces the links in your message with short ones whose visits are counted. The
+preview and the cost line count the short link. It follows your account's defaults,
+and you can switch it off for one send.
+
+## The preview and the cost
+
+Beside the form, the message is drawn on a phone as the channel's app shows it.
+Underlined text comes from the person; the arrows step through the people it goes to.
+
+Under the form, a summary says who it goes to, from whom and when, with the cost
+where it can be known now (otherwise on the next screen). When typed numbers are in
+more than one country, the cost line splits by country. The button at the bottom says
+what happens next: **Review and send**, or **Send to N people** for a few typed numbers.
+
+## Send a test to me
+
+**Send a test to me**, beside the cost, sends the message as it is filled in now to your
+own number. Give the number with its country code; it is kept on your login for next
+time.
+
+<Frame caption="Send a test to me: your own number, before anything goes to anyone else.">
+  <img className="block dark:hidden" src="/images/shots/send-send--test-to-me-light.webp" alt="The Send a test to me dialog over the Send page, asking for your own number before anything goes." />
+  <img className="hidden dark:block" src="/images/shots/send-send--test-to-me-dark.webp" alt="The Send a test to me dialog over the Send page, asking for your own number before anything goes." />
+</Frame>
+
+It is a real message and is charged like one. It is not offered for a WhatsApp send
+with an uploaded header file.
+
+## The review
+
+Before anything goes to many people, the review shows what will happen. The steps line
+on top reads **Write · Review · Sent**.
+
+<Frame caption="The review: how many will be sent, how many are skipped, and the cost.">
+  <img className="block dark:hidden" src="/images/shots/send-review-light.webp" alt="The review card with Will be sent, Skipped and Cost, the reasons rows are skipped, and the phone preview." />
+  <img className="hidden dark:block" src="/images/shots/send-review-dark.webp" alt="The review card with Will be sent, Skipped and Cost, the reasons rows are skipped, and the phone preview." />
+</Frame>
+
+- Three figures: **Will be sent**, **Skipped** and **Cost**.
+- **Why N are skipped**, with a download of the skipped rows (CSV).
+- On SMS, about how many message parts.
+- **Who gets it, by country**: people, and on SMS parts, price each and cost where your
+  account pays in money, and whether it goes.
+- **Show the first rows**, to check them.
+- **How it goes**: when it sends and where it will appear under
+  [Broadcasts](/using/broadcasts).
+
+<Frame caption="An SMS review: how many will be sent and skipped and why, the cost, and who gets it by country.">
+  <img className="block dark:hidden" src="/images/shots/send-review--sms-review-light.webp" alt="The review card for an SMS send to a segment: how many will be sent and skipped and why, the cost, and who gets it by country, before anything goes." />
+  <img className="hidden dark:block" src="/images/shots/send-review--sms-review-dark.webp" alt="The review card for an SMS send to a segment: how many will be sent and skipped and why, the cost, and who gets it by country, before anything goes." />
+</Frame>
+
+The **Cost** says what it will cost: the amount, or for a reseller's customer the units
+it uses, or how your connection is billed. A long list is counted with a progress bar
+("Checking 2,000 numbers · 1,400 checked"); a count that stops says "This count stopped.
+Try again."
+
+Nothing is sent until you choose **Send** in the footer. **Back to edit** returns to the
+form with everything kept. The same review comes before every
+[broadcast](/using/broadcasts), on every channel.
+
+## After Send
+
+A progress card shows how many are sent so far. It carries on if you leave the page.
+From the card you can **Pause**, **Open the broadcast** or **Send another**; when it
+finishes, it shows the result. The send is listed under
+[Broadcasts](/using/broadcasts), with its report.
+
+<Warning>
+  If the page says "We could not confirm this was queued. Check Broadcasts before
+  sending again.", the server did not answer or your connection dropped. What you typed
+  is kept. Look under **Broadcasts** first: pressing Send again sends a second time.
+</Warning>
+
+## Products
+
+On WhatsApp, where your account has the [Catalogue](/batteries/catalogue) battery and a
+Meta catalogue is connected, **Use Send catalogue** under the form sends products instead
+of a message.

@@ -1,12 +1,12 @@
 ---
 title: "Downloads"
-description: "Where saved exports and campaign reports are kept, and how long they stay."
+description: "Where saved exports and broadcast reports are kept, and how long they stay."
 ---
 
 Downloads answers **"where is that report?"** It holds the exports someone chose to
-keep, and the campaign reports OMNI writes in the background.
+keep, and the broadcast reports OMNI writes in the background.
 
-<Frame caption="Downloads: saved reports, ready to fetch again.">
+<Frame caption="Downloads: how many files are kept, what is being written, and each saved report.">
   <img className="block dark:hidden" src="/images/shots/send-downloads-light.webp" alt="The Downloads list with each report's name, kind, size and date." />
   <img className="hidden dark:block" src="/images/shots/send-downloads-dark.webp" alt="The Downloads list with each report's name, kind, size and date." />
 </Frame>
@@ -22,8 +22,8 @@ when:
 - someone chooses **Save to downloads** on the [Delivery report](/using/delivery-report);
 - a [contacts](/using/contacts) export is too large to download at once, and is saved
   here instead;
-- someone chooses **Prepare** under a campaign's **Reports**
-  ([Broadcasts](/using/broadcasts)). A very large report is split into parts;
+- someone saves a broadcast's report ([Broadcasts](/using/broadcasts)). A very large
+  report is split into parts;
 - someone exports an [Analytics](/analytics/reports) report, or a
   [schedule](/analytics/schedules) sends one.
 
@@ -38,15 +38,29 @@ Reports are CSV files; Analytics can also save Excel files.
 
 ## Using it
 
-Each row shows the report's name, kind, size and when it was saved. A report being
-written says so, and the page refreshes itself until it is ready. Then:
+Figures at the top say:
+
+- **Kept**: how many of the kept files are used ("4 of 50"); a part counts as one file;
+- **Ready to download**: how many, and their size in all;
+- **Being written**: what is being written now, with its progress;
+- **Could not be written**: reports that failed.
+
+**Hide** folds the figures to one line, and **Show** opens them again.
+
+Tabs split the reports by kind, each with its count: **All**, **Delivery reports**,
+**Broadcast reports** and **Analytics reports**. **Find a saved report** searches by
+name.
+
+Each report is one row: its name, kind, when it was saved and by whom, its rows and
+size. A report split into parts is one row with its parts under it; each part has its
+own **Download**. A report being written says so, and the page updates itself until it
+is ready. Then:
 
 - **Download** fetches it;
-- delete removes it.
-
-Search finds a saved report by name.
+- **Delete** removes it.
 
 <Note>
-  The newest 50 reports are kept per account. When a new one is saved, the oldest
-  beyond that are removed. Download anything you need to keep.
+  50 files are kept per account. When a new one is saved beyond that, the oldest are
+  removed, and the page says which files the next save will remove. Download anything
+  you need to keep.
 </Note>

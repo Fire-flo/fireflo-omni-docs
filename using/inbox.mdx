@@ -1,103 +1,234 @@
 ---
 title: "Inbox"
-description: "How to read, sort, assign and answer conversations from every channel in one place."
+description: "How to read, sort, assign and answer conversations from every channel in one place, and what the Inbox can do on its own."
 ---
 
 The Inbox answers **"who is waiting for us, and what do they need?"** Every message a
-person sends, on any channel, lands in one thread for that person.
+person sends, on any channel, lands in one conversation for that person.
 
-<Frame caption="The Inbox: conversations on the left, the open thread in the middle, the contact on the right.">
+<Frame caption="The Inbox: quick buttons on top, conversations on the left, the open conversation in the middle, the contact on the right.">
   <img className="block dark:hidden" src="/images/shots/inbox-inbox-light.webp" alt="The Inbox: a list of conversations on the left with channel badges, and the open conversation on the right." />
   <img className="hidden dark:block" src="/images/shots/inbox-inbox-dark.webp" alt="The Inbox: a list of conversations on the left with channel badges, and the open conversation on the right." />
 </Frame>
 
 **Who can use it:** anyone who may read messages (Owner, Admin, Support and Viewer).
 Replying needs permission to send (Owner, Admin and Support). A Viewer can read
-threads but not reply.
+conversations but not reply.
 
 **Plan:** the Inbox shows the channels your account has switched on.
 
+## Quick buttons
+
+A row of buttons above the Inbox splits the conversations, each with its count:
+
+| Button | What it lists |
+| --- | --- |
+| **Open** | Every open conversation |
+| **Mine** | Open conversations assigned to you |
+| **Pending action** | Conversations where an AI agent's draft waits for a person, oldest first. Only where [AI Agents](/batteries/ai-agents) is on |
+| **Unassigned** | Open conversations nobody has taken |
+| **Waiting too long** | People who have waited past your reply target |
+| **Unread** | Conversations with messages nobody has read |
+| **More** | The other views, such as *Snoozed* and *Closed*, and views you have saved |
+
+A conversation is *waiting too long* when the person has waited past your account's
+reply target. The list says what the target is ("reply within 60 min"); it is set under
+[Automation](#automation).
+
+<Frame caption="Waiting too long: the people still waiting for a reply.">
+  <img className="block dark:hidden" src="/images/shots/inbox-inbox--waiting-light.webp" alt="The Inbox on its Waiting too long view, listing the people still waiting for a reply." />
+  <img className="hidden dark:block" src="/images/shots/inbox-inbox--waiting-dark.webp" alt="The Inbox on its Waiting too long view, listing the people still waiting for a reply." />
+</Frame>
+
 ## The conversation list
 
-Each row is one person, with their latest message, labels, and how long they have been
-waiting for a reply.
+Each row is one person, with their latest message, how long they have been waiting, and
+small chips: the channel, labels, the ticket, who it is assigned to and, with AI Agents,
+what the AI is doing (*Draft ready*, *AI replying*, *Paused*, *Needs a person*).
 
-- **Views** pick which conversations you see. Every inbox has *All open*, *Mine*,
-  *Unassigned*, *Unread*, *Waiting too long*, *Snoozed* and *Closed*.
-- **Unread** and **Waiting too long** are quick toggles above the list, each with a
-  count. A conversation is *waiting too long* when the customer has waited past your
-  account's reply target. The list says what the target is ("reply within 60 min").
 - **Search** finds a name, a number or words in a message.
-- **Filters** narrow by channel, assignee (anyone, me, unassigned, or a teammate),
-  label and priority. **Sort** by newest first, waiting longest, or priority.
+- **Filters** narrow the list by channel, assignee (anyone, me, unassigned, or a
+  teammate), label and priority, and set the **sort**: newest first, waiting longest, or
+  priority. *Unread only* and *Waiting too long only* sit in the same menu, with their
+  counts.
+- The layout and shortcuts sit behind the buttons beside Filters.
+
+<Frame caption="Filters: channel, assignee, label, priority and sort.">
+  <img className="block dark:hidden" src="/images/shots/inbox-inbox--filters-light.webp" alt="The Inbox with the Filters menu open, offering channel, assignee, label, priority and sort." />
+  <img className="hidden dark:block" src="/images/shots/inbox-inbox--filters-dark.webp" alt="The Inbox with the Filters menu open, offering channel, assignee, label, priority and sort." />
+</Frame>
 
 **Save a view.** Set the filters you want, then save them as a view with a name. A view
 is yours alone, unless you share it with the team. Team views need the Owner or Admin
 role.
 
-## A thread
+## A conversation
 
-The thread shows everything that has passed with the person, on every channel, day by
-day. Events such as assignments and label changes appear in line.
+The conversation shows everything that has passed with the person, on every channel.
+The reply box is at the top and the messages run below it, newest first; a **New
+message** chip appears when something arrives while you are reading further down.
+Older messages load as you scroll. Events such as assignments, label changes and what
+automation or an AI agent did appear in line, with who did it.
 
-At the top of the thread you can:
+<Frame caption="An open conversation: header, reply box, messages day by day, and the contact beside it.">
+  <img className="block dark:hidden" src="/images/shots/inbox-conversation-light.webp" alt="An open conversation with its header actions, the thread day by day, and the contact panel on the right." />
+  <img className="hidden dark:block" src="/images/shots/inbox-conversation-dark.webp" alt="An open conversation with its header actions, the thread day by day, and the contact panel on the right." />
+</Frame>
 
-- **Assign** it to yourself, a teammate, or nobody;
-- set its **priority**: normal, high or urgent;
-- add **labels**, or make a new one (Owner, Admin and Support);
-- **Pin** it to the top of the list;
-- **Snooze** it: for an hour, until this evening, until tomorrow 9:00, until Monday
-  9:00, or until they reply;
+The header shows the person's number and email, and each channel's **reply window**:
+"SMS any time", how long a WhatsApp window stays open, or that it has closed. From the
+header you can:
+
+- **Assign** the conversation to yourself, a teammate, or nobody;
 - **Close** it, or reopen it;
-- show or hide the **contact details** panel.
+- show or hide the **contact panel**;
+- open the **⋯** menu.
 
-The header also says each channel's **reply window**: "SMS any time", or for WhatsApp
-how long the window stays open, or "templates only" once it has closed.
+The **⋯** menu holds the rest:
+
+- **Labels**: add or remove them, or make a new one (Owner, Admin and Support);
+- **Priority**: normal, high or urgent;
+- **Pin to the top** of the list;
+- **Snooze**: for an hour, until this evening, until tomorrow 9:00, until Monday 9:00,
+  or until they reply;
+- **Go to a date**: jump to a day in the conversation;
+- **Export conversation** (see [below](#exporting-a-conversation)).
+
+<Frame caption="The ⋯ menu of a conversation: labels, priority, pin, snooze, go to a date and export.">
+  <img className="block dark:hidden" src="/images/shots/inbox-conversation--header-menu-light.webp" alt="A conversation with its header menu open: labels, priority, pin, snooze and go to a date." />
+  <img className="hidden dark:block" src="/images/shots/inbox-conversation--header-menu-dark.webp" alt="A conversation with its header menu open: labels, priority, pin, snooze and go to a date." />
+</Frame>
+
+### Close, reopen and tickets ask first
+
+**Close** and **Reopen** ask before they act, and say what is waiting: an unanswered last
+message, and what happens to the conversation's ticket. **New ticket** asks first too,
+says which ticket will be solved, and takes the subject, category and priority. A solved
+ticket can be reopened from its bar. See [Tickets](/batteries/tickets).
 
 ## Replying
 
-<Steps>
-  <Step title="Pick the channel">
-    The reply goes out on the channel the person last wrote on. To use another, choose
-    it under **Reply via**.
-  </Step>
-  <Step title="Write">
-    Type your reply and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd>+<kbd>Enter</kbd>
-    for a new line). Type <kbd>/</kbd> to pick a **quick reply**, attach a file, or,
-    on channels that support them, add up to three **reply buttons**.
-  </Step>
-  <Step title="When the window has closed">
-    Some channels only take a typed reply for a while after the person last wrote, such
-    as WhatsApp's 24-hour window. Once it closes, the composer says so and offers
-    **Send a template** instead. See [WhatsApp](/channels/whatsapp).
-  </Step>
-</Steps>
+There is one reply box for every channel: the text on top, and one bar under it.
+
+| In the bar | What it does |
+| --- | --- |
+| **⋯** | **Template**, **Quick reply**, **Photo or file**, and the channel's own parts, such as **Reply buttons**, **List menu**, **Products** and **Internal note**, or on SMS **Sender, type and TLVs** |
+| The channel | The channel the reply goes on. It starts on the one the person last wrote on ("They wrote here last"); choose another from the list |
+| One quiet line | What applies now: on SMS the sender, type, characters and parts; on WhatsApp the window; on Email the address it goes from |
+| **Send** | Sends the reply |
+
+<Frame caption="Choosing the channel the reply goes on, from the person's channels.">
+  <img className="block dark:hidden" src="/images/shots/inbox-conversation--reply-on-light.webp" alt="The Reply on menu open under the reply box, with the person's other channels to choose from." />
+  <img className="hidden dark:block" src="/images/shots/inbox-conversation--reply-on-dark.webp" alt="The Reply on menu open under the reply box, with the person's other channels to choose from." />
+</Frame>
+
+- Press <kbd>Enter</kbd> to send and <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line.
+  On Email, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> sends. On a phone, Enter makes a new line
+  and the Send button sends.
+- The box grows as you write, and offers only the formatting the channel shows:
+  WhatsApp has bold, italic, strikethrough, monospace, lists and quote; Email has bold,
+  italic, underline, link, lists, quote and **Expand**. SMS and RCS stay plain.
+- A reply you have not sent is kept for that conversation, so you can move to another
+  and come back.
+- With [Short links](/batteries/short-links), links in a reply are shortened the way
+  your account's settings say.
+
+<Frame caption="The reply box's ⋯ menu: Template, Quick reply, Photo or file, Reply buttons and more.">
+  <img className="block dark:hidden" src="/images/shots/inbox-template--reply-tools-light.webp" alt="The reply box's three-dot menu open over a conversation, with Template, Quick reply, Photo or file and Reply buttons." />
+  <img className="hidden dark:block" src="/images/shots/inbox-template--reply-tools-dark.webp" alt="The reply box's three-dot menu open over a conversation, with Template, Quick reply, Photo or file and Reply buttons." />
+</Frame>
 
 Nothing is sent to a person on **Do not contact**. See [Contact page](/using/contact-page).
 
-## WhatsApp and RCS in a thread
+### When the window has closed
 
-- Your messages show **sent, delivered and read** ticks, and a failed one says why in
-  words.
+Some channels only take a typed reply for a while after the person last wrote, such as
+WhatsApp's 24-hour window. Once it closes, the reply box says so and offers **Choose a
+template** instead. See [WhatsApp](/channels/whatsapp).
+
+### Sending a template
+
+**Template** is the first entry under **⋯**. It opens one panel for every channel, with
+the template, its blanks, and the message as the person will see it. The panel has two
+modes, **Easy** and **Advanced**; the choice is remembered for you, and starts on Easy.
+
+<Frame caption="The template panel in Easy: the template, its blanks and the message as the person will see it.">
+  <img className="block dark:hidden" src="/images/shots/inbox-template-light.webp" alt="The template panel open over a conversation, with its blanks filled in and the Easy and Advanced switch." />
+  <img className="hidden dark:block" src="/images/shots/inbox-template-dark.webp" alt="The template panel open over a conversation, with its blanks filled in and the Easy and Advanced switch." />
+</Frame>
+
+| Channel | Easy | Advanced adds |
+| --- | --- | --- |
+| **SMS** | The template, its blanks, the preview and Send | The sender ID, the SMS type, the cost, and **Sent with this SMS**: the TLVs with tag and value, which you can change, add, remove or put back for this one message |
+| **WhatsApp** | The template, its blanks and the preview | The language, the category and price, the header by link or by file, and the ending of a link button |
+| **RCS** | The template, its blanks and the preview | The bot it goes from |
+| **Email** | A preview | From, Reply-to, the kind (marketing or transactional) and the subject |
+
+A WhatsApp template with a link button whose ending changes is shown in Easy and sent
+from Advanced. Where your account does not stamp SMS, there is no TLV block. A template
+goes through the conversation like a typed reply: it is checked, charged and filed the
+same way.
+
+<Frame caption="Advanced on WhatsApp: the template's language, its category and what it costs.">
+  <img className="block dark:hidden" src="/images/shots/inbox-template--advanced-light.webp" alt="The template panel switched to Advanced, showing the template's language, its category and what it costs below the preview." />
+  <img className="hidden dark:block" src="/images/shots/inbox-template--advanced-dark.webp" alt="The template panel switched to Advanced, showing the template's language, its category and what it costs below the preview." />
+</Frame>
+
+### SMS replies
+
+A line above the SMS reply says who the SMS is from, its type and the template it
+matches, with **Change**, and a counter shows the characters and parts, and how many
+TLVs go with it.
+
+When your account has more than one approved sender or more than one SMS type, the first
+SMS reply to a person asks which to use (**Send this SMS as**). The sender the person
+wrote to is offered first. Your answer is remembered for that person, on any device, and
+the box opens again only when something must be chosen.
+
+An SMS is checked for consent by its type: a type whose consent check is *Marketing* is
+refused for a person who stopped SMS offers.
+
+## Exporting a conversation
+
+**Export conversation**, in the ⋯ menu, saves the conversation as a **CSV** file or as a
+**print-ready page** for your browser's *Save as PDF*: the whole conversation or a
+period, with or without team notes and events. Each export is recorded in the
+conversation.
+
+**Who may:** anyone with the **Export conversations** permission. It is on for the Owner
+and Admin roles and off for the others. See [Team and roles](/using/team-and-roles).
+
+## WhatsApp and RCS in a conversation
+
+- Your messages show **sent, delivered and read** ticks. A failed one says why; tap it
+  to see the full reason.
 - A **template** can be sent from inside the conversation, on WhatsApp at any time and
   on RCS always (RCS takes no typed replies).
 - A tap on a WhatsApp reply button or an RCS suggested reply is the person's answer: an
   unread message that agents, tickets and workflows see.
 - A reaction sits on the message it reacts to, not as a new message.
 - Places, files and, on WhatsApp, contact cards, orders and form answers show as cards
-  in the thread.
-- A WhatsApp **shared number** is send-only: replies don't open a thread, and the Inbox
-  doesn't offer WhatsApp under **Reply via** there. Replies to an RCS bot that several
-  customers share reach no customer.
+  in the conversation.
+- A WhatsApp **shared number** is send-only: replies don't open a conversation, and the
+  Inbox doesn't offer WhatsApp as the reply channel there. Replies to an RCS bot that
+  several customers share reach no customer.
 
-See [WhatsApp](/channels/whatsapp#conversations-and-the-24-hour-window) and
-[RCS](/channels/rcs#replies-taps-and-the-inbox).
+See [WhatsApp](/channels/whatsapp) and [RCS](/channels/rcs).
 
 ## The contact panel
 
-Beside the thread, the contact panel shows who you are talking to: their profile and
-tags, fields, notes, their other channels and recent activity. You can add tags and
+Beside the conversation, the contact panel shows who you are talking to: their profile
+and tags, country, fields, notes, their other channels and recent activity. Batteries
+add their own sections, such as tickets, appointments and deals. You can add tags and
 notes here without leaving the Inbox.
+
+## On a phone
+
+On a phone the Inbox shows the list, then the conversation on the full screen, then the
+person's details as a sheet. The quick buttons are one row that scrolls sideways, hidden
+inside a conversation. The reply box stays above the keyboard, menus open as sheets from
+the bottom, and a long press on a message offers **Reply**, the reactions and **Copy
+text**.
 
 ## Making it yours
 
@@ -105,9 +236,86 @@ The layout menu sets how the Inbox looks for you: message previews, avatars, whe
 the contact panel shows, the default sort, and which panel sections appear in which
 order. It is saved to your account, so it is the same on every device.
 
+## AI in the Inbox
+
+Where your account has [AI Agents](/batteries/ai-agents), the **AI button** in a
+conversation's header shows who answers it — Team, AI drafting, AI replying, Paused or
+Needs a person — and switches between three modes. It can also change the agent.
+
+| Mode | What happens |
+| --- | --- |
+| **Team only** | People answer; no agent replies |
+| **AI drafts, I send** | The agent writes each reply, and it waits on the conversation as a card with **Send**, **Edit** and **Discard**. Nothing goes to the person until someone presses Send |
+| **AI replies by itself** | The agent answers on its own |
+
+A draft that someone sends goes out under that person's name, and the conversation
+records that the AI drafted it. An SMS draft uses the sender and type remembered for
+that person. Only text the AI writes is held as a draft; a workflow's own fixed
+messages, buttons and templates go out as before.
+
+Conversations with a draft waiting are listed under **Pending action**. What an agent
+does in a conversation is shown with its name ("Asha (AI) · labelled: Exchange"), and a
+hand-over to a person leaves a line.
+
+## Automation
+
+**Inbox → Automation** answers people for you when nobody is there, and
+shares out new conversations. It works without an AI agent.
+
+<Frame caption="Inbox → Automation: away message, greeting, assigning and keyword replies.">
+  <img className="block dark:hidden" src="/images/shots/inbox-automation-light.webp" alt="The Inbox automation page with the away message, greeting, assigning and keyword reply sections." />
+  <img className="hidden dark:block" src="/images/shots/inbox-automation-dark.webp" alt="The Inbox automation page with the away message, greeting, assigning and keyword reply sections." />
+</Frame>
+
+A few rules apply to all of it:
+
+- While an AI agent holds a conversation, automation stays quiet and the agent answers.
+- Opt-out words (STOP, START…) are handled first.
+- Each message gets at most one automatic reply: a keyword reply, else the greeting,
+  else the away message.
+- On WhatsApp and RCS a reply is sent only inside the reply window.
+- Every automatic step leaves a line in the conversation, such as "Automation · Away
+  message sent", so the team can see what happened.
+
+| Section | What it does |
+| --- | --- |
+| **Away message** | Replies when someone writes outside your working hours: the days, the hours, the time zone (empty means your account's), the message and the channels. It goes at most once per person in a set time |
+| **Greeting** | Replies the first time a person writes, or after a set number of days of silence (1 to 365) |
+| **Keyword replies** | Rules that answer a message containing, or exactly matching, certain words (see below) |
+| **Assign new chats** | **Off** (new conversations wait for someone to take them), **Round robin** (each goes to the next person in turn) or **Fewest open chats** (to whoever has the fewest open), among the people you tick. Tick none for everyone who can reply in the Inbox. It applies when a person writes on a conversation nobody has and no AI agent holds |
+| **Close idle chats** | Closes a conversation after a set number of days with no message either way. It reopens when the person writes again; snoozed conversations are left alone |
+| **Reply target** | The minutes a person may wait before their conversation counts as *Waiting too long* |
+| **AI label** | The words added to every message an AI agent sends |
+
+<Frame caption="Assign new chats in turn among chosen teammates, and close idle chats after three days.">
+  <img className="block dark:hidden" src="/images/shots/inbox-automation--assigning-light.webp" alt="Inbox automation on assigning: new chats given in turn among the chosen teammates, and idle chats closed after three days." />
+  <img className="hidden dark:block" src="/images/shots/inbox-automation--assigning-dark.webp" alt="Inbox automation on assigning: new chats given in turn among the chosen teammates, and idle chats closed after three days." />
+</Frame>
+
+### Keyword replies
+
+Each rule says:
+
+- **When a message** *contains any of* the words, or *is exactly* one of them. Words
+  are whole words or phrases, in any case, separated by commas. *Is exactly* ignores
+  spaces and a final `.`, `!` or `?`. STOP, START and the other opt-out words can't be
+  used.
+- **Reply**: the text sent as your account. Leave it empty to only do what is chosen
+  under *Then*.
+- **Channels**: all channels, or only the ones you tick.
+- **Then**: close the conversation, assign it, or add a label.
+
+Rules run in order, and the first matching rule wins. Move a rule up or down with its
+arrows, and switch it on or off.
+
+<Frame caption="A keyword rule: its words, reply, channels and what happens next.">
+  <img className="block dark:hidden" src="/images/shots/inbox-automation--keyword-rule-light.webp" alt="A keyword reply rule open for editing, with its words, reply, channels and what happens next." />
+  <img className="hidden dark:block" src="/images/shots/inbox-automation--keyword-rule-dark.webp" alt="A keyword reply rule open for editing, with its words, reply, channels and what happens next." />
+</Frame>
+
 ## Batteries in the Inbox
 
 Batteries add to the Inbox when your account has them. [Tickets](/batteries/tickets)
-can group a thread into tickets with notes, [AI Agents](/batteries/ai-agents) can answer
-and hand a conversation back to a person, and [Calendar](/batteries/calendar) can offer
-free times as quick replies.
+can group a conversation into tickets with notes, [AI Agents](/batteries/ai-agents) can
+answer or draft and hand a conversation back to a person, and
+[Calendar](/batteries/calendar) can offer free times as quick replies.

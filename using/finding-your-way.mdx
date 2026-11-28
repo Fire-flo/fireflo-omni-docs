@@ -12,19 +12,33 @@ The menu lists the screens you work in, in groups:
 
 | Group | What is in it |
 | --- | --- |
-| **Workspace** | [Dashboard](/using/dashboard), [Inbox](/using/inbox), [Contacts](/using/contacts), [Broadcasts](/using/broadcasts), [Delivery report](/using/delivery-report), [Downloads](/using/downloads) |
-| **Billing** | [Billing](/using/billing), Transactions, [Plan](/using/plan-and-modules), and [Resellers](/using/resellers) for a reseller |
-| **Channels and batteries** | Each channel and battery your account has is **one entry**, such as SMS, WhatsApp or AI agents. Click it to see only its own screens, and **Back** to return. See [Channels](/channels/overview) and [Batteries](/batteries/overview) |
-| **Developer Tools** | One entry, last in the menu, when your plan includes the API: API & playground, API keys, Webhooks, Routes, Templates, Messages and Requests. See [Developers](/developers/overview) |
+| **Workspace** | [Dashboard](/using/dashboard), [Inbox](/using/inbox), [Contacts](/using/contacts), [Send](/using/send), [Broadcasts](/using/broadcasts), [Delivery report](/using/delivery-report), [Downloads](/using/downloads) |
+| **Channels** | Each channel your account has switched on is **one entry**: SMS, WhatsApp, RCS, Email and Voice, in that order. Click it to see only its own screens. See [Channels](/channels/overview) |
+| **Batteries** | Each battery your account has is one entry, such as AI agents or Pipelines. See [Batteries](/batteries/overview) |
+| **Platform modules** | Modules such as Social, when your account has them |
+| **Account** | The account's own pages, such as [Billing](/using/billing) and [Plan](/using/plan-and-modules), and [Resellers](/using/resellers) for a reseller |
+
+When your plan includes the API, **Developer Tools** holds API & playground, API keys,
+Webhooks, Templates, Messages and Requests. See [Developers](/developers/overview). For FireFlo's
+own staff, the modules group reads **Platform · modules**.
+
+**Send** and **Broadcasts** are in the menu for every account. Without a channel, they
+say why nothing can be sent, and past broadcasts stay readable. A channel that is not
+switched on is not shown on Send, New broadcast, Broadcasts, the Delivery report,
+Analytics → Usage and the dashboard; the Channels, Modules and pricing pages still list
+every channel.
+
+**Set-up behind a gear.** Where a module has a set-up page that is not in the menu, a
+gear at the top right of the module's page opens it.
 
 A badge beside an item shows waiting work, such as unread conversations in the Inbox.
 A folded group still shows the total on its header, so nothing waiting is hidden.
 
 **Top menu or sidebar.** On a desktop the menu runs across the top by default. To have it
 down the side instead, open your account menu (your initials, top right) and choose
-**Use the sidebar**. In the sidebar, when you're on a channel's or battery's screen the
-menu opens inside it, with **Back** to the rest; you can fold the other groups, and press <kbd>[</kbd> to shrink
-it to icons and back. The panel remembers your choice: it comes back when you sign in
+**Use the sidebar**. In the sidebar, a channel's or battery's screens open under its
+entry; you can fold the other groups, and press <kbd>[</kbd> to shrink it to icons and
+back. The panel remembers your choice: it comes back when you sign in
 again, and on another browser or device.
 
 **On a phone** the bar at the bottom holds Dashboard, Inbox and Contacts, with **Menu**
@@ -39,7 +53,9 @@ The icons at the top right are about the account rather than the day's work:
 | **Channels** | Each channel your plan includes and whether it is connected | Everyone in the account |
 | **Branding** | Your brand and web address, for your customers | Resellers only |
 | **Settings** | Business name, timezone, date format and quiet hours | Owner and Admin |
-| **Team** | Members and their roles | Everyone who may see the team |
+
+The account's people and their roles are under **Team → Users**. See
+[Team and roles](/using/team-and-roles).
 
 <Frame caption="Settings: the account's business name, timezone, date format and quiet hours.">
   <img src="/images/using/settings.png" alt="The Settings screen with the workspace form" />
@@ -66,6 +82,8 @@ so and lets you ask for a new one.
 
 **Change your password** under **Sign-in security**: enter your current password, then the
 new one. Your other devices are signed out; the one you are using stays signed in.
+Someone who signs in by link and has no password yet is offered **Set a password**
+there instead, with no current password to enter.
 
 **Choosing a password** works the same wherever you set one — signing up, a link from an
 email, or Sign-in security:
@@ -74,8 +92,8 @@ email, or Sign-in security:
   **Weak**, **Fair**, **Good**, **Strong**). It is advice; OMNI still refuses a password
   that is too short, all numbers, or too common, and says why.
 - The eye in the field shows or hides what you typed.
-- When you leave the field, it changes to **Confirm password**: type it once more. **Edit
-  password** takes you back. The button to save stays off until the two match.
+- Choose **Confirm password** to bring a second field, type the password once more, then
+  choose **Proceed**. If the two don't match, you are asked to start again.
 
 **Light or dark before you sign in.** The three small icons under the sign-in and sign-up
 pages choose Light, Dark or your computer's setting, and that browser remembers it. Once
@@ -83,6 +101,20 @@ you sign in, the appearance you saved in your menu is used.
 
 Everything happens on the address you sign in on, including your provider's own web
 address.
+
+## Lists and tables
+
+**Columns.** The last control on the right of a list table's footer, after the rows,
+the count and the pages, is **Columns**. Tick or untick a column to show or hide it; the
+first column, tick boxes and action columns always show. **Reset to default** puts the
+table back as it comes. Your choice is remembered on this browser only, for you and for
+that table (on Contacts, for each list view): another browser or device starts from the
+default columns. Small tables, grids, and tables that turn into cards on a phone have no
+Columns button.
+
+**Hide / Show figures.** On long lists, such as Downloads, the row of figures above the
+list folds to one slim line with **Hide**, and opens again with **Show**. It is open on a
+computer and folded on a phone until you choose, and remembered on this browser only.
 
 ## Banners about your plan
 
@@ -98,5 +130,6 @@ If a screen you expect isn't there, one of three things is true:
 1. **Your role doesn't allow it.** Ask an Owner or Admin. See
    [Team and roles](/using/team-and-roles).
 2. **Your plan doesn't include it.** See [Plan and modules](/using/plan-and-modules).
-3. **A channel isn't connected yet.** Channel screens and the messaging parts of the
-   dashboard appear once a channel is set up. See [Channels](/channels/overview).
+3. **A channel isn't switched on.** A channel that is not on is not shown in the menu,
+   on Send, Broadcasts, the Delivery report, Usage or the dashboard. See
+   [Channels](/channels/overview).
