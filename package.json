@@ -1,12 +1,11 @@
 {
   "name": "fireflo-omni-docs",
   "private": true,
-  "description": "The FireFlo OMNI documentation site. Mintlify needs nothing installed; Playwright is for the screenshot script only.",
+  "description": "The FireFlo OMNI documentation site. Mintlify needs nothing installed.",
   "type": "module",
   "scripts": {
     "dev": "mintlify dev --port 3300",
-    "check": "node scripts/check.mjs",
-    "screenshots": "node scripts/capture-screenshots.mjs"
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

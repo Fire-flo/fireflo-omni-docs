@@ -35,7 +35,7 @@ when a page shows a screenshot that isn't there.
 | Get started, Using OMNI, Channels, Batteries, For operators | The product's behaviour, read from the code and checked in the running panel |
 | Developers and the hand-written API reference | The API's code, and requests run against a development API |
 | API reference → Try it | `api-reference/openapi.json`, the API's published description, saved as JSON |
-| Screenshots | `images/shots/`: the website's checked light and dark screenshots, copied under the same names; the older `images/<section>/*.png` from `scripts/capture-screenshots.mjs` |
+| Screenshots | `images/shots/`: the website's checked light and dark screenshots, copied under the same names, and the docs' own `docs-*` pictures taken with the same tool |
 
 **The code is authoritative for every fact.** Pages carry no provenance — the site is
 public — so when something looks wrong, start from the product, then this repo's history.
@@ -55,19 +55,16 @@ The light and dark pairs in `images/shots/` are copied from the website's screen
 same names, with the website's checked alt text. Copy only what a page uses. `node scripts/check.mjs`
 fails when a pair is missing its other half or an image has no alt text.
 
-The older single pictures were made by the capture script below:
-
-On a development panel and API, with the demo data loaded (`manage.py seed_dev` on the
-API — development databases only):
+A screen the website doesn't show is listed in `scripts/shots-screens.mjs` and taken with the
+website's capture tool, on its showcase accounts and with its rules (its README says what the
+environment must give it):
 
 ```bash
-npm install                                   # Playwright, for the capture script only
-OMNI_API_DIR=../fireflo-omni node scripts/capture-screenshots.mjs
+node <website>/scripts/shots/capture.mjs omni --screens=scripts/shots-screens.mjs --out=<folder>
 ```
 
-The script signs in by asking the API's `manage.py` for a short-lived session for each
-demo user — no password is stored — and saves every screen in `scripts/screens.mjs` to
-`images/`.
+Each picture is looked at before it is used, then saved here as WebP (quality 86) as
+`images/shots/docs-<name>-{light,dark}.webp`.
 
 ## What must not appear on the published site
 

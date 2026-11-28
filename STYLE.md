@@ -24,8 +24,8 @@ do not have the source and must never need it.
   `images/shots/`, light then dark, each with the same alt text:
   `<img className="block dark:hidden" src="/images/shots/<name>-light.webp" alt="…" />` and
   `<img className="hidden dark:block" src="/images/shots/<name>-dark.webp" alt="…" />`.
-  The few older single pictures (`images/<section>/….png`) stay until their screen is
-  photographed again.
+  Names are the website's (`inbox-inbox`, `send-review--sms-review`); a screen the
+  website doesn't show is `docs-<name>`, listed in `scripts/shots-screens.mjs`.
 - Plain words, short sentences. Say what a screen answers and how to use it, who may
   (the role or permission), and what the plan must include.
 - Facts come from the product's behaviour as it is today. Never invent a feature,
