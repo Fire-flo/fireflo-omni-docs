@@ -19,6 +19,8 @@ Replies in a conversation, on the channel you name or where a reply goes by defa
 | :--- | :--- | :--- | :--- |
 | `text` | string | Yes | The reply, up to 4096 characters. |
 | `channel` | string | No | A channel this account has, e.g. `sms`. Left out, the default reply channel. |
+| `sender` | string | No | SMS only: one of your sender IDs. Your default otherwise. |
+| `message_type` | string | No | SMS only: one of your SMS types. Its purpose decides which consent the reply is checked against, as in the Inbox. |
 
 Send an `Idempotency-Key` header to make a retry safe: the same key with the same body is answered once, and the first answer repeated (with `Idempotent-Replayed: true`).
 

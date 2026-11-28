@@ -29,7 +29,9 @@ curl https://api.fireflo.au/v1/conversations/$CONTACT_ID/reply \
 ```
 
 The reply goes on the channel you name, or by default on the one the person last wrote
-on. It is checked as a reply typed in the Inbox would be:
+on. An SMS reply may name its `sender` (one of your sender IDs) and its `message_type`
+(one of your SMS types); the type's purpose decides which consent it is checked against.
+It is checked as a reply typed in the Inbox would be:
 
 | Refusal | Why |
 | :--- | :--- |

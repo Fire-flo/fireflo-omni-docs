@@ -44,7 +44,8 @@ curl https://api.fireflo.au/v1/calls \
   }'
 ```
 
-Give `to` (a number) or `contact`; a contact's name reaches the IVR or agent as
+Give `to` (a number) or `contact`, and a `target` from `GET /v1/calls/targets` — an unknown
+one is refused with `400 invalid_request` naming it. A contact's name reaches the IVR or agent as
 `{{name}}`, with your `variables`. The call is screened like any message — someone who
 asked never to be contacted isn't rung (`not_permitted`), and `"purpose": "marketing"`
 applies marketing consent.

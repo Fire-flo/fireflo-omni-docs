@@ -45,7 +45,8 @@ followed.
 ## Checking the signature
 
 Every delivery is signed with the endpoint's secret (`whsec_…`, shown once when the
-endpoint is made, or when you make a new one). The signature is the HMAC-SHA256, in hex,
+endpoint is made, or when you make a new one). A `POST /v1/webhooks` repeated with the same
+`Idempotency-Key` answers the endpoint without its secret. The signature is the HMAC-SHA256, in hex,
 of `"<t>.<body>"` — the timestamp, a full stop, and the raw body exactly as received.
 
 Check it before trusting the body, and refuse deliveries whose `t` is more than a few

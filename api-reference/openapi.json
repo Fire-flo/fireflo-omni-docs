@@ -955,7 +955,7 @@
       },
       "post": {
         "operationId": "create_broadcast",
-        "description": "Send one message to many people on one channel: inline recipients with the values for their {{tags}}, saved contacts and segments, or a saved audience. It is prepared, screened for consent, quiet hours and stops, and sent at the channel's pace — now, or at scheduled_for.",
+        "description": "Send one message to many people on one channel: inline recipients with the values for their {{tags}}, saved contacts and segments, or a saved audience. It is prepared, screened for consent, quiet hours and stops, and sent at the channel's pace — now, or at scheduled_for. Name its message_type where the channel has types (an SMS type).",
         "tags": [
           "broadcasts"
         ],
@@ -2404,7 +2404,7 @@
     "/v1/channels/sms/balance": {
       "get": {
         "operationId": "sms_balance",
-        "description": "Your own SMS gateway's balance. On FireFlo's shared gateway there is none of yours to show: see /v1/usage for your account's.",
+        "description": "Your own SMS balance: kind 'currency' with your gateway account's balance, or kind 'units' with your units per SMS type when your provider gives you units to send with.",
         "tags": [
           "channels"
         ],
@@ -2926,7 +2926,7 @@
     "/v1/conversations/{contact_id}/reply": {
       "post": {
         "operationId": "reply_in_conversation",
-        "description": "Reply in a conversation, on the channel named or where a reply goes by default. Screened like a reply typed in the Inbox: refused with not_permitted when the person's consent doesn't allow it, and with channel_closed when the channel can't take typed text now. An AI agent on the conversation steps back, as when a person replies.",
+        "description": "Reply in a conversation, on the channel named or where a reply goes by default; an SMS reply may name its sender and message_type. Screened like a reply typed in the Inbox: refused with not_permitted when the person's consent doesn't allow it, and with channel_closed when the channel can't take typed text now. An AI agent on the conversation steps back, as when a person replies.",
         "parameters": [
           {
             "in": "path",
@@ -3482,7 +3482,7 @@
       },
       "post": {
         "operationId": "send_message",
-        "description": "Send one message to one person, trying each channel of a route in turn until one gets there. Answers 202: what happens next arrives as message.* events.",
+        "description": "Send one message to one person, trying each of its steps (a channel each) in turn until one gets there. Answers 202: what happens next arrives as message.* events.",
         "tags": [
           "messages"
         ],
@@ -3661,128 +3661,6 @@
         ],
         "responses": {
           "200": {
-            "description": "No response body"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/routes": {
-      "get": {
-        "operationId": "list_routes",
-        "description": "Your routes, and what a message that names none is tried on.",
-        "tags": [
-          "routes"
-        ],
-        "responses": {
-          "200": {
-            "description": "No response body"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "post": {
-        "operationId": "create_route",
-        "description": "Add a route: the channels a message is tried on, in order, and what counts as done on each.",
-        "tags": [
-          "routes"
-        ],
-        "responses": {
-          "200": {
-            "description": "No response body"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v1/routes/{route_id}": {
-      "get": {
-        "operationId": "get_route",
-        "description": "One route.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "route_id",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "required": true
-          }
-        ],
-        "tags": [
-          "routes"
-        ],
-        "responses": {
-          "200": {
-            "description": "No response body"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "operationId": "update_route",
-        "description": "Change a route's name, steps or whether it is the default.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "route_id",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "required": true
-          }
-        ],
-        "tags": [
-          "routes"
-        ],
-        "responses": {
-          "200": {
-            "description": "No response body"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "operationId": "delete_route",
-        "description": "Remove a route.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "route_id",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "required": true
-          }
-        ],
-        "tags": [
-          "routes"
-        ],
-        "responses": {
-          "204": {
             "description": "No response body"
           }
         },

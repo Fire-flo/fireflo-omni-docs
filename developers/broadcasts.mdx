@@ -47,9 +47,9 @@ use. `{{tags}}` in it are filled for each person.
 
 | Channel | `content` |
 | :--- | :--- |
-| SMS | `text`, and `sender` — one of your sender IDs. |
+| SMS | `text`, and `sender` — one of your sender IDs. Name the SMS type in `message_type` beside `content` when your account has types. |
 | WhatsApp | `template` (an approved template's name), `language`, and `params` — its `{{1}}`, `{{2}}`… in order. Broadcasts on WhatsApp go as approved templates. |
-| RCS | `template` (approved on the bots your routes use) and its `values` by name. Each number goes through the bot its country routes to. |
+| RCS | `template` (approved on your bots) and its `values` by name. Each number goes through the bot that covers its country. |
 | Voice | `ivr` (a published outbound IVR), `caller_id`, and `values` the IVR says back. Needs your own Voice organisation. |
 
 ### Who it goes to
@@ -77,7 +77,7 @@ Every number is checked the way the panel checks a broadcast:
 - Numbers that aren't valid, and repeats, are skipped.
 - People who asked never to be contacted, or opted out, are skipped — of marketing when
   `purpose` is `marketing` (the default), of everything when they stopped everything.
-- On RCS, a number whose country has no route, or whose bot hasn't approved the template,
+- On RCS, a number whose country no bot covers, or whose bot hasn't approved the template,
   is skipped.
 
 `counts.skipped` says how many; the rest are sent.

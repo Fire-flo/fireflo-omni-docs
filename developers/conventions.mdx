@@ -42,9 +42,10 @@ Keep asking with `starting_after=<next>` until `has_more` is `false`.
 
 ## Rate limits
 
-Each key may make **600 requests a minute**. Past that, requests are refused with
-`429 rate_limited` and a `Retry-After` header saying how many seconds to wait. Separate
-systems should have separate keys, each with its own allowance.
+Each key may make **600 requests a minute**, and all of an account's keys together
+**1,200 a minute**. Past either, requests are refused with `429 rate_limited` and a
+`Retry-After` header saying how many seconds to wait. Separate systems should have
+separate keys, each with its own allowance within the account's.
 
 ## Times, numbers and ids
 
@@ -53,7 +54,7 @@ systems should have separate keys, each with its own allowance.
 - Phone numbers are answered with their country code (`+919876543210`). You may send a
   national number; it is read in your account's country.
 - Ids are opaque strings. Messages are `msg_…`, messages on a channel `cm_…`, events
-  `evt_…`; contacts, routes, templates and webhook endpoints are UUIDs.
+  `evt_…`; contacts, templates and webhook endpoints are UUIDs.
 
 ## Versions
 

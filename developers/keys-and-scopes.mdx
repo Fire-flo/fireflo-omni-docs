@@ -14,7 +14,8 @@ Every request carries one key: `Authorization: Bearer ff_live_…`. The key is t
   </Step>
   <Step title="Name it, and choose what it may do">
     Give each system its own key ("Billing server", "Website") with only the scopes it
-    needs.
+    needs. You can't give a key a scope your own roles don't allow: each scope stands for
+    the panel permission of the same thing.
   </Step>
   <Step title="Choose where it may be used from (optional)">
     Addresses or ranges such as `203.0.113.0/24`. A request from anywhere else is
@@ -26,6 +27,9 @@ Every request carries one key: `Authorization: Bearer ff_live_…`. The key is t
   </Step>
 </Steps>
 
+An account may have **25 keys in use** at a time. Past that, revoke one it no longer needs
+before making another.
+
 <Frame caption="Developer Tools → API keys">
   <img className="block dark:hidden" src="/images/shots/developers-keys-light.webp" alt="The API keys list with each key's name, scopes, kind and when it was last used." />
   <img className="hidden dark:block" src="/images/shots/developers-keys-dark.webp" alt="The API keys list with each key's name, scopes, kind and when it was last used." />
@@ -35,8 +39,9 @@ Every request carries one key: `Authorization: Bearer ff_live_…`. The key is t
 
 | | Live `ff_live_…` | Test `ff_test_…` |
 | :--- | :--- | :--- |
-| Messages and calls | Reach real people, and are charged | **Never reach a channel.** A message succeeds at once with the code `test` |
-| Contacts, routes, templates, webhooks | Real | Real — a test key changes your account's data like a live one |
+| `POST /v1/messages` | Reaches real people, and is charged | **Never reaches a channel.** The message succeeds at once on its first step with the code `test` |
+| Replies, calls, broadcasts and every other request that would reach people | Reach real people, and are charged | **Nothing is sent or charged.** The answer is `202` with `"test": true` and `"sent": false` |
+| Contacts, templates, webhooks | Real | Real — a test key changes your account's data like a live one |
 | Everything else | The same | The same |
 
 Build against a test key, then switch the key, not the code.
@@ -52,7 +57,7 @@ A key may only do what its scopes allow. A request outside them is refused with
 | `messages:send`, `messages:read` | Send messages with failover; read them |
 | `contacts:read`, `contacts:write` | Find, add and change contacts and their consent |
 | `conversations:read`, `conversations:write` | Read the Inbox; reply, close, assign, label |
-| `routes:*`, `templates:*` | Manage routes and unified templates |
+| `templates:read`, `templates:write` | Manage unified templates |
 | `calls:read`, `calls:write` | Read calls; ring people |
 | `senders:read`, `usage:read` | See senders; see usage and balance |
 | `webhooks:read`, `webhooks:write` | Manage webhook endpoints |

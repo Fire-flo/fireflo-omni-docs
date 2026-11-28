@@ -245,16 +245,6 @@
                 ]
               },
               {
-                "group": "Routes",
-                "pages": [
-                  "api-reference/routes/list",
-                  "api-reference/routes/create",
-                  "api-reference/routes/get",
-                  "api-reference/routes/update",
-                  "api-reference/routes/delete"
-                ]
-              },
-              {
                 "group": "Templates",
                 "pages": [
                   "api-reference/templates/list",

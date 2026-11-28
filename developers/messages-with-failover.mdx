@@ -1,9 +1,9 @@
 ---
 title: "Messages with failover"
-description: "One message to one person, tried on each channel of a route until one gets there — with routes, unified templates and every outcome told back."
+description: "One message to one person, tried on each of its steps until one gets there — with the steps, unified templates and every outcome told back."
 ---
 
-`POST /v1/messages` reaches one person. You say who, what, and — through a **route** —
+`POST /v1/messages` reaches one person. You say who, what, and — through its **steps** —
 which channels to try in which order and what counts as getting there on each. OMNI tries
 the first; if it can't take the message, doesn't deliver it in time, or the person
 doesn't read it in time, the next one goes.
@@ -17,7 +17,10 @@ curl https://api.fireflo.au/v1/messages \
     "to": "+919876543210",
     "template": "order_shipped",
     "values": {"name": "Ravi", "order": "A-1043"},
-    "route": "whatsapp-then-sms",
+    "steps": [
+      {"channel": "whatsapp", "succeed_on": "read", "within": 14400},
+      {"channel": "sms", "succeed_on": "delivered", "within": 600}
+    ],
     "reference": "order-A-1043"
   }'
 ```
@@ -26,19 +29,16 @@ The answer is `202 Accepted` with the message as it stands — usually its first
 already made. What happens next arrives as [webhooks](/developers/webhooks), and
 `GET /v1/messages/{message_id}` tells the whole story at any time.
 
-## Routes: which channels, in what order
+## Steps: which channels, in what order
 
-A route is a list of up to six **steps**. Each step names a channel, what counts as
-done on it, and how long to wait:
+A message carries up to six **steps**. Each step names a channel, what counts as done on
+it, and how long to wait:
 
 ```json
-{
-  "name": "whatsapp-then-sms",
-  "steps": [
-    { "channel": "whatsapp", "succeed_on": "read", "within": 14400 },
-    { "channel": "sms", "succeed_on": "delivered", "within": 600 }
-  ]
-}
+"steps": [
+  { "channel": "whatsapp", "succeed_on": "read", "within": 14400 },
+  { "channel": "sms", "succeed_on": "delivered", "within": 600 }
+]
 ```
 
 | `succeed_on` | Done when | Channels that can report it |
@@ -51,14 +51,18 @@ done on it, and how long to wait:
 `within` is in seconds, from 30 to 7 days; 15 minutes when left out. A step can only wait
 for what its channel reports — asking SMS for `read` is refused.
 
-Save routes with `POST /v1/routes` and name them in a message, or give `steps` in the
-message itself. One route can be the **default**, used when a message names none.
-Without a default, a message is tried on your channels in their usual order (WhatsApp,
-then SMS), each done when delivered, within 15 minutes.
+A message without `steps` is tried on the channels your account has on, in OMNI's order
+— WhatsApp, then SMS, then your other channels — each done when delivered (or sent, where
+the channel doesn't report delivery), within 15 minutes.
+
+<Note>
+Saved routes (`/v1/routes`) were removed: those endpoints answer `410 gone`. Give the
+steps in each message instead.
+</Note>
 
 ## Calls as a step
 
-When your account has Voice, a route can end with a call: *WhatsApp, then SMS, then ring
+When your account has Voice, the last step can be a call: *WhatsApp, then SMS, then ring
 them into an IVR, done when answered*.
 
 ```json
@@ -66,8 +70,8 @@ them into an IVR, done when answered*.
 ```
 
 The call is placed like one from [`POST /v1/calls`](/developers/calls) — screened for
-consent the same way — and the attempt carries its `call` id. A message that names no
-route is never turned into a phone call: calls happen only when a route asks for them.
+consent the same way — and the attempt carries its `call` id. A message without steps is
+never turned into a phone call: calls happen only when a step asks for one.
 
 ## How a step hands over
 

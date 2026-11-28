@@ -396,7 +396,7 @@ Read before upgrading — what customers, staff and API clients notice:
 - **The Delivery report lists sent messages only**, and opens on the last 7 days. Replies
   stay in the Inbox.
 - **The Routes API is removed**: `/v1/routes` answers 410. A message carries its own steps.
-- **Test keys never send**, on any route that sends.
+- **Test keys never send**, on any request that would reach people.
 - **`/v1` follows a person's panel roles**, and nobody can make a key wider than their
   own roles.
 - **API limits per account**: 1,200 calls a minute across all keys, and at most 25 keys.

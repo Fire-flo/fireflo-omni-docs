@@ -17,6 +17,8 @@ Starts a broadcast: one message, filled in for each person, to many people on on
 | `audience` | object | Yes | Who it goes to — below. One kind of audience per broadcast. |
 | `purpose` | string | No | `marketing` (the default) or `transactional`: which consent it is checked against. |
 | `scheduled_for` | string | No | An ISO time to send it at, from 2 minutes to 30 days ahead. Now when left out. |
+| `message_type` | string | Where the channel has types | The channel's message type — one of your SMS types — as chosen on the panel's Send page. |
+| `shorten_links` | boolean | No | With the Short links module: `false` sends web addresses as written. Your account's default otherwise. |
 
 `content`, per channel:
 

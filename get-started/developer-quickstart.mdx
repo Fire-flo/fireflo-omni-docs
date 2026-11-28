@@ -76,9 +76,8 @@ curl "$OMNI_API_URL/me" \
 ## 3. Send a message
 
 `POST /v1/messages` sends one message to one person. Give the number with its country
-code in `to`, and what to say per channel in `content`. Without a `route`, OMNI tries
-the account's default route, or each channel the account has switched on, in turn,
-until one gets there.
+code in `to`, and what to say per channel in `content`. Without `steps`, OMNI tries
+each channel the account has switched on, in turn, until one gets there.
 
 <CodeGroup>
 
@@ -147,8 +146,8 @@ as events (step 4), or you can ask with `GET /v1/messages/{id}`.
   answer repeated.
 - **`purpose`** is `transactional` (the default) or `marketing`. It decides which
   opt-outs and quiet hours apply. See [Concepts](/get-started/concepts#people-and-consent).
-- **Templates and routes**: send a saved `template` with its `values`, and name a
-  `route` to choose the channels and their order. See
+- **Templates and steps**: send a saved `template` with its `values`, and give `steps`
+  to choose the channels and their order. See
   [Messages with failover](/developers/messages-with-failover).
 
 When a request is refused, the answer is `{"error": {"code", "message", "field"}}`,

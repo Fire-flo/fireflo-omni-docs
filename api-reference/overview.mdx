@@ -13,7 +13,6 @@ limits.
 | :--- | :--- |
 | [Account](/api-reference/account/get-me) | Who a key is; the events webhooks can carry |
 | [Messages](/api-reference/messages/send) | One message to one person, with failover between channels |
-| [Routes](/api-reference/routes/list) | The channels a message is tried on, in order |
 | [Templates](/api-reference/templates/list) | One message, written once per channel |
 | [Contacts](/api-reference/contacts/list) | People, their fields, tags and consent |
 | [Conversations](/api-reference/conversations/list) | The Inbox: threads, replies, assignment |
@@ -35,6 +34,6 @@ Every scope and every webhook event is on [Scopes and events](/api-reference/sco
 <Note>
 **The voice channel is `voice`.** It was `firetone`: every answer and webhook now says
 `"channel": "voice"`. A request that still names `firetone` — a broadcast's channel, a
-route's step, a message's content or a template's variants — is read as `voice` for now,
+message's step, a message's content or a template's variants — is read as `voice` for now,
 so nothing you send stops working; change what your code compares against.
 </Note>

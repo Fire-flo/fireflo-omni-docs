@@ -76,8 +76,11 @@ The addresses, the bodies and the answers are unchanged — only the key is diff
 - An OMNI API key works only with the **OMNI API** in your plan.
 - An OMNI API key can be limited to the addresses your server sends from, like any
   other key.
-- **Website keys** (`pk_live_…`) and the website snippet are unchanged: keep them as
-  they are.
+- **Website keys** (`pk_live_…`) and the website snippet stay as they are. A website key
+  records events for its own visitor only: `fireflo.identify()` in the browser doesn't
+  join a visitor to a contact. Read the visitor's id with `fireflo.visitor()`, pass it to
+  your server, and identify them there with an OMNI API key. Events from one address are
+  limited to 300 a minute.
 
 ## Audiences
 

@@ -1,9 +1,9 @@
 ---
 title: "POST /v1/messages"
-description: "Send one message to one person, trying each channel of a route until one gets there."
+description: "Send one message to one person, trying each of its steps until one gets there."
 ---
 
-Sends one message to one person, with failover: each step of the route names a channel, what counts as done on it (`sent`, `delivered`, `read`, or `answered` for a call) and how long to wait. A channel that refuses, fails or runs out of time hands over to the next. The first step is tried before the answer comes back; what happens next arrives as `message.*` webhook events, or read it back with [GET /v1/messages/`{message_id}`](/api-reference/messages/get).
+Sends one message to one person, with failover: each of its steps names a channel, what counts as done on it (`sent`, `delivered`, `read`, or `answered` for a call) and how long to wait. A channel that refuses, fails or runs out of time hands over to the next. The first step is tried before the answer comes back; what happens next arrives as `message.*` webhook events, or read it back with [GET /v1/messages/`{message_id}`](/api-reference/messages/get).
 
 <Note>Needs the `messages:send` scope.</Note>
 
@@ -16,13 +16,13 @@ Sends one message to one person, with failover: each step of the route names a c
 | `template` | string | One of `template` or `content` | A template's name (or id). Its version for each channel is sent. |
 | `values` | object | When the template or content has `{{tags}}` | Names to text, filled into every `{{name}}`. A tag with no value is refused. |
 | `content` | object | One of `template` or `content` | Content by channel, e.g. `{"sms": {"text": "…"}}`. Replaces the template's version for that channel. |
-| `route` | string | No | A route's name. Without `route` or `steps`, the default route is used. |
-| `steps` | array | No | The steps themselves, instead of a route: up to 6 of `{"channel", "succeed_on", "within"}`. |
+| `steps` | array | No | The channels to try, in order: up to 6 of `{"channel", "succeed_on", "within"}`. Left out, each channel the account has on is tried in turn (never a call), each done when delivered, within 15 minutes. |
 | `purpose` | string | No | `transactional` (the default) or `marketing`: which consent the person's settings are checked against. |
 | `reference` | string | No | Your own reference, up to 128 characters. Filter by it on GET /v1/messages. |
 | `expires_in` | integer | No | Seconds, from 60 to 604800: stop trying after this. |
+| `shorten_links` | boolean | No | With the Short links module: `false` sends web addresses as written. Your account's default otherwise. |
 
-What each channel takes as content: **SMS** `{"text"}`; **WhatsApp** `{"text"}` inside the 24-hour window, and `{"template", "language", "params"}` (an approved WhatsApp template and its values, in order) outside it. A message to someone who has asked not to be contacted fails at once on every channel; one inside their quiet hours is `postponed` until they end.
+What each channel takes as content: **SMS** `{"text"}`, and optionally `sender` (one of your sender IDs) and `message_type` (one of your SMS types) — without them it goes from your default sender with your first type; **WhatsApp** `{"text"}` inside the 24-hour window, and `{"template", "language", "params"}` (an approved WhatsApp template and its values, in order) outside it. A message to someone who has asked not to be contacted fails at once on every channel; one inside their quiet hours is `postponed` until they end.
 
 Send an `Idempotency-Key` header to make a retry safe: the same key with the same body is answered once, and the first answer repeated (with `Idempotent-Replayed: true`).
 
@@ -42,7 +42,10 @@ curl -X POST https://api.fireflo.au/v1/messages \
       "name": "Asha",
       "order": "A-1042"
     },
-    "route": "whatsapp-then-sms",
+    "steps": [
+      { "channel": "whatsapp", "succeed_on": "read", "within": 14400 },
+      { "channel": "sms", "succeed_on": "delivered", "within": 600 }
+    ],
     "reference": "order-A-1042"
   }'
 ```
@@ -65,7 +68,10 @@ response = requests.post(
             "name": "Asha",
             "order": "A-1042",
         },
-        "route": "whatsapp-then-sms",
+        "steps": [
+            {"channel": "whatsapp", "succeed_on": "read", "within": 14400},
+            {"channel": "sms", "succeed_on": "delivered", "within": 600},
+        ],
         "reference": "order-A-1042",
     },
 )
@@ -87,7 +93,10 @@ const response = await fetch("https://api.fireflo.au/v1/messages", {
       "name": "Asha",
       "order": "A-1042"
     },
-    "route": "whatsapp-then-sms",
+    "steps": [
+      { "channel": "whatsapp", "succeed_on": "read", "within": 14400 },
+      { "channel": "sms", "succeed_on": "delivered", "within": 600 }
+    ],
     "reference": "order-A-1042"
   }),
 });
@@ -150,11 +159,11 @@ console.log(response.status, await response.json());
 | `test` | True when sent with a test key: no channel is reached, and the first step succeeds at once. |
 | `outcome` | Once it succeeded: `{"channel", "status"}` — the channel that got there and how far (`sent`, `delivered`, `read` or `answered`). Otherwise null. |
 | `error` | Once it failed, expired or was canceled: `{"code", "message"}`, with code `not_permitted` (the person may not be contacted), `no_channel_left`, `expired` or `canceled`. Otherwise null. |
-| `steps` | The route it follows: each `{"channel", "succeed_on", "within"}`. |
+| `steps` | The steps it follows: each `{"channel", "succeed_on", "within"}`. |
 | `attempts` | One per channel tried: `step` (from 0), `channel`, `status` (`refused`, `sent`, `delivered`, `read`, `answered`, `failed` or `timed_out`), `code` and `reason` when refused, `channel_message` (the `cm_` id of the message it sent, or null), `call` (the id of the call a Voice step placed, or null), `at`, `updated`. |
 | `created`, `finished_at` | When it was asked for, and when it settled (null until then). |
 
-An attempt is `refused` when its channel can't take the message now and the next step runs at once. Its `code` says why: `channel_off`, `no_content`, `window_closed` (WhatsApp's 24-hour window is closed and no approved template was given), `no_dlt_match` (the SMS text fills in none of your registered DLT templates), `not_permitted` or `provider_refused`.
+An attempt is `refused` when its channel can't take the message now and the next step runs at once. Its `code` says why: `channel_off`, `no_content`, `window_closed` (WhatsApp's 24-hour window is closed and no approved template was given), `no_dlt_match` (the SMS text fills in none of your registered DLT templates), `invalid_message_type` (the SMS `message_type` isn't one of your types), `not_permitted` or `provider_refused`.
 
 ## Errors
 
@@ -162,8 +171,8 @@ Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there whe
 
 | Status | Error code | When |
 | :--- | :--- | :--- |
-| 400 | `invalid_request` | An input is wrong; `field` names it (`to`, `contact`, `template`, `values`, `content`, `route`, `steps`, `purpose` or `expires_in`). |
-| 400 | `no_channel` | No route was named and the account has no channel that takes messages. |
+| 400 | `invalid_request` | An input is wrong; `field` names it (`to`, `contact`, `template`, `values`, `content`, `steps`, `purpose` or `expires_in`). |
+| 400 | `no_channel` | No steps were given and the account has no channel that takes messages. |
 | 400 | `invalid_json` | The body isn't valid JSON. |
 | 400 | `invalid_idempotency_key` | The `Idempotency-Key` is over 255 characters. |
 | 409 | `idempotency_mismatch` | The `Idempotency-Key` was used for a different request. |

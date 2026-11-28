@@ -13,8 +13,6 @@ A key may only do what its scopes allow; anything else is refused with `scope_mi
 | `account:read` | See which account and plan the key belongs to |
 | `messages:send` | Send messages, with failover between channels, and cancel them |
 | `messages:read` | Read messages and their attempts |
-| `routes:read` | See routes |
-| `routes:write` | Add, change and remove routes |
 | `templates:read` | See message templates |
 | `templates:write` | Add, change and remove message templates |
 | `contacts:read` | Look up and list contacts |
@@ -94,7 +92,7 @@ How they are delivered, signed and retried: [Webhooks](/developers/webhooks).
 | :--- | :--- | :--- |
 | `message.attempted` | `message` | A message was handed to a channel |
 | `message.failed_over` | `message` | A channel didn't get it there; the next one is trying |
-| `message.succeeded` | `message` | A message reached the person as its route asked |
+| `message.succeeded` | `message` | A message reached the person as its steps asked |
 | `message.failed` | `message` | Every channel was tried, or the person may not be reached |
 | `message.expired` | `message` | A message ran out of time before it got there |
 | `message.canceled` | `message` | A message was canceled before it got there |

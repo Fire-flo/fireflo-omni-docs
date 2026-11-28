@@ -3,7 +3,7 @@ title: "GET /v1/messages/{message_id}"
 description: "One message sent through the API, with every attempt on every channel."
 ---
 
-One message, with the route it follows and every attempt made on every channel so far.
+One message, with the steps it follows and every attempt made on every channel so far.
 
 <Note>Needs the `messages:read` scope.</Note>
 
@@ -130,7 +130,7 @@ console.log(response.status, await response.json());
 | `test` | True when sent with a test key: no channel is reached, and the first step succeeds at once. |
 | `outcome` | Once it succeeded: `{"channel", "status"}` — the channel that got there and how far (`sent`, `delivered`, `read` or `answered`). Otherwise null. |
 | `error` | Once it failed, expired or was canceled: `{"code", "message"}`, with code `not_permitted` (the person may not be contacted), `no_channel_left`, `expired` or `canceled`. Otherwise null. |
-| `steps` | The route it follows: each `{"channel", "succeed_on", "within"}`. |
+| `steps` | The steps it follows: each `{"channel", "succeed_on", "within"}`. |
 | `attempts` | One per channel tried: `step` (from 0), `channel`, `status` (`refused`, `sent`, `delivered`, `read`, `answered`, `failed` or `timed_out`), `code` and `reason` when refused, `channel_message` (the `cm_` id of the message it sent, or null), `call` (the id of the call a Voice step placed, or null), `at`, `updated`. |
 | `created`, `finished_at` | When it was asked for, and when it settled (null until then). |
 | `contact` | The contact it was for, `{"id", "name"}`, or null. |

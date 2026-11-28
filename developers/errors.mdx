@@ -39,8 +39,9 @@ and it is used instead.
 | 404 | `not_found` | No such record in this account |
 | 404 | `channel_off` | The account doesn't have that channel on |
 | 405 | `method_not_allowed` | That method isn't allowed on this path |
+| 410 | `gone` | The endpoint was removed; the message says what to use instead (`/v1/routes`: give `steps` in the message) |
 | 409 | `contact_exists` | Another contact already has that number; the message names them |
-| 409 | `name_taken` | Another route or template already has that name |
+| 409 | `name_taken` | Another template already has that name |
 | 409 | `already_finished` | The message is no longer being tried, so it can't be cancelled |
 | 409 | `not_permitted` | The person's consent doesn't allow it |
 | 409 | `channel_closed` | The channel can't take typed text now, e.g. WhatsApp outside its 24 hours |
