@@ -7,9 +7,14 @@ A webhook endpoint is an `https://` address on your server that OMNI tells about
 happened. Add endpoints in **Developer Tools → Webhooks**, or with `POST /v1/webhooks`; each
 asks for the events it wants, or `*` for all of them, including events added later.
 
-<Frame caption="Developer Tools → Webhooks">
+<Frame caption="Developer Tools → Webhooks: an endpoint, its events and its deliveries.">
   <img className="block dark:hidden" src="/images/shots/developers-webhooks-light.webp" alt="A webhook endpoint with its events and the list of deliveries, each with its answer and tries." />
   <img className="hidden dark:block" src="/images/shots/developers-webhooks-dark.webp" alt="A webhook endpoint with its events and the list of deliveries, each with its answer and tries." />
+</Frame>
+
+<Frame caption="Add an endpoint: the events it wants, or all of them.">
+  <img className="block dark:hidden" src="/images/shots/developers-webhooks--add-endpoint-light.webp" alt="The Add an endpoint dialog, choosing the events it wants or all of them." />
+  <img className="hidden dark:block" src="/images/shots/developers-webhooks--add-endpoint-dark.webp" alt="The Add an endpoint dialog, choosing the events it wants or all of them." />
 </Frame>
 
 ## What arrives
@@ -111,6 +116,11 @@ Every endpoint's deliveries — each event, its answer and its tries — are in
 **Developer Tools → Webhooks → the endpoint**, where any of them can be sent again, and in
 `GET /v1/webhooks/{endpoint_id}/deliveries`. **Send a test** sends a `webhook.test` event
 at once.
+
+<Frame caption="An endpoint's page: every delivery, with its answer and tries.">
+  <img className="block dark:hidden" src="/images/shots/developers-webhooks--endpoint-light.webp" alt="A webhook endpoint's page with its events and every delivery, with its answer and tries." />
+  <img className="hidden dark:block" src="/images/shots/developers-webhooks--endpoint-dark.webp" alt="A webhook endpoint's page with its events and every delivery, with its answer and tries." />
+</Frame>
 
 ## Events
 
