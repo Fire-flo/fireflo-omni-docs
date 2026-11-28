@@ -1,6 +1,6 @@
 ---
 title: "Pipelines"
-description: "How to track deals in OMNI with pipelines: the board and list, a deal's page, stages, and the record of every change."
+description: "How to track deals in OMNI with pipelines: the board and list, a deal's page, forms that bring in leads, stages and managers, and the record of every change."
 ---
 
 The **Pipelines** battery adds pipelines and deals. A **pipeline** is a series of stages a
@@ -14,7 +14,7 @@ Your plan must include **CRM** (the plan's name for Pipelines).
 
 ## The board and the list
 
-Open **Pipelines** from the menu. Each pipeline is a tab. **+ Pipeline** creates a new one,
+Open **Pipelines → Board** from the menu. Each pipeline is a tab. **+ Pipeline** creates a new one,
 which starts with the stages New, Contacted, Proposal and Won.
 
 <Frame caption="A pipeline on the board">
@@ -52,6 +52,11 @@ Closed deals stay in their closing stage; you can show those closed in other sta
 
 Open a deal to see everything about it.
 
+<Frame caption="A deal's page: value and stage, the timeline, the contact and the campaigns that reached them.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-pipelines--deal-light.webp" alt="A deal's page with its value and stage, its timeline newest first, the contact beside it and the campaigns that reach them." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-pipelines--deal-dark.webp" alt="A deal's page with its value and stage, its timeline newest first, the contact beside it and the campaigns that reach them." />
+</Frame>
+
 - **The top** — the deal's title, status (**Open**, **Won** or **Lost**), value and stage.
   Mark it **Won** or **Lost**, or **Reopen** a closed deal. **Delete deal** removes it with
   its notes.
@@ -70,6 +75,46 @@ approve its plan when one is waiting.
 A contact's deals also appear on their contact page, and beside their thread in the Inbox
 on SMS, WhatsApp and RCS alike. The dashboard shows pipeline figures.
 
+## Forms
+
+A **form** on your website asks its questions and consent, and each lead becomes a deal.
+Open **Pipelines → Forms**.
+
+<Steps>
+  <Step title="Questions">
+    Name the form (only you see it), write its opening lines, and add its questions. The
+    preview beside them shows the form as a visitor sees it, on a phone or a computer.
+  </Step>
+  <Step title="What happens next">
+    Tie the form to a board: the pipeline each lead goes to, the stage it arrives in, and
+    its owner. Choose the first message, sent at once on SMS, WhatsApp or Email.
+  </Step>
+  <Step title="Use it">
+    Put the form on your website.
+  </Step>
+  <Step title="Leads">
+    Every lead the form brought in. A lead shows the contact it made.
+  </Step>
+</Steps>
+
+<Frame caption="A form's questions beside its preview.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-pipelines--form-light.webp" alt="A website form's questions and consent beside its preview, each lead becoming a deal." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-pipelines--form-dark.webp" alt="A website form's questions and consent beside its preview, each lead becoming a deal." />
+</Frame>
+
+<Frame caption="What happens next: the board, stage and owner for each lead, and the first message.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-pipelines--first-message-light.webp" alt="A form's What happens next step: the board and owner for each lead, and a first WhatsApp message sent at once." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-pipelines--first-message-dark.webp" alt="A form's What happens next step: the board and owner for each lead, and a first WhatsApp message sent at once." />
+</Frame>
+
+A form's first message carries only the choices someone picked, numbers, dates, the
+form's name and a plain name — never answers they typed.
+
+<Note>
+A form sends at most 500 first messages a day, and an account at most 2,000 across all
+its forms. Days run in UTC.
+</Note>
+
 ## Stages
 
 Open a pipeline's settings from the cog beside its tab. **Stages** lets you add, rename,
@@ -81,6 +126,13 @@ of each. Every other stage is an **Open stage**.
 
 **General** holds the pipeline's name, its place among the tabs, and **Delete this
 pipeline**.
+
+### Managers
+
+A board can be given **managers** in its settings.
+
+A board that [Social](/social/overview) manages is locked in Pipeline settings, and the
+settings say so.
 
 ## Activity
 

@@ -1,0 +1,116 @@
+---
+title: "Short links"
+description: "How OMNI shortens the links in your messages, counts their visits, and shows them on the Links page and in a broadcast's report."
+---
+
+**Short links** turns a link in an outgoing message into a short one —
+`https://<short domain>/<7 characters>` — on your platform's short domain. When someone
+opens it, the visit is counted and they are sent on to the real address.
+
+<Note>
+Short links is a module. Your plan must include **Short links**, and your platform's short
+domain must be set up (see [Setting up the short domain](#setting-up-the-short-domain)).
+Until then, links in your messages go out as you wrote them.
+</Note>
+
+## What is shortened
+
+Once Short links is on for your account, links are shortened by default on:
+
+- **SMS**, **WhatsApp** and **RCS** sends, from the Send page and in broadcasts;
+- **Inbox replies**;
+- **automatic replies**.
+
+The **Shorten links** switch, on the Send page and in a broadcast, turns it off for that
+one send. The preview and the cost line are worked out on the short link, so a shortened
+SMS can take fewer parts. A workflow's **Send message** block has the same switch (see
+[AI Agents](/batteries/ai-agents#send-message)).
+
+Your account can change its defaults on **Short links → Settings**, beside **Links**.
+
+### One link per address
+
+Everyone in a broadcast shares **one short link for each address** in the message. So a
+broadcast's figures are totals — how many visits — not who clicked.
+
+A one-off send, an Inbox reply and an automatic reply each get their own short link. An
+automatic reply rule reuses its link every time it answers.
+
+### What is not shortened
+
+- The fixed wording of an approved template — only the parts you fill in.
+- One-time codes.
+- Links on your account's never-shorten list.
+- By default, sends from a sender or template that carries operator registration stamps,
+  until your platform's staff mark the short domain as allowed for your account.
+
+## The Links page
+
+**Short links → Links** lists every link, with:
+
+- where it goes;
+- where it was used — a broadcast, an Inbox reply, and so on — and on which channel;
+- **visits**, **unique visits** and the **last visit**;
+- a switch to turn it on or off.
+
+Figures at the top count your links and their visits and unique visitors over 30 days.
+Search by link or address, and filter by channel, where it was used and date.
+
+<Frame caption="Short links → Links: every link with where it goes, where it was used and its visits.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-links-light.webp" alt="The short links list with destinations, where each was used, visits and unique visitors." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-links-dark.webp" alt="The short links list with destinations, where each was used, visits and unique visitors." />
+</Frame>
+
+A row opens the link beside the list: where it goes, where it was used, when it was made,
+its first and last visit, and its visits, unique visitors, and robots and link previews.
+
+- **Change destination** sends the link somewhere else — for every message already sent
+  with it, too.
+- **Switch off** stops the link. Someone who opens it then sees "This link is no longer
+  available".
+- **Open in Analytics** opens its charts.
+
+<Frame caption="One link: where it goes, where it was used, its visits, and Switch off.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-links--link-light.webp" alt="One short link open beside the list: where it goes, where it was used, its visits and unique visitors, and Switch off." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-links--link-dark.webp" alt="One short link open beside the list: where it goes, where it was used, its visits and unique visitors, and Switch off." />
+</Frame>
+
+Links don't expire. An address that is not a short link, or a link that is switched off,
+shows "This link is no longer available".
+
+## In a broadcast's report
+
+A broadcast's report has a **Links** tab: each short link the broadcast carried, where it
+sat in the message, its visits and unique visitors, the share of recipients who visited,
+visits by hour or day, and devices. **Visited a link** joins the report's top figures. See
+[Broadcasts](/using/broadcasts).
+
+<Frame caption="A broadcast's Links tab: each link it carried and the share of recipients who visited.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-links--broadcast-links-light.webp" alt="A broadcast's Links tab with each short link it carried and the share of recipients who visited." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-links--broadcast-links-dark.webp" alt="A broadcast's Links tab with each short link it carried and the share of recipients who visited." />
+</Frame>
+
+## What a visit records
+
+For each visit, OMNI keeps:
+
+- the time;
+- the device, its system and its browser;
+- whether it was a robot or a link preview — chat apps and scanners open links to show a
+  preview. These are counted apart from real visits.
+
+The visitor's address is never stored. The detail of each visit is kept for 90 days, and
+the daily totals are kept.
+
+## Charts
+
+Charts of your links' visits are in [Analytics](/analytics/reports), under the **Short
+links** reports.
+
+## Setting up the short domain
+
+The short domain is set up once for the platform, by its staff, on **Platform → Short
+links**. Five checks run one after another — the name is found, it answers over HTTPS with
+a valid certificate, it reaches OMNI, OMNI accepts the name, and a test link forwards and
+is counted. Links are shortened once every check has passed once. Staff can also switch
+off one link, or all of an account's links. See [Operators](/operators/overview).

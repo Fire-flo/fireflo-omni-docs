@@ -1,11 +1,11 @@
 ---
 title: "AI Agents"
-description: "How AI agents work in OMNI: roles, plans and approvals, workflows, stories, activity, usage and AI providers, and how agents share conversations with your team."
+description: "How AI agents work in OMNI: the kinds of agent, setting one up, plans and approvals, AI in the Inbox, workflows, scheduled tasks and the Operations Bot, usage and AI providers."
 ---
 
-The **AI Agents** battery adds agents that work your customers for you. Each agent does
-one job — sales or support — on your own AI key. Every action an agent takes is planned,
-logged, and waits for a person's approval wherever you say so.
+The **AI Agents** battery adds agents that work for you. Each agent does one job — sales,
+support, appointments or operations — on your own AI key. Every action an agent takes is
+planned, logged, and waits for a person's approval wherever you say so.
 
 AI Agents also includes [Knowledge](/batteries/knowledge): the FAQs, files and web pages
 your agents answer from.
@@ -32,73 +32,91 @@ for a while, agents do not plan or act until it is running again.
   <img src="/images/batteries/agents-overview.png" alt="AI agents overview with live agents, tokens today and plans waiting for approval" />
 </Frame>
 
-## Roles
+## Kinds of agent
 
-Every agent has one role. The role decides which actions it may take and what it does by
-default.
+Every agent is one kind. The kind decides which actions it may take and what it does by
+default. Each kind's card says which modules it uses, and a kind is offered only when
+those modules are on.
 
-| Role | What it does |
-|---|---|
-| **Sales** (SalesBot) | Works deals on a pipeline: qualifies, quotes, follows up, moves stages, and marks deals won or lost with your approval. |
-| **Support** (SupportBot) | Answers customers, resolves what it can, sends reminders and updates, and hands anything sensitive to your team. A support agent can pick up new conversations on its own. |
-| **Appointments** (AppointmentBot) | Offers real free times, books, reschedules and cancels appointments, and chases confirmations and no-shows. Available when your plan also includes [Calendar](/batteries/calendar). |
+| Agent | What it does | Needs |
+|---|---|---|
+| **SalesBot** | Works deals on a pipeline: qualifies, quotes, follows up, moves stages, and marks deals won or lost with your approval. | [Pipelines](/batteries/pipelines). Listed only when Pipelines is on. A SalesBot on an account without Pipelines shows as **Paused — the Pipelines module is off**. |
+| **SupportBot** | Answers customers in the Inbox from your knowledge, resolves what it can, sends reminders and updates, and hands anything sensitive to your team. It can pick up new conversations on its own. | Nothing extra. |
+| **Appointment Bot** | Offers real free times, books, reschedules and cancels appointments, and chases confirmations and no-shows. | [Calendar](/batteries/calendar). Listed only when Calendar is on. |
+| **Operations Bot** | Keeps an eye on your account and tells your team what it finds. One per account. It holds no contacts, takes no Inbox chats, and acts only when a [scheduled task](#scheduled-tasks) runs. | Nothing extra. See [The Operations Bot](#the-operations-bot). |
+
+Only SalesBot needs a pipeline to go live; SupportBot and the Appointment Bot can go live
+without one. Deal blocks and deal actions show only when Pipelines is on.
 
 A contact can have one sales agent and one support agent at the same time, but never two
-agents in the same role. The role of a live agent cannot change — design a new agent
+agents of the same kind. The kind of a live agent cannot change — make a new agent
 instead.
 
-## Design an agent
+## Set up an agent
 
-**AI agents → Agents** lists your agents. Choose **New agent** to design one in five steps.
+**AI agents → Agents** lists your agents with their status, model, pipelines, tokens used
+today and what is waiting for approval. Choose **New agent** to set one up in four steps.
+Nothing reaches a customer until you go live.
 
-<Steps>
-  <Step title="Goal">
-    Say in your own words what the agent should achieve — for example, "Answer order and
-    refund questions within minutes and hand complaints to the team." The agent reads this
-    every time it plans. Pick the role (OMNI suggests one from your goal) and give the agent
-    a name. Customers may see the name, so pick a name rather than a job title.
-  </Step>
-  <Step title="Model & key">
-    Choose one of your AI keys and a model. You can add a key here too. Tick the box to
-    confirm that, to plan, agents send contact names, numbers, recent messages and memory
-    to your chosen AI provider under your own key and its terms. This is asked once per
-    account.
-  </Step>
-  <Step title="Verify">
-    OMNI sends one small test request to your provider and model, checking it can plan in
-    the format agents use. Nothing about your customers is sent. Changing the key or the
-    model later sends the agent back through this step.
-  </Step>
-  <Step title="Configure">
-    Set the instructions, channels, how the agent shares conversations with your team,
-    knowledge, hand-overs, actions and approvals, when to plan again, working hours and
-    limits. **Draft my configuration** lets your model suggest settings from your goal; you
-    pick what to keep. For a support
-    agent, **Use this workflow** starts a ready-made knowledge-first workflow.
-  </Step>
-  <Step title="Engage">
-    Choose the pipelines the agent works. Each pipeline brings its own strategy — goal,
-    stage playbooks, approval rules and token budget. Then choose **Go live**. You can
-    disengage a pipeline at any time; pending work on it stops.
-  </Step>
-</Steps>
-
-<Frame caption="Your agents">
+<Frame caption="AI agents → Agents: each agent with its status, model, pipelines, tokens today and plans waiting.">
   <img className="block dark:hidden" src="/images/shots/ai-agents-agents-light.webp" alt="The agents list with each agent's role, channels and state, and the New agent steps." />
   <img className="hidden dark:block" src="/images/shots/ai-agents-agents-dark.webp" alt="The agents list with each agent's role, channels and state, and the New agent steps." />
 </Frame>
+
+<Steps>
+  <Step title="Role and goal">
+    Say in your own words what the agent should achieve — for example, "Answer order and
+    refund questions within minutes and hand complaints to the team." The agent reads this
+    every time it plans. Pick the kind of agent and give it a name. Customers may see the
+    name, so pick a name rather than a job title.
+  </Step>
+  <Step title="Model">
+    Choose one of your AI keys and a model, or add a key here — **How to get a key** beside
+    the form gives the steps for each provider (see [AI providers](#ai-providers)). The key
+    is tested where you choose it, and the next step stays off until it answers.
+  </Step>
+  <Step title="What it may do">
+    The agent's instructions, its channels and its main actions. **More settings** holds
+    Conversations, Knowledge, Hand-overs, Planning, Hours and Limits, already set to their
+    usual values.
+  </Step>
+  <Step title="Where it works">
+    Choose the pipelines the agent works, if any. Each pipeline brings its own strategy —
+    goal, stage playbooks, approval rules and token budget. Then choose **Go live**. You
+    can disengage a pipeline at any time; pending work on it stops.
+  </Step>
+</Steps>
+
+A summary of the agent fills in beside the steps as you go (on a phone, a **Review**
+sheet). **Save and close** keeps the agent as a draft, and you can carry on from the
+agents list.
+
+<Frame caption="New agent: the four steps, and the agent so far beside them.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-agents--new-agent-light.webp" alt="The New agent steps, starting with the agent's role and goal." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-agents--new-agent-dark.webp" alt="The New agent steps, starting with the agent's role and goal." />
+</Frame>
+
+To plan, agents send contact names, numbers, recent messages and memory to your chosen AI
+provider, under your own key and its terms.
+
+### The Settings tab
+
+A live agent's page has three tabs: **Overview**, **Workflow** and **Settings**. **Edit
+settings** opens **Settings**: every setting in groups, each group saved on its own. If you
+try to leave with unsaved changes, OMNI warns you first. Changing the model or the key
+tests it before saving, so a failed test changes nothing.
 
 ### What you configure
 
 | Setting | What it does |
 |---|---|
 | **Instructions** | Who the agent is, what it may promise and what it must never say. Pipelines add their own playbook on top. |
-| **Channels** | Where the agent may message customers: WhatsApp and SMS, when your account has them. |
-| **Pick up new conversations** | Support agents only. When a contact nobody is working messages you, this agent takes it. |
+| **Channels** | Where the agent may message customers, among the channels your account has. |
+| **Pick up new conversations** | SupportBot only. When a contact nobody is working messages you, this agent takes it. |
 | **Step back when a person replies** | If someone on your team replies or takes the thread, the agent pauses for that contact. On by default. |
 | **Knowledge** | Which knowledge collections the agent answers from (all of them if you pick none), and how sure an answer must be before it is sent. |
 | **Hand-overs go to** | The people a hand-over is assigned to — whoever of them has the fewest open tickets. Pick nobody and hand-overs stay unassigned for anyone to take. |
-| **Actions and approvals** | For each action: on its own, needs approval, or off. |
+| **Actions and approvals** | For each action: **Automatic**, **Needs approval**, or **Off**. |
 | **Approval mode** | **Approve the whole plan** — if any step needs approval, nothing runs until the plan is approved. **Approve step by step** — automatic steps run on schedule, and a step that needs approval waits when it is due. |
 | **When to plan again** | When the customer replies, when the deal changes stage, when a plan finishes, on a schedule, or only when someone clicks **Run**. |
 | **Working hours** | Messages are sent only inside these hours; a step due outside them waits for the next window. |
@@ -109,20 +127,25 @@ instead.
 These are the actions an agent can be allowed. Hand-over can never be switched off: an
 agent must always be able to give up.
 
-| Action | Sales default | Support default |
+<Frame caption="An agent's actions, each set to Off, Automatic or Needs approval.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-agents--actions-light.webp" alt="An agent's Actions dialog, each action set to Automatic, Needs approval or Off." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-agents--actions-dark.webp" alt="An agent's Actions dialog, each action set to Automatic, Needs approval or Off." />
+</Frame>
+
+| Action | SalesBot default | SupportBot default |
 |---|---|---|
-| Send a message | Needs approval | On its own |
+| Send a message | Needs approval | Automatic |
 | Send a WhatsApp template | Needs approval | Needs approval |
 | Send a broadcast | Needs approval | Needs approval |
 | Ask for a new template | Needs approval | Needs approval |
-| Create a deal | On its own | — |
-| Move a deal between stages | On its own | On its own |
+| Create a deal | Automatic | — |
+| Move a deal between stages | Automatic | Automatic |
 | Mark a deal won / lost | Needs approval | — |
 | Change a deal's value | Needs approval | — |
-| Add a note | On its own | On its own |
-| Update tags and fields | On its own | On its own |
-| Schedule a follow-up | On its own | On its own |
-| Close the conversation | — | On its own |
+| Add a note | Automatic | Automatic |
+| Update tags and fields | Automatic | Automatic |
+| Schedule a follow-up | Automatic | Automatic |
+| Close the conversation | — | Automatic |
 | Hand over to a person | Always on | Always on |
 
 Other batteries add actions of their own when your plan includes them: booking,
@@ -139,7 +162,7 @@ stage can narrow them further: an action a stage does not list is off there.
 |---|---|
 | **WhatsApp** | Free text inside WhatsApp's 24-hour window. Outside it, an approved template. When no approved template fits, the agent drafts one and asks for it to be submitted — after approval, if your policy says so. |
 | **SMS** | Only text that fills in one of your approved templates word for word; only the variable parts change. Anything else is blocked, not sent. When no template fits, the agent drafts one and asks for it to be registered. |
-| **RCS** | Agents do not reply on RCS, because RCS carries approved templates, not typed text. |
+| **RCS** | Agents do not write replies on RCS, because RCS carries approved templates, not typed text. A workflow can send an approved RCS template with **Send approved template**. |
 
 An agent's message goes on the channel it was planned for, and stays there: a message
 approved for WhatsApp is never quietly sent as SMS. When a message is time-sensitive, the
@@ -154,9 +177,32 @@ screen. Check the wording, then approve to submit it. OMNI checks every 10 minut
 whether it has been decided; waiting conversations carry on once it is
 approved.
 
-## Sharing conversations with your team
+## AI in the Inbox
 
-An agent steps back as soon as a person steps in.
+An agent steps back as soon as a person steps in, and you choose, chat by chat, how much
+the AI does.
+
+### Who answers a chat
+
+The **AI** button in a chat's header shows who answers it — **Team**, **AI drafting**,
+**AI replying**, **Paused** or **Needs a person** — and switches between three modes. It
+also changes which agent works the chat.
+
+| Mode | What happens |
+|---|---|
+| **Team only** | No agent answers; your team replies. |
+| **AI drafts, I send** | The agent writes each reply, and it waits on the chat as a card with **Send**, **Edit** and **Discard**. Nothing goes to the customer until a person presses **Send**. A sent draft goes out under that person's name, and the chat records that the AI drafted it. |
+| **AI replies by itself** | The agent replies on its own, within its actions and approvals. |
+
+An agent can be set to draft for every chat it holds; by default it replies by itself.
+Only text the AI writes is held as a draft: a workflow's own fixed messages, buttons and
+templates go out as they are.
+
+**Pending action** is a tab in the Inbox listing the chats with a draft waiting, oldest
+first, each showing the draft's first line. Rows carry a chip: **Draft ready**, **AI
+replying**, **Paused** or **Needs a person**. See [The Inbox](/using/inbox).
+
+### Sharing conversations with your team
 
 - **A teammate replies** in the Inbox, or **the conversation is assigned** to a person:
   every agent working that contact pauses for them (when **Step back when a person
@@ -164,12 +210,11 @@ An agent steps back as soon as a person steps in.
 - **How long it steps back** is set in the agent's settings: a number of minutes, after
   which it takes over again, or 0 to wait until someone hands the conversation back. You
   can also choose that it leaves the conversation with the team.
-- In the Inbox, a banner shows which agent is working the thread. **Take over** assigns
-  the conversation to you and pauses the agent. While it is paused, **Hand back now**
-  returns it to the agent, and **Keep with team** means the agent won't take it back.
-- When an agent **hands over** to a person, it pauses for that contact and leaves your
-  team a short summary — what the customer wants, what it tried and what is needed. With
-  [Tickets](/batteries/tickets), the summary is a note on the ticket.
+- When an agent **hands over** to a person, it pauses for that contact, leaves a line in
+  the chat, and leaves your team a short summary — what the customer wants, what it tried
+  and what is needed. With [Tickets](/batteries/tickets), the summary is a note on the
+  ticket.
+- Steps an agent takes in a chat name the agent — "Asha (AI) · labelled: Exchange".
 
 Under each AI reply in the Inbox you can mark it **Good answer** or **Wrong answer**; wrong
 answers show in [Missing answers](/batteries/knowledge#missing-answers).
@@ -185,37 +230,103 @@ list of steps. A plan starts when a contact is assigned to the agent, the custom
 replies, a deal changes stage, a follow-up falls due, a person chooses **Run now** on the
 contact, or a workflow block asks for it.
 
-**AI agents → Approvals** lists the plans waiting for a person. You can edit a note or an
-amount, take off a message's fallback, or drop a step, before approving — what you approve is exactly what runs. To
-reject, tell the agent why; it reads your note the next time it plans for that contact.
+**AI agents → Approvals** lists the plans waiting for a person, and the Operations Bot's
+proposals. Before approving you can edit a note, an amount or a message's text, take off a
+message's fallback, or drop a step — what you approve is exactly what runs.
 
-An unanswered plan is dropped after a time you set (24 hours by default), not run late.
-
-<Frame caption="Plans waiting for approval">
+<Frame caption="Plans waiting for approval, each with its goal and steps.">
   <img className="block dark:hidden" src="/images/shots/ai-agents-approvals-light.webp" alt="The approvals list with a plan open, showing its goal and steps with Approve and Reject." />
   <img className="hidden dark:block" src="/images/shots/ai-agents-approvals-dark.webp" alt="The approvals list with a plan open, showing its goal and steps with Approve and Reject." />
 </Frame>
 
+<Frame caption="Change a step before approving; what you approve is what runs.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-approvals--edit-light.webp" alt="A plan being edited before approval, with its message text open to change." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-approvals--edit-dark.webp" alt="A plan being edited before approval, with its message text open to change." />
+</Frame>
+
+To reject, tell the agent why; it reads your note the next time it plans for that contact.
+
+<Frame caption="Rejecting a plan, with the note the agent reads next time.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-approvals--reject-light.webp" alt="A plan an agent proposed being rejected, with the note the agent reads next time it plans." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-approvals--reject-dark.webp" alt="A plan an agent proposed being rejected, with the note the agent reads next time it plans." />
+</Frame>
+
+An unanswered plan is dropped after a time you set (24 hours by default), not run late.
+
 ## Workflows
 
 Each agent has a **workflow**: a diagram of blocks that decides what happens in a
-conversation, and when the AI is called at all. Open it from the agent's page.
+conversation, and when the AI is called at all. Open it from the agent's **Workflow** tab.
+
+<Frame caption="An agent's workflow: start blocks joined to the blocks that follow.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-workflow-light.webp" alt="An agent's workflow diagram with start, rule, send and AI blocks joined by lines." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-workflow-dark.webp" alt="An agent's workflow diagram with start, rule, send and AI blocks joined by lines." />
+</Frame>
 
 | Kind | Blocks |
 |---|---|
-| Start | Customer writes · Deal changes stage · Assigned to the agent · Every N hours |
-| Rules | Business hours · Keyword · Condition · Wait for reply · A/B split |
+| Start | Customer writes · Deal changes stage · Assigned to the agent · Received a broadcast · Every N hours |
+| Rules | Business hours · Keyword · Condition · Wait · Wait for reply · Wait for delivery · A/B split |
 | Talk | Send message · Send approved template · Send buttons (WhatsApp buttons, RCS suggestions, or numbered options on SMS) |
 | Inbox | Assign to person · Assign to one of · Label conversation · Set priority · Snooze · Close conversation |
 | Deals | Create deal · Move deal stage · Update contact · Add note |
 | AI | AI decides · AI replies (answers from knowledge, only when sure, citing a source) · AI takes it from here |
 | Hand-over | Hand to a person |
 
-Other batteries add blocks when your plan includes them: appointment blocks (Calendar),
-**Send products** (Catalogue), **Ticket is**, **Set ticket** and **Add ticket note**
-(Tickets), and a start block for someone joining or leaving an audience (Customer data).
+Deal blocks show only when Pipelines is on. Other batteries add blocks when your plan
+includes them: appointment blocks (Calendar), **Send products** (Catalogue), **Ticket
+is**, **Set ticket** and **Add ticket note** (Tickets), and start blocks for someone
+entering or leaving an audience (Customer data).
 
-Workflows are versioned:
+### Send message
+
+- **The text** can hold contact fields. For each field, choose what happens when it is
+  empty for a contact: use a text instead, leave it empty, or don't send.
+- **Channels in order**: the block tries the first channel, and moves on to the next when
+  a channel can't send or the message is not delivered within the time you set.
+- **Shorten links** — with [Short links](/batteries/short-links) set up, links in the
+  text are shortened.
+- **Preview** shows the message as one contact you choose would get it.
+- Besides sent, the block has a **not sent** outcome, so you decide what happens when no
+  channel could send.
+
+<Note>
+RCS carries approved templates only, so in a Send message block's channel order RCS
+always moves on to the next channel. To send on RCS, use **Send approved template**.
+</Note>
+
+### Send approved template
+
+Sends one of your approved templates on WhatsApp, SMS or RCS. Each blank is filled from a
+contact field or a fixed text.
+
+### Wait and Wait for delivery
+
+- **Wait** holds the conversation for a time — from 1 minute to 60 days — or until a day
+  and hour. It waits inside the agent's sending hours: 09:00–21:00 in the contact's time
+  zone, unless you change them on the agent. It makes no AI call.
+- **Wait for delivery** follows the last message the workflow sent, and goes on by what
+  became of it: read or delivered, not read, failed, or no report in time.
+
+### Received a broadcast
+
+**Received a broadcast** starts the workflow for the people a broadcast reaches. Choose
+the agent under **Afterwards** on a broadcast's **Review** step, and who it takes:
+
+- **only those who reply** (the default);
+- **everyone it was delivered to**;
+- **everyone it was sent to**.
+
+At most 50,000 conversations start per broadcast. The broadcast's report shows how many
+started and finished. Everyone in a broadcast shares one short link, so a workflow can't
+branch on who clicked it.
+
+### Update contact
+
+Choose the fields to set and their values — a text, today's date, or their reply — and the
+tags to add or remove.
+
+### Drafts, test runs and versions
 
 - You edit a **draft**. Checks show anything broken, and how many AI calls each path makes.
 - **Test run** a sample message on a channel to see the path it takes. Nothing is sent.
@@ -223,6 +334,95 @@ Workflows are versioned:
   the draft, restore it as the draft, or roll back to it.
 - **Design with AI** proposes a workflow from a brief. **Export JSON** and **Import JSON**
   move a workflow between agents or accounts; an import replaces only the draft.
+
+<Frame caption="Test run follows a sample message through the blocks; nothing is sent.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-workflow--test-run-light.webp" alt="The workflow's Test run panel under the diagram, following a sample message through the blocks." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-workflow--test-run-dark.webp" alt="The workflow's Test run panel under the diagram, following a sample message through the blocks." />
+</Frame>
+
+<Frame caption="Versions: each published version is kept, and you can roll back to one.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-workflow--versions-light.webp" alt="The Versions dialog of a workflow, each published version kept with a way to roll back." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-workflow--versions-dark.webp" alt="The Versions dialog of a workflow, each published version kept with a way to roll back." />
+</Frame>
+
+## Scheduled tasks
+
+**AI agents → Scheduled tasks** gives an agent a job to do on a schedule, in plain words —
+"Every morning at 9, tell me on WhatsApp if any of yesterday's broadcasts delivered under
+80%."
+
+<Frame caption="Scheduled tasks: each task with its schedule, agent and last run.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-scheduled-light.webp" alt="The scheduled tasks list with each task's schedule, agent and last run." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-scheduled-dark.webp" alt="The scheduled tasks list with each task's schedule, agent and last run." />
+</Frame>
+
+<Steps>
+  <Step title="Choose the agent">
+    Any agent can be given a task.
+  </Step>
+  <Step title="Say what it should do">
+    Write it as you would tell a colleague. **Read it back to me** shows how the agent
+    understood it. That confirmed reading is what runs.
+  </Step>
+  <Step title="Say when it runs">
+    **Once**, **every** so many minutes or hours, **daily or weekly** on the days you tick,
+    or **monthly** — in your account's time zone. The shortest gap is 15 minutes.
+  </Step>
+</Steps>
+
+<Frame caption="A new task: the agent, the task in plain words, and when it runs.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-scheduled--new-task-light.webp" alt="The New task form: the agent, the task in plain words and how often it runs." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-scheduled--new-task-dark.webp" alt="The New task form: the agent, the task in plain words and how often it runs." />
+</Frame>
+
+A rule with a number in it — "under 90% delivered" — is checked exactly, without an AI
+call. The AI is used to read your words, to write summaries, and to draft a proposed
+broadcast.
+
+Each task keeps a history of its runs: when, the result, what it found, and what it did or
+proposed. On a task's page, **Run now** runs it at once, and the task can be paused or
+deleted.
+
+<Frame caption="One task: its reading, its schedule, Run now and the history of its runs.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-scheduled--task-light.webp" alt="One scheduled task's page with its reading, its schedule, Run now and the history of its runs." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-scheduled--task-dark.webp" alt="One scheduled task's page with its reading, its schedule, Run now and the history of its runs." />
+</Frame>
+
+Figures and charts for tasks are in [Analytics](/analytics/reports), under the **Scheduled
+tasks** reports.
+
+## The Operations Bot
+
+The **Operations Bot** keeps an eye on your account. Make it from **Agents → New agent**;
+an account has one. It holds no contacts and takes no Inbox chats. It acts only when a
+scheduled task runs: nothing is watched without a task. Its settings are on its
+**Settings** tab.
+
+### What it can look at
+
+- Broadcast results.
+- Sending that is stuck or slow.
+- Sender IDs and templates that were rejected.
+- Channel connections that are down.
+- Your balance and spend.
+- Who did not receive, read or reply.
+
+### Telling people, and proposals
+
+**Telling your team needs no approval.** The bot can leave a notice in the bell, send an
+email, or send WhatsApp or SMS to the team members you choose — charged as messages, with a
+daily cap — and adds a line in the chat bubble.
+
+**Anything that sends to customers or spends money is a proposal**: resending to those who
+failed, following up those who did not read, scheduling or pausing a broadcast, requesting
+a template. A proposal waits in **Approvals** and as a card in the chat bubble. Each of
+these actions can be switched to run by itself, within limits.
+
+### The chat bubble
+
+Once the Operations Bot is set up, a chat bubble sits at the bottom of every page for
+people who may manage agents. In it you can give the bot a task, change its tone or its
+limits, ask it a question, and approve or decline a proposal.
 
 ## Stories
 
@@ -253,8 +453,8 @@ and sends messages in your name.
 
 ## Questions about a broadcast
 
-On a broadcast's page, **Ask about this campaign** answers questions about its results in
-plain words, on SMS, WhatsApp and RCS broadcasts alike.
+On a broadcast's report, **Ask about this broadcast** answers questions about its results
+in plain words, on SMS, WhatsApp and RCS broadcasts alike.
 
 ## Activity
 
@@ -267,7 +467,13 @@ Each agent's page has its own plans, log, pipelines, tokens used today and limit
 ## Usage
 
 **AI agents → Usage** shows the tokens your agents used on your own AI keys over 7, 14 or
-30 days. Your AI provider bills those tokens directly; OMNI never charges for AI.
+30 days, by day and by agent. Your AI provider bills those tokens directly; OMNI never
+charges for AI.
+
+<Frame caption="Tokens per day and per agent, on your own AI keys.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-usage-light.webp" alt="AI usage over the period with tokens per day and per agent, and the account limits." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-usage-dark.webp" alt="AI usage over the period with tokens per day and per agent, and the account limits." />
+</Frame>
 
 **Account limits** apply to every agent in the account, on top of each agent's and each
 pipeline's own limits:
@@ -276,20 +482,33 @@ pipeline's own limits:
 - **Daily token budget, all agents** — empty means no account-wide limit.
 - **Approvals lapse after (hours)** — an unanswered plan is dropped, not run late.
 
+<Frame caption="Account limits apply to every agent at once.">
+  <img className="block dark:hidden" src="/images/shots/ai-agents-usage--limits-light.webp" alt="The account's AI limits: Pause every agent and a daily token budget for all of them." />
+  <img className="hidden dark:block" src="/images/shots/ai-agents-usage--limits-dark.webp" alt="The account's AI limits: Pause every agent and a daily token budget for all of them." />
+</Frame>
+
 ## AI providers
 
 **AI agents → AI providers** holds your own AI keys. Agents work with any of these:
 
 | Provider | What you need |
 |---|---|
+| **Anthropic** | Your Anthropic API key. |
 | **OpenAI** | Your OpenAI API key. |
 | **Google Gemini** | Your Google AI key. |
-| **Your own model** | Any OpenAI-compatible endpoint — self-hosted or rented — with its base URL (HTTPS, ending in `/v1`). |
+| **Alibaba Cloud** | Your Alibaba Cloud API key. |
+| **Your own server** | Any OpenAI-compatible endpoint — self-hosted or rented — with its base URL (HTTPS, ending in `/v1`). |
+
+### How to get a key
+
+Wherever OMNI asks for a provider key — on **AI providers**, and in the **Model** step of a
+new agent — the right-hand side of the form gives numbered steps for the provider you
+choose on the left, with a link to the provider's own guide.
 
 A key is encrypted when you save it and is never shown again. **Test** a key to list the
-models it offers (**Save and test** does both when you add one); you can limit which models agents may use with it. Replacing a key that
-agents use means those agents must be verified again before they go live. A key that
-agents still use cannot be deleted — move its agents to another key first.
+models it offers (**Save and test** does both when you add one); you can limit which models
+agents may use with it. A key that agents still use cannot be deleted — move its agents to
+another key first.
 
 ## Who may use AI agents
 

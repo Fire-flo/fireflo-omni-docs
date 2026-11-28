@@ -7,6 +7,13 @@ description: "How many messages went out over the last hour, day, week or month:
 time you choose. It shows **counts only**: messages sent, delivered, failed and pending,
 and SMS parts. It never shows a recipient's number, a message's text, or money.
 
+Usage counts only the messages that were **handed over** for sending. A message still
+waiting to go, one cancelled before it was sent, and one refused as it was handed over
+are not counted as sent. Only the channels that are on for your account are shown.
+
+**Billing → Usage** shows the same kind of figures for the month: your messages per
+channel, by country. See [Billing](/using/billing).
+
 ## Who sees what
 
 | You are | You see |
@@ -17,6 +24,11 @@ and SMS parts. It never shows a recipient's number, a message's text, or money.
 
 A reseller never sees another reseller's customers, and a customer never sees its
 reseller's figures.
+
+<Frame caption="A reseller's usage across its customers: sent, delivered and failed by day, the totals and the share by country.">
+  <img className="block dark:hidden" src="/images/shots/analytics-usage--reseller-light.webp" alt="A reseller's usage across its own customers over a month: sent, delivered and failed by day, the totals, and the share by country." />
+  <img className="hidden dark:block" src="/images/shots/analytics-usage--reseller-dark.webp" alt="A reseller's usage across its own customers over a month: sent, delivered and failed by day, the totals, and the share by country." />
+</Frame>
 
 ## The chart
 
@@ -35,6 +47,12 @@ Choose the period at the top:
 - **Sent / Received** switches between the messages you sent and the ones that came in.
 - **Bars / Lines** draws the same figures as stacked bars (delivered, pending, failed) or
   as lines.
+- **All countries** narrows the chart and everything under it to one country.
+
+<Frame caption="Usage: delivered, pending and failed for each stretch of the period, and the totals.">
+  <img className="block dark:hidden" src="/images/shots/analytics-usage-light.webp" alt="The usage chart with stacked bars of delivered, pending and failed, and the totals below it." />
+  <img className="hidden dark:block" src="/images/shots/analytics-usage-dark.webp" alt="The usage chart with stacked bars of delivered, pending and failed, and the totals below it." />
+</Frame>
 
 The **1 hr** view brings itself up to date every minute. A message still waiting for its
 delivery report counts as **Pending**, and moves to Delivered or Failed when the report
@@ -50,6 +68,9 @@ stops there for **1 hr** and **24 hr**. Daily figures are kept for good.
 Under the chart: **Sent**, **Delivered**, **Failed**, **Pending** and **Parts** for the
 period, with Sent compared against the period before. Resellers and staff also see how
 many customers had any traffic.
+
+**By country**, under the totals, shows how many were sent to each country in the period
+and the share delivered. Choose a country there to narrow the page to it.
 
 ## The tables
 

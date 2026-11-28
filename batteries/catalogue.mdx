@@ -14,12 +14,19 @@ Your plan must include **Catalogue**.
 Open **Catalogue** from the menu. It has five tabs: **Products**, **Sets**, **Orders**,
 **In conversations** and **Settings**.
 
+<Note>
+The WhatsApp parts of Catalogue — **Sync**, the WhatsApp column, **On WhatsApp** — show
+only when a Meta catalogue is connected on your own WhatsApp Business Account. See
+[WhatsApp catalogue](#whatsapp-catalogue).
+</Note>
+
 ## Products
 
-The **Products** tab lists every product with its price, stock and whether it is on
-WhatsApp. Search by name, SKU or category, and filter by stock (**Running low**, **Out of
-stock**) or by WhatsApp sync (**On WhatsApp**, **Waiting to sync**, **Sync failed**, **Not
-on WhatsApp**). **Export CSV** downloads every product.
+The **Products** tab lists every product with its price and stock and, with a Meta
+catalogue connected, whether it is on WhatsApp. Search by name, SKU or category, and
+filter by stock (**Running low**, **Out of stock**) or by WhatsApp sync (**On WhatsApp**,
+**Waiting to sync**, **Sync failed**, **Not on WhatsApp**). **Export CSV** downloads every
+product.
 
 <Frame caption="Products">
   <img className="block dark:hidden" src="/images/shots/sales-tools-catalogue-light.webp" alt="The products list with price, stock and WhatsApp sync state, and an order open beside it." />
@@ -47,6 +54,11 @@ Beside the form you see the product as a WhatsApp card and its public page link,
 **Changes** — every edit, by people and agents. A change an agent made carries an
 **Undo**.
 
+<Frame caption="A product's page: prices and stock, its public page link, and what agents pitch.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-catalogue--product-light.webp" alt="A product's page: its price, sale price and stock, the link to its public page, and what the agents pitch." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-catalogue--product-dark.webp" alt="A product's page: its price, sale price and stock, the link to its public page, and what the agents pitch." />
+</Frame>
+
 **Take off sale** hides a product from customers and agents. It is kept for orders that
 already include it.
 
@@ -55,6 +67,11 @@ already include it.
 A **set** is a collection of products an agent or a broadcast can send together — "Diwali
 edit", say. A set goes out as one WhatsApp product list, or as one link on SMS and RCS.
 
+<Frame caption="Sets: the products grouped to be sent together.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-catalogue--sets-light.webp" alt="The catalogue's sets, such as Diwali edit and Corporate gifting, with the products in each." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-catalogue--sets-dark.webp" alt="The catalogue's sets, such as Diwali edit and Corporate gifting, with the products in each." />
+</Frame>
+
 ## Product messages on each channel
 
 How a product reaches a customer depends on what their channel can do:
@@ -62,7 +79,7 @@ How a product reaches a customer depends on what their channel can do:
 | Channel | What the customer gets |
 |---|---|
 | **WhatsApp on your own number**, with your WhatsApp catalogue connected | Real product cards and product lists they can tap and order from. |
-| **WhatsApp on a shared number** | The picture, the price and a link. |
+| **WhatsApp on a shared number** | No product cards: **Send catalogue** isn't offered, and New broadcast offers no catalogue templates. |
 | **SMS** and **RCS** | The names and prices, with a link to your public catalogue page. |
 
 Every product message goes out like any other message on that channel, so consent and
@@ -71,6 +88,12 @@ catalogue page.
 
 When a customer writes to you from a product card on WhatsApp, the Inbox shows **Asked
 about** with the product beside their message.
+
+### Send catalogue
+
+With a Meta catalogue connected on your own WhatsApp Business Account, **Send catalogue**
+picks products and sends them on WhatsApp. Use it from **WhatsApp → Catalogue**, or from a
+contact. New broadcast then also offers your catalogue templates.
 
 The **In conversations** tab shows how your own products look to a customer — on
 WhatsApp, and on SMS and RCS. Nothing on that tab is sent.
@@ -87,7 +110,7 @@ WhatsApp, and on SMS and RCS. Nothing on that tab is sent.
 Each order keeps its own copy of every line, so a later price change never rewrites what
 someone ordered.
 
-<Frame caption="Orders">
+<Frame caption="One order: its items, total and timeline, with Confirm to reply on its channel.">
   <img className="block dark:hidden" src="/images/shots/sales-tools-catalogue--order-light.webp" alt="A new order from a WhatsApp cart with its items, total and timeline, and Confirm to reply on its channel." />
   <img className="hidden dark:block" src="/images/shots/sales-tools-catalogue--order-dark.webp" alt="A new order from a WhatsApp cart with its items, total and timeline, and Confirm to reply on its channel." />
 </Frame>
@@ -131,8 +154,7 @@ minutes.
 **Disconnect** stops the sync. Your products stay in OMNI, and nothing on Meta is deleted.
 
 A WhatsApp catalogue needs **your own WhatsApp Business Account**. On a hosted or shared
-number, Settings says so with a link to WhatsApp → Settings, and products are sent as a
-picture, a price and a link.
+number, Settings says so with a link to WhatsApp → Settings.
 
 ### Public catalogue
 

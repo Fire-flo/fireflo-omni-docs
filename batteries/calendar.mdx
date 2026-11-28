@@ -1,11 +1,11 @@
 ---
 title: "Calendar"
-description: "How to use OMNI's shared calendar: booking types, team availability and time off, reminders on WhatsApp and SMS, and online booking with a one-time code."
+description: "How to use OMNI's shared calendar: booking types, team availability and time off, reminders on WhatsApp, SMS and Email, and online booking with a one-time code."
 ---
 
 The **Calendar** battery adds a shared calendar for your team. You set what people can
 book, who takes it and when they work. OMNI then offers only times that are really free,
-sends confirmations and reminders on WhatsApp or SMS, and can let customers book
+sends confirmations and reminders on WhatsApp, SMS or Email, and can let customers book
 themselves online.
 
 <Note>
@@ -130,9 +130,15 @@ closed**, everyone's. Give the dates and, if you like, a reason.
 Add up to six reminders. Each is sent **on booking** or a set time before the appointment,
 to the **Contact**, the **Teammate**, or both.
 
-- **Contacts** get WhatsApp, or SMS when they have no open WhatsApp route. Opt-outs are
-  always respected, and nothing goes to contacts in your quiet hours, if you have set them.
+- **Contacts** get WhatsApp, or SMS when they have no open WhatsApp route; reminders can
+  also go by Email. Opt-outs are always respected, and nothing goes to contacts in your
+  quiet hours, if you have set them.
 - **Teammates** get an email with a calendar invite and a notice in the panel.
+
+<Frame caption="Reminders: when each one goes and to whom, and the template used outside WhatsApp's 24-hour window.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-calendar--reminders-light.webp" alt="Appointment settings with the reminders sent before each appointment, on WhatsApp or SMS." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-calendar--reminders-dark.webp" alt="Appointment settings with the reminders sent before each appointment, on WhatsApp or SMS." />
+</Frame>
 
 How reminders go on each channel:
 
@@ -140,6 +146,7 @@ How reminders go on each channel:
 |---|---|
 | **WhatsApp** | Inside WhatsApp's 24-hour window, the message comes with **Confirm**, **Reschedule** and **Cancel** buttons, and a tap changes the appointment. Outside the window, OMNI uses your approved reminder template. The settings show that template's status and let you submit it to WhatsApp. WhatsApp can also show a list of times that are really free; a tap books one. |
 | **SMS** | Sent when the text matches one of your approved templates. See [SMS sender IDs and templates](/channels/sms-sender-ids-and-stamps). |
+| **Email** | Reminders to contacts can go by Email. |
 
 Calendar does not send on RCS or Voice.
 
@@ -186,6 +193,11 @@ types you choose, only at free times.
   </Step>
 </Steps>
 
+<Frame caption="The booking page your customers see, with the booking types you offer online.">
+  <img className="block dark:hidden" src="/images/shots/sales-tools-calendar--booking-page-light.webp" alt="Aster Retail's public booking page, offering the styling session, décor consultation and gifting call." />
+  <img className="hidden dark:block" src="/images/shots/sales-tools-calendar--booking-page-dark.webp" alt="Aster Retail's public booking page, offering the styling session, décor consultation and gifting call." />
+</Frame>
+
 On the page, a customer picks a booking type, a teammate or **Anyone available**, and a
 free time. They give their name and mobile number, and enter the 6-digit code OMNI sends
 them. The code is valid for 10 minutes, with 3 tries.
@@ -201,7 +213,7 @@ confirmation message.
 
 When your plan also includes [AI Agents](/batteries/ai-agents):
 
-- An **Appointments** agent (AppointmentBot) offers real free times, books, reschedules and
+- The **Appointment Bot** offers real free times, books, reschedules and
   cancels appointments, and chases confirmations and no-shows.
 - Sales and support agents can be allowed to offer times and book, reschedule or cancel
   appointments — each needs approval by default.
