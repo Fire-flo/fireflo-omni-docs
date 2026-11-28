@@ -148,6 +148,15 @@
             ]
           },
           {
+            "tab": "Social",
+            "groups": [
+              {
+                "group": "Social",
+                "pages": ["social/overview", "social/posts-and-calendar", "social/campaigns-and-landing-pages"]
+              }
+            ]
+          },
+          {
             "tab": "Analytics",
             "groups": [
               {
