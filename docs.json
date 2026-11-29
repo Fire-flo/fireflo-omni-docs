@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "FireFlo UCaaS",
+  "name": "FireFlo CPaaS",
   "description": "One inbox, one set of contacts and one API for SMS, WhatsApp, RCS and voice — with batteries for AI agents, calendars, catalogues, customer data, pipelines and tickets.",
   "colors": {
     "primary": "#E2571E",
