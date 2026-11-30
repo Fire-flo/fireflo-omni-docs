@@ -1,0 +1,105 @@
+---
+title: "Business verification for operators"
+description: "How to switch Business verification on, set each country's checklist and the level each service needs, review businesses, and choose the Get set up steps."
+---
+
+[Business verification](/verification/overview) holds a new business's services until
+it has verified the level each one needs, country by country. It is a module you choose
+to enable. Without it, nothing changes, sign-up included.
+
+## Switch it on
+
+```bash
+sudo fireflo-omni modules enable ckyc
+```
+
+It runs the module's database changes, switches it on for every account and asks to
+restart the API and workers (`--restart` does it for you). It is platform-wide: it has no
+plan feature, nothing to sell, and no Pocket.
+
+With the module on:
+
+- **Sign-up asks for the country** the business is in ("Decides what you'll need to
+  verify your business."). Staff and resellers give one when they create an account.
+- **A new sign-up with a country** must verify **Level 1** (business name and a DNS
+  record on its domain) before any service starts, until you set other levels for its
+  country.
+- **Accounts made before** have no country and are **not held back**. Their Verification
+  page asks for the country first. You can set or change it on the
+  [customer's page](/operators/customers#overview).
+- **Approve** for self-sign-ups is unchanged and still comes first.
+
+Two optional settings, set on the server:
+
+| Setting | What it does |
+| :--- | :--- |
+| `CKYC_DOCUMENT_RETENTION_DAYS` | Days a rejected level's documents, and a deleted account's, are kept. A daily job removes them after that. 365 unless set. |
+| `CKYC_MAX_DOCUMENT_MB` | The largest file any checklist may allow, in MB. 10 unless set. |
+
+## Country checklists
+
+**Platform → Verification → Countries** lists each country that has its own checklist,
+with how many businesses follow it. **Every other country** is always last, covers
+every country without one, and can't be removed.
+
+**Add** starts a country as a copy of another checklist ("Start from"). Change it, then
+**Save**. Nothing changes until you save.
+
+Each checklist has **Level 1**, **Level 2** and **Level 3**. Level 1 is for every
+business. **+ Add a field or document…** adds an item to a level:
+
+| Item | Settings |
+| :--- | :--- |
+| **Business name** | Label and hint. At most once per checklist. |
+| **Domain** | A DNS TXT record the business adds at its domain. At most once. |
+| **Email code** | A 6-digit code sent to an address on the verified domain. At most once, and at the Domain's level or higher. |
+| **Field** | **Format**: a pattern the value must match, for example a GSTIN. The value is turned to capitals before it is checked. |
+| **Document** | **Sides** (One file, or Front and back), **Largest file** (up to the platform's limit) and **File types** (PDF, JPG, PNG). |
+
+Every item has a **Label**, a **Hint** shown under it, and the switch **Reviewed by a
+person**. Off, the item is checked automatically. Business name, Domain and Email code
+start automatic; fields and documents start reviewed by a person.
+
+**Needed before a service starts** sets, for this country, the level each installed
+service needs (SMS, WhatsApp, RCS, Email and so on), and **Everything else**. A service
+below its level is refused; the others keep working.
+
+When you save a changed checklist:
+
+- **An item kept keeps the businesses' answers.**
+- **An item removed deletes those answers and their files.**
+- **Levels a business already verified stay verified.**
+- **Remove** a country's checklist and its businesses follow **Every other country**.
+  What they verified stays verified.
+
+Editing checklists and adding or removing countries needs the **Platform settings**
+area (Owner and Admin).
+
+## Review
+
+**Platform → Verification → Review queue** lists every business waiting, whoever checks
+it. A reseller's customers are reviewed by the reseller; staff can review any business
+and reverse a reseller's decision. See [Review a business](/verification/review).
+
+## Get set up steps
+
+**Platform → Verification → Get set up steps** has a switch for each step of the
+[Get set up](/verification/your-business#get-set-up) card that businesses see once a
+level is verified. A step switched to **Hidden** is hidden from every business. Changes
+save at once and need **Platform settings**.
+
+## The welcome email
+
+Right after a business registers, it gets one email from the brand it signed up with: a
+link to confirm its address, and what its country's levels ask for. A reseller's customer
+gets its reseller's brand. It replaces the old confirmation email.
+
+## Who may
+
+| Team level | Business verification |
+| :--- | :--- |
+| **Owner**, **Admin** | Review, and edit checklists and Get set up steps |
+| **Support** | Review; can't edit checklists |
+| **Billing**, **Read-only** | See |
+
+See [Team](/operators/team#levels).

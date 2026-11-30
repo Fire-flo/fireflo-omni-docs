@@ -1,0 +1,91 @@
+---
+title: "Business verification"
+description: "What Business verification is, how levels and country checklists decide when each service starts, and what a business sees while it waits."
+---
+
+**Business verification** checks that a business is who it says it is before its
+services start. It is an optional module that FireFlo, or the platform you buy from,
+switches on for the whole platform. Where it isn't on, nothing on this page applies.
+
+<Note>
+  Business verification is about the **business**. A person's own sign-in is checked
+  separately, by email confirmation and [two-factor sign-in](/using/team-and-roles#require-two-factor-sign-in).
+</Note>
+
+## Levels
+
+A business verifies in up to **three levels**. Each level is a short list of things to
+give or prove:
+
+| Item | What the business does | Checked |
+| :--- | :--- | :--- |
+| **Business name** | Types its legal name, as registered. | Automatically |
+| **Domain** | Adds a DNS record at its website's domain, to prove it owns it. | Automatically |
+| **Email code** | Receives a 6-digit code at an address on that domain, and types it. | Automatically |
+| **Field** | Types a value, such as a tax number. A field can have a format it must match. | By a person, usually |
+| **Document** | Uploads a file, one side or front and back: PDF, JPG or PNG. | By a person, usually |
+
+Level 1 is for every business. Levels 2 and 3 ask for more. A level whose items are all
+checked automatically is verified the moment the business sends it. A level with an item
+reviewed by a person goes to a reviewer.
+
+## Checklists by country
+
+What each level asks for depends on the **country** the business is in. The platform
+keeps a **checklist** per country, and one for **Every other country**. Each checklist
+also says **which level each service needs** before it starts there: for example, SMS at
+Level 2 and Email at Level 1.
+
+When nothing else is set, **Every other country** asks for the business name and a DNS
+record at Level 1, and every service needs Level 1.
+
+## When services start
+
+- **A business that signs up with a country** must verify the level each service needs
+  before that service starts. A service below its level is refused with **Verify your
+  business to Level N to use SMS.** (code `verification_needed`). The others keep
+  working.
+- **Accounts made before verification was switched on** have no country and are not held
+  back. Their Verification page asks for the country first. Once a country is chosen, its
+  checklist applies.
+- **Approval stays as it was.** Where the platform approves new sign-ups by hand, that
+  still comes first.
+
+While a service waits, a banner under the top bar says which level it needs, with
+**Open Verification**. The same refusal, with the same code, reaches programs using the
+[OMNI API](/developers/errors#why-a-send-was-refused). Adding an add-on whose service
+isn't verified yet is refused in Billing too.
+
+## Who checks
+
+- A business that buys from a **reseller** is checked by that reseller. The reseller
+  sees only its own customers.
+- Every other business is checked by **FireFlo's staff**.
+- Staff see every business, and can reverse a reseller's decision.
+
+See [Review a business](/verification/review).
+
+## Privacy
+
+- **Documents** are stored encrypted, and never at a public address. They open only
+  inside the signed-in panel, and every opening is recorded in the business's history.
+- **Tax numbers and other fields** are stored encrypted and shown masked, such as
+  `27AAB…1Z5`, everywhere but the reviewer's panel.
+- **A reseller's customer never sees its reseller's data**, and a reseller never sees
+  another reseller's businesses.
+- The documents of a level that was rejected, and of an account that was deleted, are
+  removed after a period the platform sets (a year unless changed).
+
+## Next
+
+<CardGroup cols={3}>
+  <Card title="Verify your business" icon="shield-check" href="/verification/your-business">
+    The steps, uploads, DNS record and email code, and Get set up.
+  </Card>
+  <Card title="Review a business" icon="clipboard-check" href="/verification/review">
+    For resellers and staff: accept, ask again, verify, send back or reject.
+  </Card>
+  <Card title="For operators" icon="sliders" href="/operators/business-verification">
+    Switch the module on, set country checklists and the Get set up steps.
+  </Card>
+</CardGroup>

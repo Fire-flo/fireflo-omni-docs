@@ -1,0 +1,129 @@
+---
+title: "Verify your business"
+description: "How a business verifies on Settings → Verification: choosing its country, the DNS record, the email code, fields and uploads, sending a level, fixing what a reviewer asks for, and the Get set up steps."
+---
+
+Your business verifies on **Settings → Verification**. Everyone on the account can see
+the page. Only the account's **Owner** or an **Admin** can fill it in and send a level.
+
+## The welcome email
+
+Right after you sign up, one email arrives from the brand you signed up with. It asks
+you to:
+
+1. **Confirm your email address.** The link works for 3 days.
+2. **Verify your business.** It lists what your country's levels ask for, what each
+   level opens, and what to have ready: access to your domain's DNS, and a scan or photo
+   of any document asked for. **Start verification** opens the page.
+
+An account made for you by your provider or reseller gets the same email with its
+invitation.
+
+## The page
+
+The **Verification** card names your business, your country and who checks what you send:
+your reseller, or the platform. Each level is a row with what it asks for, the services it
+opens, and its state:
+
+| Level state | What it means |
+| :--- | :--- |
+| **Not started** | Nothing sent yet. |
+| **In review** | Sent; a person is checking it. |
+| **N items to fix** or **Changes asked** | The reviewer sent it back. |
+| **Verified** | Done. The services that need this level can start. |
+| **Rejected** | Not verified. Ask your provider what to do next. |
+
+At the bottom, **What each service waits for** shows each service with the level it needs,
+and whether it is **ready** or **waiting**.
+
+## Choose your country
+
+An account made before verification was switched on has no country. Its page shows
+**Choose your country** first: pick it and select **Save country**. Only your provider
+can change it afterwards. Until then your services are not held back; once it is set,
+each service waits for its level.
+
+## Do each item
+
+<AccordionGroup>
+  <Accordion title="Business name">
+    Type the business's legal name, as registered.
+  </Accordion>
+  <Accordion title="Domain (DNS record)">
+    Type your website's domain, such as `example.com`. The page then shows a **TXT
+    record** to add at your domain's DNS:
+
+    - **Name**: `_omni-verify.` followed by your domain
+    - **Value**: `omni-verify=` followed by a code made for you
+
+    Add it with whoever runs your domain's DNS, then select **Check the record**. A new
+    record can take an hour to show. If the item isn't marked as checked yet, wait and
+    select **Check the record** again. The check runs only when you press it.
+  </Accordion>
+  <Accordion title="Email code">
+    Type an address **at the domain you verified**, then **Send code**. Type the 6-digit
+    code from the email and select **Confirm**.
+
+    - The code works for 15 minutes, for 5 tries.
+    - You can ask for a new code once a minute (**Send again**).
+    - The domain must pass its check first: the code only goes to an address on it.
+  </Accordion>
+  <Accordion title="Fields">
+    Type the value, such as a tax number. A field may have to match a format, and is
+    turned to capitals before it is checked. Once saved, it is shown masked.
+  </Accordion>
+  <Accordion title="Documents">
+    Drop a file on the box, or choose one: **PDF, JPG or PNG**, up to the size shown
+    (10 MB unless your provider set less). A document with two sides asks for the front
+    and the back separately. The file's type is checked from its content, not its name.
+
+    **Remove** works until the item is accepted. A new upload replaces that side's file.
+  </Accordion>
+</AccordionGroup>
+
+Each item shows its own state: **To do**, **Sent**, **Accepted**, **Asked again** or
+**Rejected**.
+
+## Send a level
+
+When every item of a level is done, select the button at the foot of the level:
+
+- **Verify Level N**, when everything in it is checked automatically. It is verified
+  at once.
+- **Send Level N for review**, when a person checks something in it. The page says who
+  checks it. They usually answer within one working day, and email you.
+
+Levels go in order: Level 2 can't be sent before Level 1 is verified.
+
+## When something needs fixing
+
+A reviewer can **ask again** for an item, with a note, and **send the level back**. The
+level then shows the reviewer's note and how many items to fix. Each item asked for again
+is marked, with its note. Accepted items are locked.
+
+Give a new answer or upload a new file, then select **Send Level N again**. A level sent
+back always goes to a person again.
+
+You get an email and a notice in the panel when a level is verified, sent back or
+rejected.
+
+## Get set up
+
+Once a level is verified, a **Get set up** card appears on Home and at the top of the
+Verification page. Its steps are optional and make the account safer and easier to run:
+
+- **Your account**: **Turn on two-step sign-in**, **Low-balance warnings** (not for
+  accounts under a reseller) and **Invite a teammate**.
+- **Your services**, one for each service you have: **SMS · register a sender ID and
+  template**, **WhatsApp · ask for a number**, **Email · send from your domain** and
+  **RCS · set up your agent**.
+
+Steps tick themselves when the setting is really done. **Skip** passes one step;
+**Hide for now** hides the card. Your provider can hide a step for everyone.
+
+## Who may
+
+| To | Who |
+| :--- | :--- |
+| See the Verification page | Everyone on the account |
+| Choose the country, fill in items and send a level | The account's **Owner** or an **Admin** |

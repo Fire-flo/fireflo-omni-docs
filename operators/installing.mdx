@@ -332,6 +332,86 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.24.0 from 1.21.x
+
+Release **1.24.0** goes straight on from any 1.21.x. It carries what 1.22.0 and 1.23.0
+brought, and works with the same FireFlo gateways as 1.21.2. Two parts from 1.22.0 need
+**FireFlo gateway 0.18.0**: [Gateway traffic](/channels/sms#gateway-traffic) and
+[mapping a customer to another gateway account](/operators/customers#map-to-another-gateway-account).
+On an older gateway both say "Not available on this gateway", and everything else works
+as before. Upgrade OMNI and the gateway in either order.
+
+Every module of 1.24.0 needs OMNI 1.24.0 or later. Upgrade at a quiet hour: on a server
+that also runs the gateway, the upgrade loads the server for some minutes.
+
+**Database.** The upgrade only adds. No existing column changes and nothing is
+rewritten.
+
+| Release | Added |
+| :--- | :--- |
+| 1.22.0, SMS | Tables `sms_gatewayrecord` (one row per message the gateway carried) and `sms_gatewayrecordstream` (where the reading stands, one row per gateway connection). Four columns on `sms_fireflolink`: the account it was mapped from, who mapped it, when, and why. |
+| 1.22.0, Email | Tables `email_emailinboundsource` and `email_emailvirtualmailbox`. One column, `folder`, on `email_emailmailbox`. Reply mailboxes that exist become inbound sources during the upgrade. |
+| 1.23.0, WhatsApp | Table `whatsapp_templategrant`: which template of a shared number is assigned to which account, or to everyone on the number, and by staff or by which reseller. |
+| 1.24.0, core | Column `accounts_account.country`, a two-letter country code. It is empty for accounts made before. |
+| 1.24.0, Business verification | Only where the module is enabled: tables `ckyc_countrychecklist`, `ckyc_requirement`, `ckyc_submission`, `ckyc_item`, `ckyc_document`, `ckyc_event`, `ckyc_onboardingstate` and `ckyc_platformsetting`. |
+
+**Storage.** `sms_gatewayrecord` holds one row per SMS for as long as messages are kept
+(`MESSAGE_RETENTION_MONTHS`, 12 by default), SMS sent from OMNI included. With heavy
+SMPP traffic it becomes the largest table. It is pruned with the messages.
+
+**Services.** None added. The gateway's record stream runs inside the existing SMS
+receipts service.
+
+**Settings.** Only Business verification adds any, and both are optional:
+
+| Setting | What it does |
+| :--- | :--- |
+| `CKYC_DOCUMENT_RETENTION_DAYS` | Days a rejected level's documents, and a deleted account's, are kept before they are removed. 365 unless set. |
+| `CKYC_MAX_DOCUMENT_MB` | The largest file any verification checklist may allow. 10 unless set. |
+
+**Business verification is a module you choose to enable**, with
+`sudo fireflo-omni modules enable ckyc`. Without it, nothing about verification
+changes. See [Business verification for operators](/operators/business-verification).
+
+**Mail server, pipe sources only.** An [inbound pipe](/operators/channel-connections#email-inbound)'s
+secret lives in a file on the mail server that only the mail user can read. It is never
+on the alias line, and the panel shows it once, when it is made.
+
+Read before upgrading — what customers, staff and API clients notice:
+
+- **Shared WhatsApp numbers: templates are hidden until assigned.** Before 1.23.0, every
+  customer on a shared number saw every approved template of that number that no account
+  had made. Now a customer sees only the templates it made and those assigned to it.
+  **Nothing is assigned by the upgrade.** After upgrading, open each shared number's
+  **Templates** tab and assign what each customer should keep. The tab marks the
+  templates that were sent in the last 30 days and are now assigned to nobody. See
+  [Shared WhatsApp numbers](/operators/channel-connections#templates-on-a-shared-number).
+- **Planned WhatsApp broadcasts** on a shared number fail when they are due if their
+  template isn't assigned to the account, with "That template isn't shared with this
+  account.". They send nothing.
+- **Team** gets two new areas: **Advanced gateway tools** (Owner only; it shows the
+  gateway account mapping) and **Business verification**. See [Team](/operators/team).
+- **Taking a country out of an account's allowed countries** now reaches the gateway
+  when you save, unless another price change is waiting for that account.
+- **An account's first prices are applied at once** when its first SMS types are
+  switched on. Later price changes still wait for staff.
+- **An account whose plan has no SMS gets no gateway account.** One is made when SMS is
+  switched on for it.
+- **A Pocket that can't pay for one message counts as low**, and its warning is sent.
+- **A reseller's customers never see money**: not their reseller's prices, nor any
+  amount, on any page.
+- **Usage and "charged this month" include SMS sent over SMPP** and the gateway's own
+  API, as well as those sent from OMNI.
+- **"Company" reads "Business name"** on sign-up, the New customer forms and the staff
+  customer page.
+- **Refusals from the panel's SMS screens carry a `code`** beside their words
+  (`verification_needed`, `not_in_plan`, `insufficient_balance` and others), the same
+  codes as in [Errors](/developers/errors#why-a-send-was-refused).
+- **New layouts.** Every channel's connections on **Platform → Channels** open in a
+  panel with a **Test** tab; customers' channel Settings are one card with tabs (old
+  links to a section still work); sign-in and sign-up share one layout. Scripts or tests
+  that click through the old screens need updating.
+
 ### Upgrading to 1.21.1 from 1.11.0
 
 Release **1.21.1** goes straight on from any 1.11.x and works with any FireFlo gateway

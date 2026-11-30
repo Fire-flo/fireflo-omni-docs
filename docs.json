@@ -102,6 +102,14 @@
                   "using/resellers",
                   "using/units"
                 ]
+              },
+              {
+                "group": "Business verification",
+                "pages": [
+                  "verification/overview",
+                  "verification/your-business",
+                  "verification/review"
+                ]
               }
             ]
           },
@@ -498,6 +506,7 @@
                   "operators/overview",
                   "operators/installing",
                   "operators/customers",
+                  "operators/business-verification",
                   "operators/team",
                   "operators/products-and-plans",
                   "operators/pricing",
