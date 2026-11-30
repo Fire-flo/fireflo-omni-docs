@@ -65,6 +65,47 @@ The **Channels** page lists every channel with where it stands: **Not in plan**,
 configured**, **Configured · untested**, **Connected** or **Error**. A channel is active
 when the plan includes it and a connection is configured — shared or your own.
 
+## A channel's Settings
+
+Each channel's **Settings** is one card with tabs. Links to a section from before OMNI
+1.24.0 still open the right tab. Editing your own connection, or connecting one, opens a
+panel from the right.
+
+| Channel | Settings tabs |
+| :--- | :--- |
+| **SMS** | Connection, Callback URLs, Numbers, Delivery reports, Stamps, Shortcuts, Test |
+| **WhatsApp** | How you connect, Callback URL (your own app only), Numbers, Shortcuts, Test |
+| **RCS** | How you connect, Your bots, Routes, Shortcuts, Test. On the platform's bots: Your bots and Shortcuts. |
+| **Email** | How you send, Reply mailbox, Tracking, Unsubscribe and footer, Shortcuts. On the platform's sending: Sending, and Unsubscribe and footer. |
+| **Voice** | Connection, Events from Voice, Test |
+
+**The Test tab.** **Test connection** checks the connection and says so in place: for
+example **Connected.**, with the balance or the units left. Its **Send a test** part links
+to the channel's [Send](/using/send) page: write the message there and use **Send a test
+to me**, which goes to your own number only. Email has no Test tab.
+
+### Set-up check
+
+On WhatsApp, RCS and Email, a **Set-up check** line sits beside the Settings title while
+something isn't done. It says **Not connected**, **Could not check**, or how many steps
+need attention, and is hidden once all is set.
+
+**Show the steps** opens them in a panel from the right. Each step shows whether it is
+fine, has a problem, is waiting, or carries advice. **Retry** redoes a step where OMNI
+can, and **Check again** checks every step again. If the provider doesn't answer, the
+panel says so and shows the last list it read.
+
+| Channel | Steps on your own connection |
+| :--- | :--- |
+| **WhatsApp** | Connected to Meta, WhatsApp Business Account, Replies and reports reach OMNI, Number registered, Display name, Quality and daily limit, Templates, A test message. On a shared or hosted number: Number and Templates. |
+| **RCS** | Provider login, Bot, Callback address at the provider, Callbacks arriving, Where each country sends from, Templates, Last send. On the platform's bots: Provider connection, Bot and Templates. |
+| **Email** | Email service, Sending domain, DMARC, Bounces and spam reports reach OMNI, Replies, Sender health, Footer and unsubscribe, Templates, A test email. On the platform's email: Sender, Sender health, and Footer and unsubscribe. |
+
+When a step starts failing, the channel's dashboard links to it ("1 set-up step needs
+attention"), and the account's people get one notice. Staff see the same steps, and the
+SMS and Voice steps, on the customer's page (see
+[Customers](/operators/customers#channel-set-up)).
+
 ## What every channel shares
 
 The channels differ in what they carry, but the rest of OMNI treats them alike.

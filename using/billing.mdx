@@ -60,6 +60,8 @@ your SMS gateway charged), and its state:
 
 - **Create pocket** opens a pocket with a first amount; **Move money** moves money either way
   between the wallet and the pocket.
+- A pocket that can't pay for one more message counts as **Low**, whatever its warning
+  amount, and a notice says so ("not enough for one message").
 - The **⋯** menu on each row holds **Warn me** (a low-balance warning for that pocket), its
   allocations, and **Remove pocket**, which closes an empty pocket so the module spends from
   the wallet again. A refund for a message charged to a removed pocket reopens it, so the
@@ -152,8 +154,11 @@ their own gateway or Meta account are never charged here.
 **Usage** answers **"how much did we send this month, and where?"**: the month's messages
 per channel, by country, with a country filter and a chart by country.
 
-It counts what was handed over to a channel. Messages still waiting, cancelled before
-they were sent, or refused as they were handed over aren't counted as sent. See also
+It counts what was handed over to a channel, today included. SMS you send straight to
+the gateway over your own SMPP login, or over the gateway's own API, is counted and
+charged like SMS sent from OMNI, so it also shows in "charged this month" and the Pocket
+statement. Messages still waiting, cancelled before they were sent, or refused as they
+were handed over aren't counted as sent. The figures can be a few minutes behind. See also
 [Analytics → Usage](/analytics/usage).
 
 ## Accounts below a reseller
@@ -165,7 +170,8 @@ At the top, in place of the wallet summary:
 
 - **Units left**: how many units you hold, across how many kinds, from your provider.
 - **Plan** and **Add-ons**: what you are on, **Paid by** your reseller. You hold no money:
-  there is no wallet, and nothing to top up.
+  there is no wallet, and nothing to top up. No page shows you an amount of money:
+  not your reseller's prices, and no charges.
 
 The tabs are **Units**, **Plan & add-ons** and **Unit history**. There are no pockets, no
 prices and no allocations.

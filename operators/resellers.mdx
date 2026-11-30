@@ -119,6 +119,11 @@ switches that login off once the units of the kind it sends run out. The gateway
 way to switch a login back on, so when new units arrive OMNI makes a new login, with a new
 system ID. Reset its password under the customer's **Modules** tab and pass it on.
 
+A reseller's unit figures follow what its customers used over SMPP within about a
+minute. SMS that came in over SMPP or the gateway's own API gets a usage charge like a
+message sent from OMNI, so it shows in Usage, "charged this month" and the Pocket
+statement.
+
 ## See a reseller's customers
 
 - On the reseller's page, the **Customers** tab lists the accounts under it.
@@ -148,6 +153,13 @@ From its **Customers** page, a reseller can:
 - **Decide how they send** on each channel (see below), and **pass on RCS bots** you gave
   the reseller to its customers.
 - **Suspend** a customer, and let them back in.
+- **Assign templates** of its shared WhatsApp numbers to its customers (see
+  [Templates on a shared number](/operators/channel-connections#templates-on-a-shared-number)).
+- **Verify its customers' businesses**, with [Business verification](/verification/review).
+  You can reverse its decision.
+
+Only staff move a customer from one reseller to another. See
+[Moving a customer to another reseller](/operators/customers#moving-a-customer-to-another-reseller).
 
 The customer runs its own team. The reseller can see who can sign in, but can't change
 them.

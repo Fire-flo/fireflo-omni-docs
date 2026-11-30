@@ -85,11 +85,23 @@ taken yet: what changed, who made it, how many accounts it reaches, which gatewa
 since when. These all wait there:
 
 - a price saved in the grid or brought in by an [import](/operators/price-history-and-import#import);
-- a customer moved to another price list, or given [allowed countries](/operators/customers#sending);
-- a change to a country's number prefixes in the [country directory](/operators/countries);
-- a new account's first prices.
+- a customer moved to another price list, or given more [allowed countries](/operators/customers#sending);
+- a change to a country's number prefixes in the [country directory](/operators/countries).
 
-When nothing waits, the panel says **Nothing waiting**.
+Two changes don't wait:
+
+- **An account's first prices** are applied at once, when its first SMS types are switched
+  on and no prices were ever applied for it. No activity row is written for this.
+- **Countries taken away** from a direct customer's allowed countries reach the gateway
+  when you save, unless another change already waits for that account. Then they wait
+  with it.
+
+When nothing waits, the panel says **Nothing waiting**. Applying prices that change
+nothing leaves no waiting row behind.
+
+From a customer's SMS set-up, the **Prices** step's **Apply prices** applies one
+customer's waiting prices at once, without this review (see
+[Customers](/operators/customers#channel-set-up)).
 
 <Steps>
   <Step title="Open the alert">

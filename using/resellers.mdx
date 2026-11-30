@@ -93,8 +93,10 @@ and asks its own provider for more. It has no pockets and no prices.
     Choose **New customer**.
   </Step>
   <Step title="Who they are">
-    Enter the **company**, and the **owner's email** and **name**. The owner is the first
-    person who can sign in, and is emailed a link to set a password.
+    Enter the **business name**, and the **owner's email** and **name**. The owner is the
+    first person who can sign in, and is emailed a link to set a password. **Country** is
+    optional. With [Business verification](/verification/overview), it picks the checklist
+    the business follows to verify.
   </Step>
   <Step title="What they are on">
     Pick the **product** (plan) and the **trial** in days before anything is owed (0 for
@@ -111,7 +113,10 @@ and asks its own provider for more. It has no pockets and no prices.
     sub-reseller.
   </Step>
   <Step title="Create">
-    Choose **Create customer**. They send with the units you give them afterwards.
+    Choose **Create customer**. They send with the units you give them afterwards. With
+    no trial, the plan's first fee is taken from your wallet when the customer is made.
+    If your wallet can't pay it, the customer is still made, it waits for your next
+    top-up, and its page says what the wallet has and what is needed.
   </Step>
 </Steps>
 
@@ -280,6 +285,27 @@ RCS the switch is off unless it was turned on.
 Staff and you also see a **WhatsApp** and an **RCS** block on the customer's page: how
 it connects, the number or bots in use, and its units.
 
+## Templates on your shared numbers
+
+If FireFlo lets your customers send from shared WhatsApp numbers, **Channels → WhatsApp
+→ Shared numbers** lists them. Open a number, then its **Templates** tab.
+
+- **Templates FireFlo gave you** are listed as **Given to you**. They reach all your
+  customers on that number, and you can't narrow them.
+- **Your own templates** stay with you (**Only you**) until you assign them. Select
+  **Assign** or **Change** on a row, then tick the customers who may use it, or switch on
+  **All your customers on this number**. Save.
+- An assignment covers every language of a template.
+- "All your customers" means your direct customers, not the customers of a reseller
+  below you.
+- You see only your own customers. You never see another reseller, a direct customer of
+  FireFlo, or their templates.
+
+A banner on the tab names the templates sent on the number in the last 30 days that no
+customer who used them can use now. Assign those first. Your customers see what you
+assigned as **Shared with you** (see
+[WhatsApp templates](/channels/whatsapp-templates#templates-on-a-shared-number)).
+
 ## Pass on RCS bots
 
 Bots FireFlo gave you can be passed on to your own customers. In **RCS → Settings**, open
@@ -299,8 +325,17 @@ If FireFlo takes a bot back from you, it is taken back from your customers too.
   may do, and its allowed countries to yours.
 - A message type that has no price for you needs no units: your customer can send it
   free of units.
-- A customer sees its units, not your prices, and never your balance. On its SMS
+- A customer sees its units and never any money: not your prices, not your balance, and
+  no amount on its Pockets, overview, plan, message or insight pages. On its SMS
   dashboard, its SMS settings and in its API it sees the units it holds of each SMS type.
+- Your unit figures follow what your customers send over SMPP within about a minute.
+- **Gateway traffic**, from your SMS dashboard, lists every SMS the gateway carried for
+  you and your customers, SMPP included, with a **Customer** column and filter. See
+  [Gateway traffic](/channels/sms#gateway-traffic).
+- With [Business verification](/verification/overview), you review and verify your own
+  customers. See [Review a business](/verification/review).
+- Only FireFlo's staff can move a customer to another reseller. Its units come back to
+  you, and its SMPP logins under you are switched off.
 
 FireFlo's side of running resellers is described in
 [For operators: Resellers](/operators/resellers).

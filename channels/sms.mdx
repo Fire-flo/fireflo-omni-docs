@@ -15,10 +15,10 @@ may configure channels.
 
 <Steps>
   <Step title="Choose how you connect">
-    Open **SMS → Settings**. Under **Connection**, **Default** is the FireFlo gateway,
-    managed by FireFlo, with nothing to set up. **My own gateway** takes your own
-    gateway's address, login and password, where your provider allows it; **Test
-    connection** checks the login straight away.
+    Open **SMS → Settings**. On the **Connection** tab, **Default** is the FireFlo
+    gateway, managed by FireFlo, with nothing to set up. **My own gateway** takes your
+    own gateway's address, login and password, where your provider allows it. Editing it
+    opens a panel from the right. The **Test** tab's **Test connection** checks the login.
   </Step>
   <Step title="Set your default country">
     Under **Numbers**, the **Default country** is used for numbers typed without a
@@ -34,6 +34,12 @@ may configure channels.
     Your provider approves each one.
   </Step>
 </Steps>
+
+Settings is one card with tabs: **Connection**, **Callback URLs**, **Numbers**,
+**Delivery reports**, **Stamps**, **Shortcuts** and **Test**. Old links to a section
+open the right tab. The **Test** tab checks the connection and shows the balance or the
+units left. To try a real message, write it on [Send](/using/send) and use **Send a test
+to me**: it goes to your own number only.
 
 On the FireFlo gateway, Settings shows the gateway, the message types on offer, the
 connection's state and your SMS balance. To send from your own SMPP client straight to
@@ -186,6 +192,35 @@ each figure is compared with the period before.
   <img className="block dark:hidden" src="/images/shots/sms-dashboard--breakdowns-light.webp" alt="The lower half of the SMS dashboard over 30 days: what went wrong, what the carrier said word for word, by country and recent broadcasts." />
   <img className="hidden dark:block" src="/images/shots/sms-dashboard--breakdowns-dark.webp" alt="The lower half of the SMS dashboard over 30 days: what went wrong, what the carrier said word for word, by country and recent broadcasts." />
 </Frame>
+
+## Gateway traffic
+
+**Gateway traffic** lists every SMS the FireFlo gateway carried for your account,
+however it came in: from OMNI, from your own SMPP login, or over the gateway's own API.
+The Delivery report lists only what was sent through OMNI. Open it with the **Gateway
+traffic** button on the SMS dashboard. It has no line of its own in the menu.
+
+- **Filters**: a date range (it opens on **Today**), **Came in over** (**SMPP**, **API**
+  or **OMNI**), the **State** (Sent, Delivered, Undelivered, Expired, Rejected or
+  Unknown), and a search by the number sent to.
+- **Columns**: time, how it came in, the SMPP login, from, to, country, parts, SMS type,
+  price, state and error. A message's id can be added with **Columns**.
+- **A row sent from OMNI** opens its message in the Delivery report.
+- **Records arrive one to three minutes after the message.** A badge says **Receiving**
+  or **Not receiving**, with the time the last record came. When records stop, the list
+  is complete up to that time, and the rest arrives when the connection is back.
+- **The message text is never kept or shown here.** Gateway traffic doesn't change
+  usage, charges or units.
+
+A reseller sees its own traffic and its customers', with a **Customer** column and
+filter. An account below a reseller sees no price. Staff open the same list for any
+customer from its SMS set-up (see [Customers](/operators/customers#channel-set-up)).
+
+<Note>
+Gateway traffic needs a recent FireFlo gateway. On an older one, or when the account
+doesn't send through a FireFlo gateway, the page says **Not available on this gateway**
+and links to the Delivery report.
+</Note>
 
 ## API & playground
 

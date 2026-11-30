@@ -1,6 +1,6 @@
 ---
 title: "Customers"
-description: "How to find any customer account, read where it stands, and change its product, trial, prices, wallet, modules, allowed countries and status."
+description: "How to find any customer account, read where it stands, and change its product, trial, prices, wallet, modules, channel set-up, allowed countries, reseller and status."
 ---
 
 **Platform → Customers** lists every account on your service, including the customers of
@@ -17,7 +17,10 @@ can make.
 Customers usually arrive through [self-signup](/operators/domains-and-email#self-signup).
 To add one yourself, select **New customer** on **Platform → Customers** and fill in:
 
-- **Company**, and the **owner's email** and **name**;
+- **Business name**, and the **owner's email** and **name**;
+- the **Country**, if you know it. It is optional. With
+  [Business verification](/verification/overview), it picks the checklist the business
+  follows to verify;
 - the **Product**, and its **Trial** in days (0 for none). The product's own trial is
   filled in for you;
 - the **Wallet currency**. For SMS through FireFlo, use your gateway's currency: credit in
@@ -54,12 +57,12 @@ reseller**). What each status means:
 | **Suspended** | Switched off by staff. Nobody there can sign in. |
 | **Resellers** | Accounts that resell OMNI to customers of their own. |
 
-Each row shows the **Company** with its owner's email and how many people it has, and
+Each row shows the **Business name** with its owner's email and how many people it has, and
 who it is under (FireFlo, or the reseller it belongs to). It also shows its **Product and
 plan**, its **Account manager**, its **State**, wallet **Balance** (with what is in
 pockets), messages **Sent** in the last 30 days, and when it **Joined**.
 
-Search by company name or email. You can also narrow the list by the date the account
+Search by business name or email. You can also narrow the list by the date the account
 joined, by product, to one reseller's customers, by **account manager** (or **No
 account manager**), or, with FireFlo gateway 0.17.0, by **gateway tag** (the tags
 accounts have now; see
@@ -81,8 +84,9 @@ A staff login limited to the accounts it manages sees **Showing only your accoun
   <img className="hidden dark:block" src="/images/shots/operators-customers--customer-dark.webp" alt="One customer's page for the operator: its product, trial and balance, and its account manager." />
 </Frame>
 
-The top of the page shows the company, its status, its owner's email, and the
-**Activity** and **Suspend** buttons. **Activity** lists what your people did on this
+The top of the page shows the business name, its status, its owner's email, and the
+**Activity** and **Suspend** buttons. For an account below a reseller it also shows
+**Move to another reseller** (see [Moving a customer to another reseller](#moving-a-customer-to-another-reseller)). **Activity** lists what your people did on this
 account (see [Team](/operators/team#activity)).
 
 Under it is the **Account manager** line: the Team user who looks after this account,
@@ -99,10 +103,13 @@ last 30 days, the **Subscription**, how many **Channels** are on, and **Users**.
 them, **Needs attention** lists anything that needs staff, and at the foot the latest
 broadcasts and the latest activity.
 
-**Account** shows the company, owner, time zone, who it is under, whether it is a
+**Account** shows the business name, its country (or **Not chosen**), owner, time zone, who it is under, whether it is a
 reseller, its number of people and when it joined. Select **Edit** to change:
 
-- **Company**, its name.
+- **Business name**.
+- **Country**. With [Business verification](/verification/overview), it picks the
+  checklist the business follows. An account made before OMNI 1.24.0 has none until
+  someone chooses it.
 - **Time zone**, as a name such as `Asia/Kolkata`.
 - **Monthly price**, a price for this customer alone. It survives a change of product.
 - **They resell to their own customers**, which makes the account a reseller. You can't
@@ -136,8 +143,11 @@ A message to a number in any other country is refused before it is sent, on ever
 channel, and isn't charged. A broadcast lists the rows it left out, by country. The
 account sees the list, read-only, under **Settings**.
 
-For SMS, a change waits to apply on the gateway like a price change: the account's gateway
-prices then cover its allowed countries only.
+For SMS, the account's gateway prices cover its allowed countries only. For a direct
+customer, **taking a country away** reaches the gateway when you save: from then on, SMS to that country is
+refused there too, over SMPP as well. If another price change is already waiting for the
+account, the change waits with it under **Waiting to apply**. **Adding a country** always
+waits there, like a price change (see [Pricing](/operators/pricing#apply-sms-prices-to-the-gateway)).
 
 <Note>
   SMS an account sends straight to the gateway over its own SMPP login, not through OMNI,
@@ -188,8 +198,8 @@ and why. Each row is badged:
 channel and it is no longer listed to them (it does not show as something to buy). On,
 for a channel their product doesn't include, gives it to this account alone. The row
 says who set the switch: you, or the customer's reseller. **Follow the product again**
-removes the switch; **Reason or limit…** records why; **Set up** jumps to the channel's
-gateway below. A reseller can't change a switch you set.
+removes the switch; **Reason or limit…** records why; **Set up** opens the channel's
+[set-up panel](#channel-set-up). A reseller can't change a switch you set.
 
 For batteries and modules, an **override** bends the product for this one account. It
 doesn't change the product.
@@ -231,11 +241,16 @@ use, and its units.
 
 #### SMS message types
 
-Under **Gateways**, the SMS row lists the message types the customer's gateway offers.
-Tick the ones this customer may send and select **Save types**.
+In the SMS set-up panel, the **SMS types** step lists the message types the customer's
+gateway offers. Tick the ones this customer may send and save them.
 
 - A new customer has **no type switched on**. Until you tick one they can't send SMS,
   and the row says **No type on — can't send SMS**.
+- **When the first types are switched on** and no prices were ever applied for the
+  account, its prices are applied on the gateway at once. Later price changes still
+  wait for staff under [Waiting to apply](/operators/pricing#apply-sms-prices-to-the-gateway).
+- An account whose plan has no SMS has **no gateway account**. One is made when SMS is
+  switched on for it.
 - Customers you had before OMNI 1.5.9 keep every type their gateway offered at the
   upgrade. Untick the ones they shouldn't have.
 - A gateway that offers no types, and a customer sending through a gateway of their
@@ -243,6 +258,93 @@ Tick the ones this customer may send and select **Save types**.
 
 A customer chooses among their types on each send. Each type is
 [priced](/operators/pricing) on its own.
+
+### Channel set-up
+
+**Set up** on a channel's row opens one wide panel from the right, titled **Set up**
+and the channel's name. It is the same for SMS, WhatsApp, RCS, Email and Voice:
+
+1. **Set-up steps**: each step the channel needs, numbered, with its state. A failing
+   step says why. For WhatsApp, RCS and Email it shows the provider's own error text.
+   **Retry** redoes a step where OMNI can.
+2. **How it sends**: what the channel sends on now, and whether the customer may connect
+   its own.
+3. **Connection**: the gateway or provider, and for SMS the message types, the SMPP
+   login and the FireFlo account.
+4. **Reason and limit**: why the channel is on or off for this account, and any limit.
+
+A channel that is off shows its switch instead of its steps.
+
+**SMS steps** (staff only):
+
+| Step | What it checks |
+| :--- | :--- |
+| **Gateway** | The gateway answers. |
+| **Gateway account** | The customer has its account at the gateway. |
+| **SMS types** | At least one message type is on. The tick boxes are in the step. |
+| **Prices** | Its prices are applied at the gateway. When they wait, **Apply prices** applies them at once, for this customer alone, without the review on the Pricing page. It needs change rights on Prices. |
+| **Balance** or **Units** | It has money at the gateway, or, below a reseller, units. |
+| **SMPP login** | Its SMPP login, if it has one. |
+
+**Retry** works on Gateway, Gateway account and Prices.
+
+**Voice steps** (staff only): **Voice connection** (the provider answers), **Caller
+number** and **Call rates**.
+
+The customer sees its own WhatsApp, RCS and Email steps on its channel's Settings (see
+[Channels](/channels/overview#set-up-check)).
+
+**Gateway traffic.** In the SMS panel's **Connection** section, the **Gateway traffic**
+button beside the FireFlo account opens every SMS the gateway carried for this customer:
+from OMNI, from its SMPP login and from the gateway's API. Staff also see which vendor
+carried each message. See [Gateway traffic](/channels/sms#gateway-traffic). It needs
+FireFlo gateway 0.18.0.
+
+#### Map to another gateway account
+
+Staff at the **Owner** level (the Team area **Advanced gateway tools**) can move a
+customer's SMS to another account at the gateway: for example, an SMPP account the
+customer had before OMNI. It needs FireFlo gateway 0.18.0.
+
+In the SMS panel, under **Connection**, open **Advanced** at the foot of the FireFlo
+account card. It says which gateway account the customer is on now and whether staff
+ever changed it.
+
+<Steps>
+  <Step title="Check the other account">
+    Select **Map to another account** and type the **Gateway account ID**, as written in
+    the gateway's control panel. **Check** reads that account at the gateway and changes
+    nothing.
+  </Step>
+  <Step title="Compare both accounts">
+    The panel shows the two side by side: who made each, the balance, currency, SMS
+    types on, SMPP logins and tags. Under them it says what the customer's SMS Pocket
+    will show, that the customer's prices will be applied on the new account, and how
+    many receipts are still to come through the old one.
+  </Step>
+  <Step title="Choose what happens to the old account">
+    **Leave it as it is** (recommended: it can be mapped back), or **Switch its SMPP
+    logins off**. Its balance stays where it is either way.
+  </Step>
+  <Step title="Say why and confirm">
+    Write why. The reason is kept in the activity log. Type the customer's name, then
+    select **Map**.
+  </Step>
+</Steps>
+
+- **One gateway account belongs to one OMNI account.** An account another customer uses
+  is refused, with that customer's name. So is an account in another currency, or one
+  that belongs to another platform on the gateway.
+- **The customer's prices are applied on the new account** as part of the mapping. If
+  the gateway can't be written, the mapping still stands, the result says so, and the
+  prices wait under **Apply prices**. Until then the new account charges by its own
+  prices, and refuses SMS if it has none.
+- **Map back** returns the customer to the account it came from. The mapping, who made
+  it and why are kept and shown.
+- An old gateway account can only be mapped back to the customer it came from, not given
+  to another customer.
+- Sending isn't paused during a mapping. A message sent in the same second may be
+  charged on either account.
 
 ### Billing
 
@@ -335,7 +437,8 @@ Its units come from its reseller; the whole tree is on the top-level reseller's
 
 ### Usage
 
-Messages sent over the last 30 days, per channel, with a chart of messages sent per day.
+Messages sent over the last 30 days, today included, per channel, with a chart of
+messages sent per day. SMS sent over SMPP or the gateway's own API count here too.
 Filter by channel, dates and **country**. **Hide** folds the figures at the top.
 
 ### Broadcasts
@@ -343,6 +446,44 @@ Filter by channel, dates and **country**. **Hide** folds the figures at the top.
 The customer's broadcasts, newest first, with their channel, status, recipients,
 delivered and failed counts. **Hide** folds the figures at the top, and the channel
 filters stay under the top bar as chips once they scroll out of view.
+
+## Moving a customer to another reseller
+
+A customer below a reseller can be moved to another reseller. Select **Move to another
+reseller** at the top of its page. It needs a Team level that may change customers.
+
+<Steps>
+  <Step title="Choose the reseller">
+    Search and pick the reseller it moves to. Resellers it can't move to say why.
+  </Step>
+  <Step title="Read what will happen">
+    The panel reads the real figures first: the units that go back, what is switched off
+    or taken away, scheduled broadcasts that will be refused until the new reseller
+    gives units, who pays the plan from the next renewal, the add-ons the old reseller
+    paid for, and what stays.
+  </Step>
+  <Step title="Confirm with the name">
+    Type the customer's name, then select **Move to** and the reseller's name.
+  </Step>
+</Steps>
+
+What a move does:
+
+- **Units** the customer holds go back to the reseller it leaves. It starts with none
+  under the new one, which gives it units.
+- **Its SMPP logins** under the old reseller are switched off.
+- **Shared WhatsApp numbers, RCS bots and email identities** it had from the old reseller
+  are dropped, and so are the old reseller's
+  [template assignments](/operators/channel-connections#templates-on-a-shared-number).
+  Staff's assignments stay.
+- **Add-ons** the old reseller paid for run until their paid date. The old reseller gets
+  nothing back.
+- **Its people, contacts, messages, reports, templates and its own connections stay.**
+- A move inside one first-level reseller's tree keeps the SMS logins and units accounts.
+
+A direct customer, a first-level reseller, and a reseller that still has customers of
+its own can't be moved this way. A sub-reseller sees the customer's traffic from the
+move on, not before it; a first-level reseller keeps the rows it paid for.
 
 ## Suspending an account
 
@@ -356,6 +497,10 @@ suspended…"); its broadcasts wait instead of failing.
 
 An account that signed up and is still **awaiting approval** is refused on SMS, WhatsApp
 and RCS alike (`awaiting_approval`).
+
+With [Business verification](/verification/overview), a service whose level the business
+hasn't verified is refused too (`verification_needed`). OMNI checks in that order:
+suspended, then awaiting approval, then verification.
 
 <Warning>
   Suspending is different from **Payment due**. A customer whose payment is due can

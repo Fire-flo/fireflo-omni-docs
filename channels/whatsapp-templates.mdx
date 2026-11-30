@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp templates"
-description: "How to make WhatsApp message templates and send them for Meta's approval, read a template's own page — status, quality and history — copy, edit and delete them, and use them to start conversations and send broadcasts."
+description: "How to make WhatsApp message templates and send them for Meta's approval, read a template's own page, copy, edit and delete them, use templates shared with you on a shared number, and send with them."
 ---
 
 A **template** is a message Meta has approved in advance. It is the only thing you can
@@ -129,11 +129,33 @@ again.
 
 <Note>
   On a number FireFlo hosts for you, you see and use only the templates your account
-  submitted, and only those can be changed or deleted from your account. On a shared
-  number you also see the **Common** templates made for everyone: they can be sent, not
-  edited or deleted. A template name another account already uses can't be requested
-  again.
+  submitted, and only those can be changed or deleted from your account. A template name
+  another account already uses can't be requested again.
 </Note>
+
+## Templates on a shared number
+
+On a [shared number](/channels/whatsapp#how-you-connect), your **Templates** list shows
+the templates you made, marked **Yours**, and the ones **Shared with you**. A template
+is shared with you when FireFlo assigns it to your account, or to your reseller, or to
+everyone on the number, or when your reseller assigns it to you. A shared template can
+be sent, not changed or deleted. Its page says **Shared with you, read-only**.
+
+A note above the list says whom to ask for another template: your reseller, or your
+provider.
+
+The rule holds everywhere a template is used: Send, broadcasts, the Inbox, AI agents,
+follow-ups and the [OMNI API](/developers/overview). A template that isn't yours and
+isn't shared with you is refused with **That template isn't shared with this account.**
+The words are the same whether or not such a template exists. A planned broadcast
+whose template is no longer shared with you fails when it is due, and sends nothing.
+
+An assignment covers every language of a template. It ends when your account leaves
+the number, or moves to another reseller (that reseller's assignments end; FireFlo's
+stay), and when the template is deleted through OMNI.
+
+A template you make on a shared number stays yours alone. If you are a reseller, see
+[Resellers](/using/resellers#templates-on-your-shared-numbers) for assigning templates to your customers.
 
 ## Send with a template
 

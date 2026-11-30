@@ -63,8 +63,9 @@ connection have nothing to send through on that channel.
 ## Set up SMS, WhatsApp or Voice
 
 <Steps>
-  <Step title="Open the channel">
-    Open the channel's tab, on its **Set-up** view.
+  <Step title="Open the connection">
+    Open the channel's tab, on its **Set-up** view. The connections list is full width.
+    Select a connection, or add one, and it opens in a panel from the right.
   </Step>
   <Step title="Fill in the connection">
     <Tabs>
@@ -107,17 +108,31 @@ connection have nothing to send through on that channel.
     Tick **Send through FireFlo's gateway**. It won't save while a required field is
     empty, and the message names the missing fields.
   </Step>
-  <Step title="Save and test">
-    Select **Save and test**. SMS logs in to the gateway and shows its balance. WhatsApp
-    looks up the shared number, so it needs that number's Phone number ID to test.
+  <Step title="Save, then test">
+    Select **Save**, then open the **Test** tab and select **Check connection**. SMS
+    signs in to the gateway and shows its balance. WhatsApp looks up the shared number,
+    so it needs that number's Phone number ID to test. An unsaved change isn't tested.
     The result is kept, so the list shows whether the connection works.
   </Step>
 </Steps>
 
-A connection opens in a panel beside the list, in tabs: **Connection**, **Message
-types**, **Customers** and, on a gateway with account tags, **Tags** for an SMS gateway;
-**Connection**, **Shared numbers** and **Webhooks check** for WhatsApp. Save, Save and
-test and Cancel sit at the foot of the panel.
+Every channel, SMS, WhatsApp, RCS, Email and Voice, has the same layout: the
+connections list across the full width, with count buttons for each state (for example
+**Connected**, **Not working** and **Not tested**), and a connection open in a panel
+from the right. **Save** and **Cancel** stay at the foot of the panel. Until a new
+connection is saved, its other tabs are greyed. The panel's tabs:
+
+| Channel | Tabs |
+| :--- | :--- |
+| **SMS** | Connection, Message types and Customers (on FireFlo's gateway), Tags (on a gateway with account tags), Test |
+| **WhatsApp** | Connection, Shared numbers, Webhooks check, Test |
+| **RCS** | Connection, the provider's bots or assistants, Callbacks check, Test |
+| **Email** | Health, Login, Who uses it, Test |
+| **Voice** | Connection, Test |
+
+**The Test tab** checks the connection with what is saved and says what it found. Its
+**Send a test** part links to Send for SMS and WhatsApp; Email sends a test email from
+there. **Last tests** lists the checks made in this session.
 
 **SMS message types and their consent check.** On an SMS gateway's **Message types**
 tab, each type has a **Consent check**: **Transactional** or **Marketing**. An SMS sent
@@ -168,11 +183,41 @@ number) and **Unsubscribes** (search, filters, Export and Remove).
   person on the number's unsubscribe list: later messages to them from that number are
   refused and not charged. "Report" also tells staff and the customer's reseller. A
   person gets one STOP or START confirmation per shared number.
-- **Templates.** A customer on a shared number sees the templates it requested and the
-  **Common** templates made for everyone.
+- **Templates.** A customer on a shared number sees the templates it made and the ones
+  assigned to it. See [Templates on a shared number](#templates-on-a-shared-number).
 
 A reseller's own WhatsApp number is billed to the reseller by Meta. OMNI takes no money
 for it, so an empty reseller wallet doesn't pause those sends.
+
+### Templates on a shared number
+
+A shared number's **Templates** tab lists each approved template on the number that no
+customer made. A customer sees one of them only when it is assigned. Nothing is assigned
+for you: before OMNI 1.23.0 every customer saw them all.
+
+Select **Assign** (or **Change**) on a row. In **Who can use** it:
+
+- **Everyone on this number**: every customer on the number, now and later.
+- **Resellers**: all of a reseller's customers on this number get it too.
+- **Customers**: tick each one. Search finds a customer on this number.
+
+Save. An assignment covers every language of the template. Filter the list by
+**Everyone**, **Assigned** or **Nobody**.
+
+A row marked **Used in the last 30 days, now unassigned**, and a banner counting them,
+show templates that were sent on the number but that nobody who used them can use now.
+Assign those first.
+
+- A reseller assigns templates on its shared numbers to its own direct customers. What
+  you gave the reseller reaches all its customers, and it can't narrow that.
+- A template a customer made is that customer's alone and isn't listed here.
+- Assignments end when a customer leaves the number, when it moves to another reseller
+  (the old reseller's; yours stay) and when the template is deleted through OMNI. A
+  template deleted at Meta keeps its assignments in OMNI; they do nothing unless a
+  template of that name is made again.
+- A customer asking for a template it can't use is refused with "That template isn't
+  shared with this account.", on every path, the API included. A planned broadcast with
+  such a template fails when it is due and sends nothing.
 
 ## Webhooks check and webhooks received
 
@@ -285,11 +330,69 @@ See [RCS](/channels/rcs) for how customers see bots.
   under **Who may use it** (each found by typing).
 - **Suppression**: addresses and whole domains that are never sent to, for the platform
   and for each account. Bounces, spam reports and unsubscribes are added by themselves.
-- **Events** and **Health**: what happened to the emails sent, and bounce and spam
-  rates per identity. Above the limits, a warning comes first, then marketing email is
-  paused by itself.
+- **Inbound**: how incoming email enters OMNI. See [Email inbound](#email-inbound).
+- **Events received** and **Health**: what happened to the emails sent, and bounce and
+  spam rates per identity. Above the limits, a warning comes first, then marketing email
+  is paused by itself.
 
 **Set up Email for this customer** lets staff set up Email for one customer.
+
+### Email inbound
+
+**Platform → Channels → Email → Inbound** lists every **inbound source**: each way
+incoming email enters OMNI. It is for staff only. Each row shows how mail comes in, the
+address or domain it receives for, which customer uses it, the last email and its state
+(for example **Working**, **Waiting for DNS** or **Sign-in failed**).
+
+There are three ways:
+
+| Way | How mail arrives |
+| :--- | :--- |
+| **MX** | The domain's mail is delivered to OMNI. You add an MX record at the domain. |
+| **Mailbox read** | OMNI signs in to a mailbox and reads it every minute. It reads only new mail, leaves it there and deletes nothing. |
+| **Pipe** | A mail server hands each email to OMNI, through a line you put on that server. |
+
+<Steps>
+  <Step title="Choose the way">
+    Select **Add an inbound source**, then **MX**, **Mailbox read** or **Pipe**.
+  </Step>
+  <Step title="Say what it receives for">
+    Give the domain or address, and whether it is for **One customer** (choose it) or
+    **Shared**.
+  </Step>
+  <Step title="Do that way's part">
+    - **MX**: add the MX record shown at the domain's DNS.
+    - **Mailbox read**: give the address and the password (or an app password). The IMAP
+      server, port, security, user name and folder are filled in from the address; change
+      them if they're wrong.
+    - **Pipe**: put the line shown on the mail server. The pipe's secret lives in a file
+      on the mail server that only the mail user can read. It is never on the alias
+      line, and the panel shows it once, when it is made.
+  </Step>
+  <Step title="Test">
+    **Send a test email** follows one email through four steps: **Sent**, **Arrived at the
+    source**, **Matched to the customer** and **Filed**. A test email never appears in
+    the customer's Inbox, wakes no agent or workflow and isn't counted in reports.
+  </Step>
+</Steps>
+
+A source's page says what to **do next**, for example the MX record still to add, with
+its button (**Copy**, **Retry**, **Show the line**, **New secret**).
+
+**Shared sources and virtual mailboxes.** A shared source carries many addresses. Each is
+a **virtual mailbox** that belongs to one customer, and OMNI files its mail in that
+customer's Inbox. **Add a virtual mailbox** asks for the customer, the address and what
+it is **Used for**:
+
+- **Replies to a sender**: it becomes a sender's reply-to address.
+- **New conversations in the Inbox**: a general address the customer gives out.
+
+Mail to an address nobody owns is kept for seven days (at most 200) and listed under
+**Mail to an address nobody owns**.
+
+Reply mailboxes customers had before OMNI 1.22.0 became inbound sources at the upgrade.
+Customers see one read-only line on their Email settings saying how their replies
+arrive. They never see a host, a password, a pipe secret or another customer's address.
 
 Email for customers is separate from [System email](/operators/domains-and-email#system-email),
 which sends the platform's own sign-in links, invitations and notices.
