@@ -201,6 +201,10 @@ uses one of your [units](/using/units) instead, and is charged to your reseller.
 - **When.** A message is charged as it is handed to its channel. If the channel refuses
   it outright, the charge is refunded. A message the channel took but the phone never
   received stays charged, as the channel charges for it.
+- **SMS is charged once per message the gateway sends**, never twice, and a message the
+  gateway refused is never charged. When the gateway can't say whether it took a
+  message, OMNI counts it as refused: the message is tried again where it safely can be,
+  and otherwise failed and its charge refunded.
 - **Your own connections aren't charged.** Messages through your own SMS gateway,
   WhatsApp account or RCS provider, and calls on your own Voice organisation, are billed
   to you by that provider directly.
@@ -225,6 +229,10 @@ it. Ask them to add a country.
 
 A message to a number anywhere else is refused before it is sent, with the country the
 number was read as, and isn't charged. A broadcast lists the rows it left out, by country.
+
+The official drama and test ranges — UK +44 7700 900000 to 900999, Australia +61 491 570
+000 to 999, and North America's 555 0100 to 0199 — are accepted wherever OMNI checks a
+number, and read as their country for prices and allowed countries.
 
 ## Batteries
 

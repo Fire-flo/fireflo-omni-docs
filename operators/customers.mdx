@@ -151,8 +151,13 @@ account, the change waits with it under **Waiting to apply**. **Adding a country
 waits there, like a price change (see [Pricing](/operators/pricing#apply-sms-prices-to-the-gateway)).
 
 <Note>
-  SMS an account sends straight to the gateway over its own SMPP login, not through OMNI,
-  is not checked against this list by OMNI. The gateway refuses it only when it is set to
+  A **reseller's customer**, at any depth, is held to its allowed countries over SMPP as
+  well: OMNI writes them onto its account at the gateway as soon as they change, and a
+  message to another country is refused when it is submitted and charges nothing. This
+  needs FireFlo gateway 0.18.1 or later.
+
+  For any other account, SMS sent straight to the gateway over its own SMPP login, not
+  through OMNI, is not checked against this list by OMNI. The gateway refuses it only when it is set to
   refuse messages no rate prices and has no default rate covering those countries. See
   [Pricing](/operators/pricing#allowed-countries-and-sms-sent-straight-to-the-gateway).
 </Note>

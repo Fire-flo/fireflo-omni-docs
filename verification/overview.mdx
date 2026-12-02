@@ -44,7 +44,16 @@ record at Level 1, and every service needs Level 1.
 - **A business that signs up with a country** must verify the level each service needs
   before that service starts. A service below its level is refused with **Verify your
   business to Level N to use SMS.** (code `verification_needed`). The others keep
-  working.
+  working. This holds everywhere the service is used:
+  - **SMPP logins** are switched off, and live connections dropped, while the business
+    isn't verified to the level SMS needs. The SMPP screen says "Switched off until
+    your business is verified to Level N." Once the level is verified, the **same**
+    system ID and password work again; no new login is made. This needs FireFlo
+    gateway 0.18.1 or later; on an older gateway SMPP logins stay on.
+  - **Voice**: an outgoing call is refused with `verification_needed`.
+  - **Broadcasts**: a broadcast that comes due while its service isn't verified fails
+    with the verification words and sends nothing. **Retry** after verification sends
+    it.
 - **Accounts made before verification was switched on** have no country and are not held
   back. Their Verification page asks for the country first. Once a country is chosen, its
   checklist applies.

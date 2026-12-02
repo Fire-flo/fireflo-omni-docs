@@ -174,6 +174,12 @@ failed and the channel can send again, **Retry** queues the failed ones. Retry n
 sends messages given up at a cancel, or messages whose outcome is unknown; when there is
 nothing to retry, it says so.
 
+With [Business verification](/verification/overview), a broadcast that comes due while
+its channel isn't verified fails with the words naming the level, and sends nothing.
+Once the level is verified, **Retry** sends it.
+
+An SMS broadcast is sent, and charged, as the SMS type you chose for it.
+
 ### Ask about this broadcast
 
 Where your account has [AI Agents](/batteries/ai-agents), **Ask about this broadcast**

@@ -238,8 +238,10 @@ type is switched on. Where trying again can help, the notice has **Set up again*
     **Allowed countries**: where they may send, on every channel. Choose **All
     countries**, or **Only these countries**. You can choose only from the countries
     your own account may send to. A message to a number anywhere else is refused before
-    it is sent, and isn't charged. SMS the customer sends straight to the gateway over
-    its own SMPP login, not through OMNI, isn't stopped by this list.
+    it is sent, and isn't charged. With FireFlo gateway 0.18.1 or later this holds over
+    the customer's own SMPP login too, at any depth below you: OMNI writes the list onto
+    the customer's account at the gateway as soon as it changes, and the gateway refuses
+    a message to another country when it is submitted, without charging it.
 
     **Speed limit · SMS**, for SMS units counted at the gateway: messages a second the
     customer may send, set separately for SMPP and for sends through OMNI and the HTTP
@@ -329,6 +331,10 @@ If FireFlo takes a bot back from you, it is taken back from your customers too.
   no amount on its Pockets, overview, plan, message or insight pages. On its SMS
   dashboard, its SMS settings and in its API it sees the units it holds of each SMS type.
 - Your unit figures follow what your customers send over SMPP within about a minute.
+- **Your Billing counts what your customers send**, and their customers, through OMNI
+  and over SMPP: "charged this month", your SMS Pocket's month and its statement
+  include it. **Usage** shows it under **Sent by your customers**. A sub-reseller's
+  money figures don't include its customers' spend.
 - **Gateway traffic**, from your SMS dashboard, lists every SMS the gateway carried for
   you and your customers, SMPP included, with a **Customer** column and filter. See
   [Gateway traffic](/channels/sms#gateway-traffic).
