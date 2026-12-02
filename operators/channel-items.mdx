@@ -1,0 +1,125 @@
+---
+title: "Move and remove channel items"
+description: "How staff move a customer's WhatsApp number or RCS bot to another customer, take it away, unlink an SMS gateway account, and move a customer onto the connection its rule gives."
+---
+
+What a customer sends with on a channel — a WhatsApp number, an RCS bot, an SMS gateway
+account, an Email identity — is a **channel item**. Staff can move an item to another
+customer, or take it away, from the customer's page.
+
+**Where:** **Platform → Customers**, open the customer, then **Set up** on a channel's
+row under **Modules**. The [set-up panel](/operators/customers#channel-set-up) has a card
+listing the customer's items on that channel: **WhatsApp numbers**, **RCS bots**,
+**Gateway account** or **Email identities**.
+
+**Who may:** the buttons need the Team area **Move and remove channel items**, which only
+the Owner and Admin levels have (see [Team](/operators/team#levels)). Other levels see
+the list without buttons.
+
+## Every move and removal works the same way
+
+<Steps>
+  <Step title="Open the item">
+    Select **Move to another customer** or **Remove** (on SMS, **Unlink**) on the item's
+    row. A panel opens from the right.
+  </Step>
+  <Step title="Pick the other customer (a move only)">
+    Under **Move to**, type the other customer's name.
+  </Step>
+  <Step title="Read what happens">
+    The panel reads what the change would do, and changes nothing yet. It lists what
+    moves, what stays with the old customer, and what the new customer must do
+    afterwards. Some changes offer a choice here, as a tick box.
+  </Step>
+  <Step title="Say why and confirm">
+    Under **Why (kept in the activity log)**, write the reason. Type the customer's name
+    to confirm, then select the button at the foot of the panel.
+  </Step>
+</Steps>
+
+- **History stays where it was.** Conversations, messages, reports and charges stay with
+  the old customer.
+- **If something changed since the panel read it**, the change is refused with
+  "Something changed since you checked. Check again." The panel reads it again.
+- Each change is written to the Team [activity log](/operators/team#activity), with the
+  reason.
+
+## WhatsApp numbers
+
+| Item | Move | Remove |
+| :--- | :--- | :--- |
+| **A number hosted in your WhatsApp Business Account** | To another customer on the same connection. | Takes the number off the customer. It stays in your WhatsApp Business Account, free for another customer. |
+| **The customer's own WhatsApp Business Account** (Connect with Facebook or its own Meta app) | To another customer, with the account's number and templates. | Disconnects it: its token and number are forgotten in OMNI. The account and number stay the customer's in Meta. |
+| **A shared number** | Can't be moved: it isn't the customer's. Put another customer on it from the shared number's own setting. | Takes the customer off the shared number, when staff or a reseller put it there. |
+
+When a **hosted number moves**:
+
+- the number goes with its messages-per-second setting, its two-step PIN, and the old
+  customer's templates on that account; the new customer sends and manages those
+  templates from then on;
+- webhooks for the number reach the new customer's Inbox from then on; the old
+  customer's threads stay in its own Inbox;
+- the old customer sends from the shared number, or from nothing, as the panel says.
+
+A target customer that already has a hosted number is refused, unless you tick
+**Replace** its number. Its number is then taken off it and stays in your WhatsApp
+Business Account, free for another.
+
+A hosted number already used by another customer can't be set on a customer, on the
+customer's WhatsApp Settings or in Embedded Signup.
+
+## RCS bots
+
+| Item | Move | Remove |
+| :--- | :--- | :--- |
+| **A FireFlo bot given to the customer** | Gives the bot to the new customer, then takes it from the old one. Its routes follow. | Takes the bot away from the customer. |
+| **The customer's own provider login, or a bot set up for this customer alone** | To another customer. Replies reach the new customer's Inbox from then on. | Takes it away. |
+
+A bot the customer has because its reseller passed it on can be removed but not moved. A
+bot the customer has because **Every customer may use it** is on, or because an RCS
+[rule](/operators/channel-rules) gives it, can't be moved or removed here; change the
+bot's switch or the rule.
+
+## SMS gateway account
+
+A gateway account can't be given to another customer: the gateway keeps it marked as
+this customer's. The card says so. Instead:
+
+- **Unlink** takes the gateway account away from the customer;
+- **Map to another account** gives the customer a gateway account again (see
+  [Map to another gateway account](/operators/customers#map-to-another-gateway-account)).
+
+**When you unlink:**
+
+- the customer's SMS stops. A send is refused, and says why;
+- **Switch its SMPP logins off at the gateway**, offered when the account has SMPP
+  logins, switches them off. Unticked, they stay on and still send at the gateway;
+- the customer's SMS Pocket is closed with a line on its statement that matches the
+  gateway's figure. What the gateway account holds stays there;
+- receipts of messages still on their way arrive as before;
+- OMNI stops making a gateway account for the customer by itself.
+
+The customer's page shows the SMS line as **Unlinked** under **Needs attention**, and the
+item shows an **Unlinked** badge. The old account can be archived in the gateway's own
+control panel.
+
+**To undo an unlink**, use **Map to another account** and map the customer back onto the
+same gateway account.
+
+## Email identities
+
+A customer's own sending identities can be removed, not moved: an identity's DNS records
+belong to its domain.
+
+## Move a customer onto the connection its rule gives
+
+When a channel's [Rules](/operators/channel-rules) give a customer another connection
+than the one it is on, the card shows a line such as "Rule 3 gives Gateway B; it is still
+on Gateway A." **Move to** and the connection's name moves that customer alone, with the
+same steps: read what happens, the reason and the typed name. When it can't move — for
+example the connection is switched off, untested or in another currency — the line says
+why.
+
+To move every customer of a connection at once, use
+[Replace](/operators/channel-connections#replace-or-remove-a-connection) on the
+connection.

@@ -100,7 +100,8 @@ The tabs below hold everything else: **Overview**, **Users**, **Modules**, **Bil
 
 Figures across the top: the **Wallet** (and what is in pockets), messages **Sent** in the
 last 30 days, the **Subscription**, how many **Channels** are on, and **Users**. Under
-them, **Needs attention** lists anything that needs staff, and at the foot the latest
+them, **Needs attention** lists anything that needs staff (for example an SMS gateway
+account that was **Unlinked**), and at the foot the latest
 broadcasts and the latest activity.
 
 **Account** shows the business name, its country (or **Not chosen**), owner, time zone, who it is under, whether it is a
@@ -275,6 +276,15 @@ and the channel's name. It is the same for SMS, WhatsApp, RCS, Email and Voice:
 
 A channel that is off shows its switch instead of its steps.
 
+**What it sends with.** For SMS, WhatsApp, RCS and Email, the panel also has a card
+listing the customer's items on that channel: its **WhatsApp numbers**, **RCS bots**,
+**Gateway account** or **Email identities**. With the Team area **Move and remove channel
+items**, each row has **Move to another customer** and **Remove** (on SMS, **Map to
+another account** and **Unlink**). When the channel's [Rules](/operators/channel-rules)
+give the customer another connection than the one it is on, the card says so, with
+**Move to** and that connection's name. See
+[Move and remove channel items](/operators/channel-items).
+
 **SMS steps** (staff only):
 
 | Step | What it checks |
@@ -341,6 +351,8 @@ ever changed it.
   prices, and refuses SMS if it has none.
 - **Map back** returns the customer to the account it came from. The mapping, who made
   it and why are kept and shown.
+- **After an [unlink](/operators/channel-items#sms-gateway-account)**, mapping the
+  customer back onto the same gateway account undoes it.
 - An old gateway account can only be mapped back to the customer it came from, not given
   to another customer.
 - Sending isn't paused during a mapping. A message sent in the same second may be

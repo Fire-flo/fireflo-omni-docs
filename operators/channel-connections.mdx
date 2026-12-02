@@ -1,6 +1,6 @@
 ---
 title: "Channel connections"
-description: "How to set up the shared connection customers send through when they don't bring their own, follow every customer's traffic on a channel, host and share WhatsApp numbers, run RCS providers and bots, offer Email, and switch a channel off for everyone."
+description: "How to set up the shared connection customers send through when they don't bring their own, follow every customer's traffic on a channel, replace or remove a connection, host and share WhatsApp numbers, run RCS providers and bots, offer Email, and switch a channel off for everyone."
 ---
 
 Every channel can connect a customer in one of two ways: through **your shared
@@ -59,6 +59,14 @@ one they're on in their channel settings. See [Channels](/channels/overview#shar
 
 If a channel's shared connection is off or incomplete, customers without their own
 connection have nothing to send through on that channel.
+
+**Several connections on one channel.** When a channel has more than one connection,
+its [Rules](/operators/channel-rules) decide which one each customer gets: for example,
+by the customer's country, reseller or currency. A customer is put on a connection when
+the channel is set up for it, and stays there until staff move it. On SMS, WhatsApp and
+RCS the **Set-up** view has two tabs, **Connections** and **Rules**; Email has a
+**Rules** tab among its own. A connection's panel no longer has its own countries: it
+points to **Rules**.
 
 ## Set up SMS, WhatsApp or Voice
 
@@ -130,6 +138,10 @@ connection is saved, its other tabs are greyed. The panel's tabs:
 | **Email** | Health, Login, Who uses it, Test |
 | **Voice** | Connection, Test |
 
+With the Team area **Move and remove channel items**, a saved connection's panel also
+has **Replace…** and **Remove** at its foot. See
+[Replace or remove a connection](#replace-or-remove-a-connection).
+
 **The Test tab** checks the connection with what is saved and says what it found. Its
 **Send a test** part links to Send for SMS and WhatsApp; Email sends a test email from
 there. **Last tests** lists the checks made in this session.
@@ -150,6 +162,61 @@ Secrets are encrypted when stored and never shown again. To keep a stored secret
 its field empty when you save. Changing any field marks the connection **Not tested**
 until you test it again.
 
+## Replace or remove a connection
+
+On SMS, WhatsApp, RCS and Email, a saved connection's panel has **Replace…** and
+**Remove** at its foot. Both need the Team area **Move and remove channel items** (Owner
+and Admin; see [Team](/operators/team#levels)). Both ask why, kept in the activity log,
+and for the connection's name typed to confirm.
+
+### Replace
+
+**Replace…** moves the customers that can move to another connection of the same
+channel, and lists the rest with why. History stays where it is.
+
+<Steps>
+  <Step title="Choose the other connection">
+    Under **Replace with**, pick a connection. Only one that is switched on, has passed
+    its connection test and, on SMS, uses the same currency can be picked; the others
+    are greyed with why (**Switched off**, **Not tested yet**, or its currency).
+  </Step>
+  <Step title="Read who moves">
+    Under **Customers**, each customer is marked **Moves** or **Stays**, with why.
+  </Step>
+  <Step title="RCS: map the bots">
+    Under **Bots**, choose for each bot on the old connection the bot on the new one
+    that takes its place. Customers must submit their RCS templates again on the new
+    bot.
+  </Step>
+  <Step title="Confirm">
+    Write why, type the connection's name, then select **Move N customers**.
+  </Step>
+</Steps>
+
+Who can move, by channel:
+
+| Channel | Moves | Stays, and is listed |
+| :--- | :--- | :--- |
+| **SMS** | Direct customers and resellers with no SMPP logins and no units held below them, with their balance. | The rest. |
+| **WhatsApp** | Customers on the default or a shared number. | Customers with a hosted number or their own WhatsApp Business Account. |
+| **RCS** | Each customer's bots, mapped to bots on the new connection. | — |
+| **Email** | Customers' identities, which are checked again on the new connection. | — |
+
+Once nobody is left on the old connection, it is switched off.
+
+### Remove
+
+**Remove** shows only on a connection that no customer uses. It lists **Who uses it**
+first; if anyone does, removal is refused with their names. Also refused:
+
+- a WhatsApp connection whose shared number still has customers;
+- an SMS gateway that ever had customers: its traffic history stays;
+- a connection that a [rule](/operators/channel-rules) names, until the rules no longer
+  name it.
+
+To move one customer's number, bot or gateway account rather than a whole connection, see
+[Move and remove channel items](/operators/channel-items).
+
 ## Hosted WhatsApp numbers
 
 Besides the shared number, you can give a customer **a number of their own, hosted in
@@ -163,6 +230,10 @@ and save to take the number away.
 
 Hosted numbers share your WhatsApp Business Account, so they share its templates. Each
 hosted customer sees only the templates they submitted.
+
+A hosted number already used by another customer is refused. To give a hosted number to
+another customer, with its templates, use **Move to another customer** on the customer's
+set-up panel. See [Move and remove channel items](/operators/channel-items#whatsapp-numbers).
 
 ## Shared WhatsApp numbers
 
@@ -268,7 +339,8 @@ shared) and its health.
   and enter the login. A connection opens in a panel with three tabs: **Connection**,
   its bots, and **Callbacks check**, which shows the callback address to give the
   provider, when the last callback arrived, and a test that sends a harmless sample to
-  that address. Each connection can be tested, switched off or deleted, and can have a
+  that address. Each connection can be tested, switched off or
+  [removed](#remove) when no customer uses it, and can have a
   **Messages per second** limit, shared by everything that sends through it (Jio 10 by
   default; SmartPing no limit).
 - **Jio Business Messaging**: one connection is one Assistant. Enter its **Assistant
@@ -284,6 +356,7 @@ shared) and its health.
   one keep it when the switch goes off). Resellers can pass on bots you gave them to
   their own customers; taking a bot back from a reseller takes it back from its
   customers. Deleting a bot removes the routes through it.
+- **Rules**: which customers get which bots. See [Rules](/operators/channel-rules).
 - **Default routes**: for each country, the bot that sends there. A default route is used
   by every account that has no route of its own for that country, through bots it is
   allowed to use.
@@ -325,6 +398,7 @@ See [RCS](/channels/rcs) for how customers see bots.
 
 - **Connections**: Amazon SES or any SMTP server, as your own service that customers can
   send through. A customer may bring its own where you allow it.
+- **Rules**: which connection each customer gets. See [Rules](/operators/channel-rules).
 - **Identities**: sending domains or single addresses, with the DNS records to add and
   their state. A platform identity can be offered to everyone, or to chosen customers
   under **Who may use it** (each found by typing).

@@ -513,6 +513,8 @@
                   "operators/price-history-and-import",
                   "operators/countries",
                   "operators/channel-connections",
+                  "operators/channel-rules",
+                  "operators/channel-items",
                   "operators/modules",
                   "operators/queues",
                   "operators/diagnostics",

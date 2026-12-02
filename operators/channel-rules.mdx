@@ -1,0 +1,132 @@
+---
+title: "Rules"
+description: "How a channel's Rules decide which connection, or which RCS bots, each customer gets, how to test a customer against them, and what happens to existing customers when you save."
+---
+
+When a channel has more than one connection, **Rules** decide which one each customer
+gets: for example, customers in one country on one SMS gateway and everyone else on
+another. There is one ordered list of rules per channel.
+
+**Where:** **Platform → Channels**, on the channel's **Set-up** view. SMS, WhatsApp and
+RCS have two tabs there, **Connections** and **Rules**. Email has a **Rules** tab among
+its own tabs. Voice has one connection and no rules.
+
+**Who may:** every staff login that may see Channels can read the rules and test a
+customer. Changing them needs the Team area **Move and remove channel items**, which the
+Owner and Admin levels have (see [Team](/operators/team#levels)). Other levels see "Your
+Team level can see these rules, not change them."
+
+## How rules work
+
+- **Rules are tried top to bottom. The first rule that matches wins.**
+- **Every condition in a rule must match.** A rule can have any of these conditions:
+
+  | Condition | Matches |
+  | :--- | :--- |
+  | **Country** | The customer's business country. Several countries can be chosen. |
+  | **Reseller** | The reseller and every account in its tree. |
+  | **Customer** | These accounts only. |
+  | **Currency** | The customer's billing currency, three letters such as `INR`. |
+  | **Account type** | **Direct customer**, **Reseller** or **Reseller's customer**. |
+
+- **Each rule gives a connection.** On RCS a rule gives **bots** instead: one or more,
+  the first being the default sender.
+- **Everything else** is always the last row. It gives the connection (or bots) for a
+  customer no rule matched. With no connection named there, such a customer gets the
+  first connection that serves it.
+- **On SMS, a reseller's customer always follows its reseller**, whatever the rules
+  say. SMS rules are for direct customers and resellers; the screen says so.
+
+**Rules place a customer once.** A customer is put on a connection when the channel is
+set up for it, and stays there. Changing the rules later doesn't move anyone unless you
+choose to when you save (see [Save](#save)).
+
+The rule a customer matches gives a connection it can use only when that connection is
+switched on and in the customer's currency. Otherwise the customer gets the first
+connection that serves it.
+
+## Add and order rules
+
+<Steps>
+  <Step title="Add a rule">
+    Select **Add rule**. A panel opens from the right.
+  </Step>
+  <Step title="Set its conditions">
+    Fill in **Country**, **Reseller**, **Customer**, **Currency** and **Account type** as
+    needed. Leave a condition empty to match anything. A rule needs at least one
+    condition: a rule with none is "Everything else".
+  </Step>
+  <Step title="Choose what it gives">
+    Choose the connection under **Use connection**. On RCS, choose the connection and
+    then its bots; mark one as the default sender.
+  </Step>
+  <Step title="Add a note">
+    **Note** is for staff: why this rule is here. Select **Keep**.
+  </Step>
+</Steps>
+
+Each rule shows its conditions as tags, such as "Country: India or Nepal" or "Reseller:
+… and its tree", and what it gives. Drag a rule, or use its up and down arrows, to change
+its place. **Edit** on **Everything else** sets what it gives.
+
+Nothing is saved until you select **Save**. **Undo changes** puts back the saved rules;
+**Not saved** shows while there are changes.
+
+## Test a customer
+
+**Test a customer**, under the rules, shows which rule a customer matches and why the
+rules above it did not. Type the customer's name. The answer reads, for example, "Uses
+Rule 2 →" and the connection's name, with each rule above it and why it didn't match.
+
+The test reads the **saved** rules: save first to test your changes. For a reseller's
+customer on SMS, it says the customer follows its reseller, and shows how the reseller
+matches the rules.
+
+## Save
+
+**Save** first checks which existing customers the new rules would put on another
+connection.
+
+- If nobody's result changes, the rules are saved at once. Only new customers follow
+  them.
+- Otherwise a panel lists each customer, from where to where, and whether it **Moves**
+  or **Stays**, with why. Then choose:
+  - **Save and move N customers**: save the rules and move the customers that can move;
+  - **Save for new customers only**: save the rules and leave every existing customer
+    where it is.
+
+A customer stays where it is when it can't move: for example when the connection its
+rule gives is switched off, hasn't passed its connection test, or is in another
+currency. The same limits apply as for [replacing a connection](/operators/channel-connections#replace-or-remove-a-connection).
+
+On **RCS**, the panel lists who gains or loses a bot and what a loss stops. Choose
+**Save rules**.
+
+If the rules or the customers changed while the panel was open, saving is refused. Check
+again and save.
+
+Each save is written to the Team [activity log](/operators/team#activity), with what
+changed and how many customers moved.
+
+### A customer its rule would move
+
+A customer whose rule gives another connection than the one it is on shows a line on its
+channel's [set-up panel](/operators/customers#channel-set-up), such as "Rule 3 gives
+Gateway B; it is still on Gateway A." With the Team area **Move and remove channel
+items**, **Move to** and the connection's name moves that customer alone, with the same
+check, reason and typed name as any [move](/operators/channel-items). When it can't
+move, the line says why.
+
+## After the upgrade to OMNI 1.26.0
+
+Before Rules, each SMS and WhatsApp connection had its own **Countries served** and
+currency. The upgrade carried them into Rules, in the same order, so every customer is
+placed exactly as before. A connection's panel no longer edits its countries; it points
+to **Rules**, and says which countries it served before.
+
+<Note>
+  A connection that a rule names can't be removed until those rules no longer name it.
+</Note>
+
+See also [Channel connections](/operators/channel-connections) and
+[Move and remove channel items](/operators/channel-items).
