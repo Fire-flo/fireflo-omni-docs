@@ -332,6 +332,89 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.26.1 from 1.24.x
+
+Release **1.26.1** goes straight on from 1.24.0 or 1.24.1. It carries what 1.24.1 and
+1.26.0 brought (1.25.0 was never published on its own; its sign-in pages ship in
+1.26.0). Every module that changed needs OMNI 1.26.0 or later, and SMS needs 1.26.1.
+
+**Gateway.** 1.26.1 works with FireFlo gateway **0.18.1** and **0.18.2**. Use **0.18.2**:
+it never sends a message it refused, and never sends one client reference twice. Two
+parts from 1.24.1 need 0.18.1 or later: switching SMPP logins back on after Business
+verification, and holding a reseller's customers to their allowed countries over SMPP.
+On an older gateway both keep working the 1.24.0 way: SMPP logins aren't switched off
+for verification, and SMPP isn't held to a reseller's customer's countries. OMNI checks
+what the gateway can do, and only switches SMPP logins off where it can switch them back
+on. Upgrade OMNI and the gateway in either order.
+
+**Database.** The upgrade only adds or loosens. Nothing is rewritten.
+
+| Release | Changed |
+| :--- | :--- |
+| 1.24.1, core | One column on `billing_usagecharge`, `payer_id`: the account that paid a charge (the top reseller for a customer below a reseller; empty when the account paid for itself). One index over the rows that have a payer. Old rows stay as they are and count for the customer's current top reseller. On a large usage table the index build reads the table once during the upgrade. |
+| 1.24.1, SMS | One column, `smpp_held`, on `sms_fireflolink`, and one more state, `held`, for an SMPP login. |
+| 1.25.0 | None. A sign-in page design is stored as before; its layout takes five names. |
+| 1.26.0, core | Table `channels_connectionrule`: one row per rule (channel, position, conditions, the connection it gives or, for RCS, the bots, whether it is the "Everything else" row, who made it and when). |
+| 1.26.0, SMS | One more state, `unlinked`, for a customer's gateway link (no column changes). On `sms_gatewayrecord`, the connection may now be empty: a gateway's traffic history stays when the gateway is removed. |
+| 1.26.1 | None. |
+
+**Rules adoption.** After the database changes, the installer runs the Rules adoption
+step once. It copies each SMS and WhatsApp connection's **Countries served** and currency
+into that channel's [Rules](/operators/channel-rules), in the same order, so every
+customer is placed exactly as before. A channel that already has rules is left alone, so
+the step is safe to run again. If it fails, the installer warns, and customers are put on
+connections the old way until it runs; run it by hand with:
+
+```bash
+sudo fireflo-omni manage channel_rules_adopt
+```
+
+A connection's old countries stay stored, unused, and its panel shows them under the
+link to Rules.
+
+**Services and settings.** None added. Nothing else has to be done by hand.
+
+Read before upgrading — what customers, staff and API clients notice:
+
+- **New passwords must be Strong.** Wherever a password is set — sign-up, the first
+  password after an invitation, a reset, Sign-in security — the button works only once
+  the password is rated Strong and its second copy matches. Before, 8 characters that
+  were not all numbers were enough. Existing passwords keep working. See
+  [Passwords](/using/finding-your-way#passwords).
+- **Sign-up is one form on one page**, and has no Country field unless Business
+  verification is enabled. Scripts or tests that click through the old sign-up or
+  password screens need updating.
+- **Resellers' sign-in pages** get [five layouts](/using/sign-in-pages#start-from-a-layout).
+  Designs made before keep working: Side by side opens as Product preview, Split screen
+  as Form and phone.
+- **Business verification holds every service it gates**: SMPP logins (with gateway
+  0.18.1), Voice calls, and broadcasts that come due. See
+  [When services start](/verification/overview#when-services-start).
+- **A reseller's Billing counts its customers' sends**, through OMNI and over SMPP, in
+  "charged this month" and its SMS Pocket. Top resellers' figures grow by what their
+  customers send.
+- **Rules replace each connection's Countries served.** The connection panel no longer
+  edits countries; it points to the channel's **Rules**.
+- **Team** gets a new area, **Move and remove channel items**, for the Owner and Admin
+  levels only. It covers moving and removing customers' numbers, bots and gateway
+  accounts, **Replace…** and **Remove** on a connection, and changing Rules. See
+  [Team](/operators/team#levels).
+- **Removing a connection is refused while customers use it.** Before 1.26.0, removing
+  an RCS connection deleted its bots and routes. See
+  [Replace or remove a connection](/operators/channel-connections#replace-or-remove-a-connection).
+- **SMS charging.** Every message the gateway sends is charged exactly once, including a
+  second gateway message for one OMNI message. Charges made before the upgrade are
+  recognised and never charged again. A send cut off partway (a worker timeout, a
+  client that went away) is settled from the gateway's own record instead of being sent
+  again blindly. A gateway answer of "outcome unknown" counts as a refusal: no record and
+  no charge are kept for it. Retries queued the old way before the upgrade still end at
+  their receipt.
+- **SMS broadcasts take the chosen SMS type.** Before, they ignored it and could ask for
+  the wrong units.
+- **Test numbers.** The official drama and test ranges (UK +44 7700 900xxx, Australia
+  +61 491 570xxx, North America 555 0100 to 0199) are accepted wherever OMNI checks a
+  number.
+
 ### Upgrading to 1.24.0 from 1.21.x
 
 Release **1.24.0** goes straight on from any 1.21.x. It carries what 1.22.0 and 1.23.0
