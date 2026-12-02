@@ -9,16 +9,26 @@ the same account can see different menus, and that is expected.
 ## Signing in and signing up
 
 The sign-in and sign-up pages share one layout: your provider's icon and name on one
-side, the form on the other. When sign-up is open, **Sign in** and **Create account**
-are tabs of the same page.
+side, the form on the other, at the top of the page. When sign-up is open, **Sign in**
+and **Create account** are tabs of the same page. The brand side shows a headline, one
+line, and three rows: **Every channel**, **Shared inbox**, and **Balances and reports**.
 
 - **Sign in** asks for your **Work email** and **Password**, with **Forgot?** beside the
   password.
-- **Create account** asks for the **Business name**, your name, your work email and a
-  password, and the product you start on. Where your provider uses
-  [Business verification](/verification/overview), it also asks for your **Country**: it
-  decides what you'll need to verify your business. You then get one email to confirm
-  your address. Its link works for 3 days.
+- **Create account** is one form, on one page:
+  - **Plan**: a tile for each plan open for sign-up, with its price. Where the page
+    has a plans section below, **Compare plans** goes to it, and a plan picked there
+    opens the form with that plan chosen.
+  - **Your business**: the **Business name**. Where your provider uses
+    [Business verification](/verification/overview), also your **Country**: it decides
+    what you'll need to verify your business. Without Business verification there is
+    no Country field.
+  - **You**: **Your name** and **Work email**.
+  - **Password**: the password, typed twice (see [Passwords](#passwords)).
+
+  The button says **Start N-day trial on** and the plan's name, or **Create account**
+  for a plan with no trial. You then get one email to confirm your address. Its link
+  works for 3 days.
 - Two-factor sign-in, entering its code, and confirming your email use the same layout.
 
 A reseller's own designed sign-in pages keep their design (see
@@ -108,15 +118,22 @@ new one. Your other devices are signed out; the one you are using stays signed i
 Someone who signs in by link and has no password yet is offered **Set a password**
 there instead, with no current password to enter.
 
-**Choosing a password** works the same wherever you set one — signing up, a link from an
-email, or Sign-in security:
+**Choosing a password** works the same wherever you set one — signing up, the first
+password after an invitation, a link from an email, or Sign-in security. The password
+and its second copy are on show together:
 
-- As you type, a bar under the field says how strong the password is (**Too short**,
-  **Weak**, **Fair**, **Good**, **Strong**). It is advice; OMNI still refuses a password
-  that is too short, all numbers, or too common, and says why.
-- The eye in the field shows or hides what you typed.
-- Choose **Confirm password** to bring a second field, type the password once more, then
-  choose **Proceed**. If the two don't match, you are asked to start again.
+- **The first field** says what a strong password takes: 14 or more characters, mixing
+  at least three of capitals, small letters, numbers and symbols. As you type, a bar
+  under it says how strong the password is (**Too short**, **Weak**, **Fair**, **Good**,
+  **Strong**). Once it is strong, **✓ Strong** appears inside the field.
+- **The second field** (**Confirm password**) shows **✓ Matches** inside once both are
+  the same. A copy that differs turns red, with "Doesn't match the password above."
+- The button works only once the password is **Strong** and the second copy matches.
+  OMNI can still refuse a password, for example one that is too common, and says why.
+- The eye in each field shows or hides what you typed.
+
+A password you set before OMNI 1.26.0 keeps working, even if it wouldn't count as
+Strong now.
 
 **Light or dark before you sign in.** The three small icons under the sign-in and sign-up
 pages choose Light, Dark or your computer's setting, and that browser remembers it. Once
