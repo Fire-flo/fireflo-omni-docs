@@ -177,9 +177,12 @@ then nothing changes. A message of several parts counts once here.
 - **SMPP traffic that customers send straight to the gateway** doesn't pass through OMNI
   and isn't paced here.
 
-**Known limit in 1.27.0.** The average rate holds. Broadcasts on their own keep to the
-figure. When API sends or one-to-one sends share the connection with other traffic, a
-single second can go up to about 30% over the figure.
+**How exact the ceiling is.** The average rate is the figure. Any single second holds at
+most the figure plus one group: at 100 a second with the default group of 200 ms, at
+most 120. Every group waits until the group before it has had its own length, however
+late a send runs. For a tighter second, lower `SMS_PACE_SLICE_MS`, which makes the groups
+smaller. On 1.27.0, a single second could go up to about 30% over the figure when API
+sends or one-to-one sends shared the connection with other traffic; 1.27.1 fixed that.
 
 **Real speed against the figure.** With `SMS_PACE_INFLIGHT` at 1, the default, one group
 is with the gateway at a time. On a gateway that answers slowly, the real speed is then
@@ -191,29 +194,52 @@ unless set). Both are per installation, in `shared/.env`; see
 ### When a send is refused
 
 On a connection with a **Messages per second**, `POST /api/sms/send/` can be refused
-when too many sends are already queued ahead of it (`SMS_API_MAX_QUEUE_SECONDS`, 60
-unless set). A client must be ready for this answer: `429` with a `Retry-After` header,
-in seconds, and code `rate_limited`:
+when more than `SMS_API_MAX_QUEUE_SECONDS` of sends (60 unless set) are already queued
+ahead of it. The queued remainders of earlier API sends count. A client must be ready
+for this answer: `429` with a `Retry-After` header, in seconds, and code `rate_limited`.
+The body carries the same number as `retry_after`:
 
 ```http
 HTTP/1.1 429 Too Many Requests
-Retry-After: 60
+Retry-After: 2
 
 {
-  "detail": "The SMS gateway is at its speed limit and its queue is full. Try again in 60 s.",
-  "code": "rate_limited"
+  "detail": "The SMS gateway is at its speed limit and its queue is full. Try again in 2 s.",
+  "code": "rate_limited",
+  "retry_after": 2
 }
 ```
 
 - **Nothing is made or charged** for a refused request.
 - **Wait** the `Retry-After` seconds, **then send the same request again**.
+- **Only the queue ahead counts.** One large request on an open queue is taken and goes
+  at the pace.
 - A send scheduled for later is not refused here.
 - Without a **Messages per second**, this answer never comes.
+- **The Playground and an Inbox reply** get the same `429` at a full queue. Before
+  1.27.1 they got a `400`.
 
-**Known limit in 1.27.0.** On a paced connection, a `201` for a send to several numbers
-means OMNI accepted the messages. Some of them may still be queued in OMNI for a minute
-or more before the gateway gets them, although the answer's words say the gateway took
-them.
+### When part of a send is queued
+
+On a paced connection, a `201` means OMNI accepted and charged the messages. Those that
+don't fit the pace within the request wait in OMNI and go at their moments, at most
+about a minute later. The answer says how many:
+
+```json
+{
+  "status": "sent",
+  "accepted": 100,
+  "queued": 60,
+  "words": "The gateway took 40 of 100 messages; 60 are queued in OMNI and will go to the gateway at its speed limit, within about 1 s. 40 waiting for a delivery report."
+}
+```
+
+- **`queued`** is how many of this request's messages still wait in OMNI. It is 0 when
+  everything went inside the request, and `words` are then as before.
+- **A queued send can't be cancelled.** It goes at its moment.
+- **In the panel**, such a send reads "sent" while its queued part still waits.
+- On 1.27.0 the answer had no `queued`, and its words said the gateway took messages
+  that were still waiting.
 
 ## Receipts that arrive early
 

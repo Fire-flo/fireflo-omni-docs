@@ -332,6 +332,45 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.27.1 from 1.27.0
+
+Release **1.27.1** goes on from 1.27.0 with `sudo ./upgrade.sh`. On an older release,
+what the sections below say for each release in between also applies. Two modules
+changed: **SMS** and **Business verification**. Each needs OMNI 1.27.1 or later. Every
+other module is as in 1.27.0.
+
+**Gateway.** 1.27.1 works with FireFlo gateway **0.18.2** and later. Use **0.18.4**.
+
+**Database.** No change.
+
+**Worker services.** The three worker services are rewritten and restarted by the
+upgrade. They no longer set `WORKER_STALL_SECONDS` themselves.
+
+**Settings.** No new keys. Two changed in what they cover.
+
+| Key | Scope | Default | What it limits |
+| :--- | :--- | :--- | :--- |
+| `WORKER_STALL_SECONDS` | Per installation, in `shared/.env` | 300 | How long a worker may leave waiting tasks unstarted, with a free slot, before it is restarted. The lowest value taken is 30. A drop-in made on 1.27.0 that sets it still wins, for that one worker; remove it to follow `shared/.env`. |
+| `SMS_API_MAX_QUEUE_SECONDS` | Per installation, in `shared/.env` | 60 | The longest queue of sends a new SMS send may wait behind on a paced connection before it is refused with `429`. The queued remainders of earlier API sends now count. |
+
+Restart the services after changing `shared/.env` (`sudo fireflo-omni restart`).
+
+Read before upgrading — what customers, staff and API clients notice:
+
+- **"Messages per second" holds for every kind of send.** Any single second holds at most
+  the figure plus one group of messages: at most 120 at a figure of 100. On 1.27.0 a
+  second could reach about 130. See [SMS pace](/operators/channel-connections#sms-pace).
+- **The `429` answer comes when the queue is full**, and its body now also carries
+  `retry_after`. On 1.27.0 a request over the queue limit was accepted and waited. The
+  Playground and an Inbox reply get `429` too, where they got `400`. See
+  [When a send is refused](/operators/channel-connections#when-a-send-is-refused).
+- **The `201` of `POST /api/sms/send/` has a new field, `queued`**: how many of the
+  request's messages still wait in OMNI. Its `words` say so when something is queued.
+  Nothing else in the answer changed. See
+  [When part of a send is queued](/operators/channel-connections#when-part-of-a-send-is-queued).
+- **Business verification**: a reviewer who acts on a level the customer has started
+  again is told "The customer started this level again."
+
 ### Upgrading to 1.27.0 from 1.26.1
 
 Release **1.27.0** goes on from 1.26.1 with `sudo ./upgrade.sh`. On an older release,
@@ -370,7 +409,7 @@ table says otherwise.
 | Key | Scope | Default | What it limits |
 | :--- | :--- | :--- | :--- |
 | `DB_TASK_STATEMENT_TIMEOUT_MS` | Per installation | 20000 | How long one database statement may run inside the four housekeeping tasks: receipts, starting due broadcasts, recovery and gateway sync. A longer one is cut, and the task's next run tries again. No other query is limited. |
-| `WORKER_STALL_SECONDS` | Per worker service | 300 | How long a worker may leave waiting tasks unstarted, with a free slot, before it is restarted. Each worker service sets it itself, so a line in `shared/.env` doesn't change it: see below. |
+| `WORKER_STALL_SECONDS` | Per worker service | 300 | How long a worker may leave waiting tasks unstarted, with a free slot, before it is restarted. On 1.27.0 each worker service sets it itself, so a line in `shared/.env` doesn't change it: see below. From 1.27.1 it is read from `shared/.env`. |
 | `WORKER_WATCHDOG` | Per installation | on | `False` switches the health checks off. The workers then run as before 1.27.0 and are not restarted when they stop working. |
 | `SMS_RECEIPT_HOLD_SECONDS` | Per installation | 1800 | How long a receipt with no matching message is tried again before it is parked. See [Receipts that arrive early](/operators/channel-connections#receipts-that-arrive-early). |
 | `SMS_RECEIPT_PARK_MAX` | Per installation | 200000 | How many parked receipts are kept. The oldest go first. |
@@ -378,8 +417,8 @@ table says otherwise.
 | `SMS_PACE_SLICE_MS` | Per installation | 200 | How long one group is, as a slice of a second of the connection's **Messages per second**: at 100 a second, a group is 20 messages. |
 | `SMS_API_MAX_QUEUE_SECONDS` | Per installation | 60 | The longest queue of sends a new SMS send may wait behind on a paced connection before it is refused (`429` on `POST /api/sms/send/`). |
 
-To change `WORKER_STALL_SECONDS` for one worker, give its service a drop-in, which the
-next upgrade keeps:
+To change `WORKER_STALL_SECONDS` on 1.27.0, give the worker's service a drop-in, which
+the next upgrade keeps. From 1.27.1, set it in `shared/.env` instead:
 
 ```bash
 sudo systemctl edit omni-celery-sends

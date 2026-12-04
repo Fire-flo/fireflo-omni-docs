@@ -62,7 +62,7 @@ about 2 minutes. Nothing has to be done by hand. The row shows **Stuck** until t
 
 | Setting | Scope | What it does | Default |
 | :--- | :--- | :--- | :--- |
-| `WORKER_STALL_SECONDS` | Per worker service | How long a worker may leave waiting tasks unstarted before it counts as stuck and is restarted. Set in the service itself, not in `shared/.env`: see [Upgrading to 1.27.0](/operators/installing#upgrading-to-1270-from-1261). | 300 |
+| `WORKER_STALL_SECONDS` | Per installation, in `shared/.env` | How long a worker may leave waiting tasks unstarted before it counts as stuck and is restarted. The lowest value taken is 30. On 1.27.0 a line in `shared/.env` had no effect: see [Upgrading to 1.27.1](/operators/installing#upgrading-to-1271-from-1270). | 300 |
 | `WORKER_WATCHDOG` | Per installation | `False` switches the health checks off: workers run as before 1.27.0, and one that stops working is not restarted. | on |
 
 Receipts, the start of due broadcasts and recovery run on their own queue, `control`,
