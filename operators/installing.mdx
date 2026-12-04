@@ -332,6 +332,91 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.27.0 from 1.26.1
+
+Release **1.27.0** goes on from 1.26.1 with `sudo ./upgrade.sh`. On an older release,
+what the sections below say for each release in between also applies. Three modules
+changed: **SMS**, **Business verification** and **Queues**. Each needs OMNI 1.27.0 or
+later. Every other module is as in 1.26.1.
+
+**Gateway.** 1.27.0 works with FireFlo gateway **0.18.2** and later. Use **0.18.4**.
+Upgrade OMNI and the gateway in either order.
+
+**Database.** One change, and it only adds.
+
+| Release | Changed |
+| :--- | :--- |
+| 1.27.0, Business verification | Only where the module is enabled: one column on `ckyc_submission`, `kept`, empty unless a verified level was [started again](/verification/your-business#start-a-level-again). It holds that level's verification while the new answers wait for a decision. The installer applies it. No other table changes. |
+
+**Worker services.** The three worker services, `omni-celery`, `omni-celery-sends` and
+`omni-celery-prepare`, are rewritten and restarted by the upgrade. Nothing has to be done
+by hand.
+
+- **They report their health to systemd.** A worker whose processes have stopped, or
+  that leaves waiting tasks unstarted for 5 minutes, stops reporting, and systemd
+  restarts it within about 2 minutes. Before, such a worker could stay "active" for
+  hours while nothing ran.
+- **A worker may take up to 5 minutes to start** before systemd counts it as failed.
+- **A new queue, `control`**, carries delivery receipts, the start of due broadcasts,
+  and recovery. `omni-celery` and `omni-celery-prepare` both take it, so a stopped sends
+  worker no longer holds receipts up. See [Queues](/operators/queues#the-control-queue).
+- If you run the worker services from service files you copied yourself, instead of the
+  ones the installer writes, copy the new ones again and restart the three services.
+  Until then the Queues page shows the `control` queue as **unknown**.
+
+**Settings.** None has to be added. All are optional, set in `shared/.env` unless the
+table says otherwise.
+
+| Key | Scope | Default | What it limits |
+| :--- | :--- | :--- | :--- |
+| `DB_TASK_STATEMENT_TIMEOUT_MS` | Per installation | 20000 | How long one database statement may run inside the four housekeeping tasks: receipts, starting due broadcasts, recovery and gateway sync. A longer one is cut, and the task's next run tries again. No other query is limited. |
+| `WORKER_STALL_SECONDS` | Per worker service | 300 | How long a worker may leave waiting tasks unstarted, with a free slot, before it is restarted. Each worker service sets it itself, so a line in `shared/.env` doesn't change it: see below. |
+| `WORKER_WATCHDOG` | Per installation | on | `False` switches the health checks off. The workers then run as before 1.27.0 and are not restarted when they stop working. |
+| `SMS_RECEIPT_HOLD_SECONDS` | Per installation | 1800 | How long a receipt with no matching message is tried again before it is parked. See [Receipts that arrive early](/operators/channel-connections#receipts-that-arrive-early). |
+| `SMS_RECEIPT_PARK_MAX` | Per installation | 200000 | How many parked receipts are kept. The oldest go first. |
+| `SMS_PACE_INFLIGHT` | Per installation | 1 | How many groups of messages may be with one gateway connection at once. See [SMS pace](/operators/channel-connections#sms-pace). |
+| `SMS_PACE_SLICE_MS` | Per installation | 200 | How long one group is, as a slice of a second of the connection's **Messages per second**: at 100 a second, a group is 20 messages. |
+| `SMS_API_MAX_QUEUE_SECONDS` | Per installation | 60 | The longest queue of sends a new SMS send may wait behind on a paced connection before it is refused (`429` on `POST /api/sms/send/`). |
+
+To change `WORKER_STALL_SECONDS` for one worker, give its service a drop-in, which the
+next upgrade keeps:
+
+```bash
+sudo systemctl edit omni-celery-sends
+# add:
+# [Service]
+# Environment="WORKER_STALL_SECONDS=600"
+sudo systemctl restart omni-celery-sends
+```
+
+Restart the services after changing `shared/.env` (`sudo fireflo-omni restart`).
+
+Read before upgrading — what customers, staff and API clients notice:
+
+- **"Messages per second" on an SMS gateway connection is a ceiling.** It now holds for
+  everything OMNI hands to that connection, one-to-one sends and retries included. The
+  average rate holds, but a single second can go up to about 30% over when API or
+  one-to-one sends share the connection with other traffic. With nothing set there,
+  nothing changes. See [SMS pace](/operators/channel-connections#sms-pace).
+- **`POST /api/sms/send/` can answer `429`**, code `rate_limited`, with a `Retry-After`
+  header, on a connection with a **Messages per second**. Nothing is made or charged for
+  a refused request. Wait the given seconds and send the same request again. A `201` for
+  a send to several numbers on such a connection means OMNI accepted the messages; some
+  may wait in OMNI for a minute or more before the gateway gets them. See
+  [When a send is refused](/operators/channel-connections#when-a-send-is-refused).
+- **Delivery receipts that arrive early are kept.** A receipt that came before its
+  message's gateway id, for a customer below a reseller, was lost and the message stayed
+  "sent". It is now matched. See
+  [Receipts that arrive early](/operators/channel-connections#receipts-that-arrive-early).
+- **A worker that stops working is restarted by itself**, and Diagnostics shows it as
+  **Stuck** meanwhile. See [Diagnostics](/operators/diagnostics#celery).
+- **A business can start a verification level again**, at any stage. See
+  [Start a level again](/verification/your-business#start-a-level-again).
+- **The SMS set-up check** counts only the units accounts on the customer's own gateway,
+  and confirms them with the gateway. A customer whose units accounts were on another
+  gateway showed as fine before; it now shows a step to do. See
+  [Channel set-up](/operators/customers#channel-set-up).
+
 ### Upgrading to 1.26.1 from 1.24.x
 
 Release **1.26.1** goes straight on from 1.24.0 or 1.24.1. It carries what 1.24.1 and
