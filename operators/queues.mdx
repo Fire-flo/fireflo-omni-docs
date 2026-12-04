@@ -55,6 +55,22 @@ A figure that can't be read shows **unknown**, never 0, and the page says since 
 couldn't be read. The **attention line** and **To do** say what needs doing, and name any
 queue workers that are not running, with the command to start them.
 
+### The control queue
+
+**Every queue** has a row for `control`, **Receipts, dispatch and recovery**: applying
+delivery receipts, starting broadcasts that come due, and recovering sends cut off
+partway.
+
+- **Two workers take it**, `omni-celery` and `omni-celery-prepare`, and its row counts
+  both. It keeps running while either is up, so a stopped sends worker doesn't hold
+  receipts up.
+- **It stays on the built-in workers under either engine.** The Kafka queue workers
+  never take it.
+- **The "no worker" warning for receipts** follows the workers that apply receipts.
+- **A server still on its old worker service files** shows `control` as **unknown**
+  until they are rewritten. See
+  [Upgrading to 1.27.0](/operators/installing#upgrading-to-1270-from-1261).
+
 ## Set-up
 
 <Frame caption="Set-up: five numbered steps, with the one command that switches the server.">
@@ -114,6 +130,9 @@ fireflo-omni queues switch celery --restart
 
 - **Without `--restart`** the command says that nothing reads the new engine's queues
   until the services are restarted, and exits with an error.
+- **A switch doesn't wait for the `control` queue** to empty: it stays on the built-in
+  workers either way, and they keep running. Receipts waiting to be applied are still
+  waited for.
 - **Going back** doesn't wait for customers' webhooks sitting in the long "try again"
   queues: the other engine finds each one again in its own time. Records that exist only
   on the broker (receipts, incoming provider webhooks) are waited for, and named with when
