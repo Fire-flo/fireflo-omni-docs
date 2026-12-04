@@ -303,6 +303,18 @@ give the customer another connection than the one it is on, the card says so, wi
 
 **Retry** works on Gateway, Gateway account and Prices.
 
+**Below a reseller, on a gateway that counts units**, the **Gateway account** step counts
+only the customer's units accounts on the gateway its link is on, and asks that gateway
+to confirm them, in one request. What it can say besides "fine":
+
+- *Type*: "not on this gateway", with "(its units account … is on …)" when that type's
+  units account is on another gateway. The step is still to do. "Retry makes the missing ones
+  here." is added when a type has no units account anywhere.
+- "The gateway could not say whether its units accounts are there." The gateway couldn't
+  be asked; the step has a problem.
+- "The gateway does not have … (or not as this platform's)." A units account OMNI holds
+  is missing at the gateway, or is not held there as this platform's; the step has a problem.
+
 **Voice steps** (staff only): **Voice connection** (the provider answers), **Caller
 number** and **Call rates**.
 

@@ -152,15 +152,86 @@ from the Inbox with a Marketing type is refused for a person who stopped SMS off
 type with nothing set follows its name: "promo" or "marketing" in its name or label means
 Marketing. The choice is kept when the list is loaded from the gateway again.
 
-**SMS pace.** An SMS gateway connection has **Messages per second**: OMNI's own pace for
-the whole gateway, across every broadcast and send, however OMNI talks to it. Empty or 0
-is no limit, the default. A message of several parts counts once here. The gateway's own
-limits, and each customer's limits set at the gateway, still apply. SMPP traffic that
-customers send straight to the gateway doesn't pass through OMNI and isn't paced here.
+**SMS pace.** An SMS gateway connection has **Messages per second**: a ceiling for
+everything OMNI hands to that gateway. See [SMS pace](#sms-pace).
 
 Secrets are encrypted when stored and never shown again. To keep a stored secret, leave
 its field empty when you save. Changing any field marks the connection **Not tested**
 until you test it again.
+
+## SMS pace
+
+An SMS gateway connection has **Messages per second**. It is a ceiling for everything
+OMNI hands to that connection, for every customer on it: broadcasts, API sends to
+several numbers, one-to-one sends, and retries. Empty or 0 is no limit, the default, and
+then nothing changes. A message of several parts counts once here.
+
+- **Messages go in groups**, each given its own start time, whichever worker sends
+  them.
+- **A one-to-one send over the ceiling is queued**, not sent at once. It goes at its
+  moment.
+- **A broadcast goes at the pace.** Messages a part of it couldn't hand over in time go
+  back to its queue, and a later part sends them.
+- **The gateway's own limits**, and each customer's limits set at the gateway, still
+  apply. When the gateway answers "throttled", OMNI waits and tries again.
+- **SMPP traffic that customers send straight to the gateway** doesn't pass through OMNI
+  and isn't paced here.
+
+**Known limit in 1.27.0.** The average rate holds. Broadcasts on their own keep to the
+figure. When API sends or one-to-one sends share the connection with other traffic, a
+single second can go up to about 30% over the figure.
+
+**Real speed against the figure.** With `SMS_PACE_INFLIGHT` at 1, the default, one group
+is with the gateway at a time. On a gateway that answers slowly, the real speed is then
+below the figure you set. Raise `SMS_PACE_INFLIGHT` to let more groups go at once; the
+ceiling still holds. `SMS_PACE_SLICE_MS` sets how long a group is (200 ms of the figure
+unless set). Both are per installation, in `shared/.env`; see
+[Upgrading to 1.27.0](/operators/installing#upgrading-to-1270-from-1261).
+
+### When a send is refused
+
+On a connection with a **Messages per second**, `POST /api/sms/send/` can be refused
+when too many sends are already queued ahead of it (`SMS_API_MAX_QUEUE_SECONDS`, 60
+unless set). A client must be ready for this answer: `429` with a `Retry-After` header,
+in seconds, and code `rate_limited`:
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 60
+
+{
+  "detail": "The SMS gateway is at its speed limit and its queue is full. Try again in 60 s.",
+  "code": "rate_limited"
+}
+```
+
+- **Nothing is made or charged** for a refused request.
+- **Wait** the `Retry-After` seconds, **then send the same request again**.
+- A send scheduled for later is not refused here.
+- Without a **Messages per second**, this answer never comes.
+
+**Known limit in 1.27.0.** On a paced connection, a `201` for a send to several numbers
+means OMNI accepted the messages. Some of them may still be queued in OMNI for a minute
+or more before the gateway gets them, although the answer's words say the gateway took
+them.
+
+## Receipts that arrive early
+
+A delivery receipt can reach OMNI before its message has the gateway's id.
+
+- **Below a reseller**, such a receipt carries the reseller's gateway account. OMNI looks
+  for its message across the reseller's customers too, so the message is marked
+  delivered or failed instead of staying "sent".
+- **A receipt that matches no message** is tried again for 30 minutes
+  (`SMS_RECEIPT_HOLD_SECONDS`, in seconds), then **parked**, not deleted.
+- **Each night**, parked receipts are matched once more. Those older than 7 days are
+  removed. At most `SMS_RECEIPT_PARK_MAX` (200,000 unless set) are kept; the oldest go
+  first.
+- A receipt that carries no gateway id at all can never match, and is dropped at once.
+- It works the same on either queue engine.
+
+No screen shows how many receipts are parked. Each time some are, a warning line says how
+many in [Diagnostics](/operators/diagnostics#logs) → **Logs**.
 
 ## Replace or remove a connection
 
