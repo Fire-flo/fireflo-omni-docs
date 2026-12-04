@@ -31,7 +31,8 @@ opens, and its state:
 | **In review** | Sent; a person is checking it. |
 | **N items to fix** or **Changes asked** | The reviewer sent it back. |
 | **Verified** | Done. The services that need this level can start. |
-| **Rejected** | Not verified. Ask your provider what to do next. |
+| **Verified · being updated** | Verified before, and [started again](#start-a-level-again). It stays verified, and its services keep working, until the new answers are decided. |
+| **Rejected** | Not verified. You can [start the level again](#start-a-level-again), or ask your provider what to do next. |
 
 At the bottom, **What each service waits for** shows each service with the level it needs,
 and whether it is **ready** or **waiting**.
@@ -107,6 +108,38 @@ back always goes to a person again.
 You get an email and a notice in the panel when a level is verified, sent back or
 rejected.
 
+## Start a level again
+
+To change what a level holds, at any stage, select **Start Level N again** at the foot of
+the level. It is there on a level that is verified, in review, sent back or rejected,
+and on one with answers not yet sent. A box asks you to confirm, with
+**Start again**. What it says depends on the level:
+
+| The level is | The box says |
+| :--- | :--- |
+| Verified | "Level N stays verified and your services keep working until your new answers are checked. If they are rejected, services that need Level N stop." |
+| In review | "Your request is taken back from review. Nothing is lost; send it again when ready." |
+| Sent back, rejected, or not sent yet | "Your answers stay so you can change them." |
+
+Where the level has a domain or an email code, it adds "The domain check and the e-mail
+code need to pass again." (or the one of them it has).
+
+- **Your answers and files stay**, as a draft to change. Items a reviewer accepted can
+  be changed again.
+- **Clear my answers and files**, a tick box in the same box, deletes them instead. The
+  box then says "Your answers and files for Level N are deleted. This can't be undone."
+- **The domain check and the e-mail code must pass again.** The DNS record you already
+  added still works: select **Check the record** again.
+- **Send the level again** as before, with **Verify Level N** or **Send Level N for
+  review**.
+
+**A verified level stays in force** while you redo it: it shows **Verified · being
+updated**, and the services that need it keep working until the new answers are decided.
+If they are verified, nothing changes for your services. If they are rejected, the old
+verification ends, and the services that need that level stop.
+
+**A level in review** is taken back from the reviewer's list. Nothing is lost.
+
 ## Get set up
 
 Once a level is verified, a **Get set up** card appears on Home and at the top of the
@@ -127,3 +160,4 @@ Steps tick themselves when the setting is really done. **Skip** passes one step;
 | :--- | :--- |
 | See the Verification page | Everyone on the account |
 | Choose the country, fill in items and send a level | The account's **Owner** or an **Admin** |
+| Start a level again | The account's **Owner** or an **Admin** |
