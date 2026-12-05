@@ -73,6 +73,26 @@ it.
 | **Off** | Switched off, or off because a module it needs is off. |
 | **Held** | Can't run: what it needs is missing at start-up, or its versions don't fit. The other modules keep running. |
 
+## Modules that are not on the server
+
+An installation can be made from a bundle that carries only some modules. This page
+lists what is on the disk, so a module that was left out doesn't appear here at all.
+
+From 1.27.2 nothing else shows it either:
+
+- **Customers and the public** don't see its features: not on the sign-up page, the
+  sign-in plan cards or **Settings → Plan**. The same holds for a module that is on the
+  disk but not loaded.
+- **Staff** don't see its features in [Products](/operators/products-and-plans), and
+  they can't be switched on. A product that already includes one still saves.
+- **A battery that isn't loaded is not charged** at renewal. The fee is taken again at
+  the first renewal after it is loaded.
+- **Text, tabs and import columns** name only the channels and modules the server has.
+
+Nothing is deleted. Upgrading with a bundle that carries the module brings its features,
+plans and data back as they were. `sudo fireflo-omni modules check` reports plans and
+paid battery terms left behind by a module that was removed.
+
 ## Modules that need each other
 
 A module says what it needs and what it works less well without. The **Versions and

@@ -82,6 +82,11 @@ The release files are:
     Name the modules instead of `all` to run only some, for example `--modules
     sms,whatsapp,crm`. A module that needs another brings it, and the installer says so.
     A set that couldn't start is refused before anything is installed.
+
+    A bundle can be built with fewer modules than the full set. Its `README` names the
+    modules it carries, and `--modules` takes only those. The panel then shows nothing
+    of the modules left out: see
+    [Modules that are not on the server](/operators/modules#modules-that-are-not-on-the-server).
   </Step>
   <Step title="Put a reverse proxy in front">
     The installer writes no web-server configuration. The API and the panel listen only on
@@ -331,6 +336,35 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 ```
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
+
+### Upgrading to 1.27.2 from 1.27.1
+
+Release **1.27.2** goes on from 1.27.1 with `sudo ./upgrade.sh`. On an older release,
+what the sections below say for each release in between also applies. No module changed:
+every module is as in 1.27.1.
+
+**Gateway.** 1.27.2 works with FireFlo gateway **0.18.2** and later. Use **0.18.4**.
+
+**Database.** No change. **Settings.** No new keys.
+
+**What changes for customers and staff:**
+
+- **A server shows only the modules it has.** A feature whose module is not on the
+  server, or is on the disk but not loaded, is left out of the sign-up page, the sign-in
+  plan cards, a customer's **Plan** and the staff **Products** page, and can't be switched
+  on. On 1.27.1 an install with fewer
+  modules still listed CRM, Customer data, WhatsApp, RCS and AI agents. Nothing is
+  deleted: a later bundle that carries the module brings its features back as they were.
+- **Battery fees.** A battery that is not loaded on the server is no longer charged at
+  renewal. On 1.27.1 its monthly fee was still taken. The renewal moves on a month
+  unpaid-for and says why, and the fee is taken again at the first renewal after the
+  battery is loaded.
+- **Contact import** offers a consent column only for the channels the server has. A
+  saved mapping that names another channel's consent column is refused.
+- **Team → Levels** lists an area only when its module is on the server.
+- **Diagnostics** names the main worker **Jobs** (was "Agents and jobs").
+- **API.** Each feature in the staff product answer has a new field, `module_present`.
+  Nothing was removed.
 
 ### Upgrading to 1.27.1 from 1.27.0
 
