@@ -217,7 +217,9 @@ traffic** button on the SMS dashboard. It has no line of its own in the menu.
   Unknown), and a search by the number sent to.
 - **Columns**: time, how it came in, the SMPP login, from, to, country, parts, SMS type,
   price, state and error. A message's id can be added with **Columns**.
-- **A row sent from OMNI** opens its message in the Delivery report.
+- **Click a row**, or its **Details** link, to see what the message was sent with. See
+  [What a message was sent with](#what-a-message-was-sent-with).
+- **A row sent from OMNI** also links to its message in the Delivery report.
 - **Records arrive one to three minutes after the message.** A badge says **Receiving**
   or **Not receiving**, with the time the last record came. When records stop, the list
   is complete up to that time, and the rest arrives when the connection is back.
@@ -245,6 +247,50 @@ Nothing is ever taken away.
   are being fetched." If fetching an hour again doesn't fill the gap, the line says so.
   See [Customers](/operators/customers#channel-set-up) for how operators check a longer
   period.
+
+### What a message was sent with
+
+Click a row of Gateway traffic and a panel opens beside the list (from the bottom of the
+screen on a phone). It works for every row, including messages your own SMPP client
+sent. From OMNI 1.27.4, with FireFlo gateway 0.18.5 or later.
+
+- **The message**: how it came in, the SMPP login, sender ID, the number, SMS type,
+  parts, price, status, error and the gateway's message id. An account below a reseller
+  sees no price.
+- **Sent with**:
+  - **Coding**: the SMPP `data_coding`, in words and as a number, such as "Unicode
+    (UCS-2) · data_coding 8".
+  - **Counted as**: how the text was counted into parts (GSM 7-bit, Unicode or binary).
+  - **Length**: characters and bytes.
+  - **Delivery receipt**: whether one was asked for.
+  - **Message flags**: the SMPP `esm_class`, such as "0x40 · user data header (a part of
+    a long message, or a port)".
+- **Optional parameters (TLVs)**: each tag and its value as it arrived from the sender,
+  and, listed apart, the ones the gateway added or changed from your account's defaults,
+  the approved sender ID or the template.
+
+The message text is never shown here.
+
+<Note>
+A TLV shows only when the gateway keeps it. The gateway's SMPP listener keeps the tags
+its operator has registered and discards any other tag when the message arrives. If a
+tag your SMPP client sends is missing here, ask your provider to register it.
+</Note>
+
+When the panel can't show the details it says why:
+
+- **Not available here yet**: the gateway is older than 0.18.5. After the gateway is
+  upgraded, the details can take up to an hour to appear.
+- **The gateway refused this message** before it went anywhere, so it has no details.
+- **The gateway no longer keeps this message's details.**
+- **The gateway could not be asked just now**: try again in a moment.
+
+Staff also see what went on to the vendor: coding, length, flags, the TLVs the vendor
+was sent, the vendor's message id and the route rule. A vendor is sent only the tags
+registered on that vendor at the gateway.
+
+For software: `GET /api/sms/cdr/{gateway message id}/` answers the same details for a
+record your account can see, and `404` for any other.
 
 A reseller sees its own traffic and its customers', with a **Customer** column and
 filter. An account below a reseller sees no price. Staff open the same list for any

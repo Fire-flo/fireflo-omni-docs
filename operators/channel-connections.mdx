@@ -272,9 +272,10 @@ on every connection, paced or not.
 
   The same codes are listed under [Why a send was refused](/developers/errors#why-a-send-was-refused).
   On 1.27.2 such a send answered `201` with `accepted: 1` and an `error`.
-- **Several numbers, all refused**, answer `201` with `accepted: 0` and every number in
-  `rejected`. This answer has no `code` (see the known limits in
-  [Upgrading to 1.27.3](/operators/installing#upgrading-to-1273-from-1272)).
+- **Several numbers, all refused for the same reason**, answer `400` with the same
+  `detail` and `code` as one number, from OMNI 1.27.4. On 1.27.3 this answered `201` with
+  `accepted: 0` and no `code`. When the gateway reports the account suspended part-way
+  through such a send, the answer still has no `code`.
 - **A country with no SMS price.** A number in a country that has no SMS price on the
   account's price list is held back, like a number in a country the account may not send
   to. Nothing is made or charged for it. When every number is held back, the answer is
@@ -284,10 +285,22 @@ on every connection, paced or not.
   HTTP/1.1 409 Conflict
 
   {
+    "detail": "Brazil has no price on your plan, so nothing was sent there.",
+    "code": "no_price",
     "recipients": ["Brazil has no price on your plan, so nothing was sent there."],
     "held_back": 1
   }
   ```
+
+  From OMNI 1.27.4 the `409` carries `detail` and a `code`:
+
+  | `code` | What happened |
+  | :--- | :--- |
+  | `no_price` | Every number is in a country with no SMS price on the account's price list. |
+  | `country_not_allowed` | Every number is in a country the account may not send to. |
+  | `not_permitted` | The numbers were held back for more than one of these reasons. |
+
+  The Playground answers `409` in this case too; on 1.27.3 it answered `400`.
 
   When only some are held back, the rest are sent, and the `201` gives how many were
   held back in `held_back`. On 1.27.2 a message to an unpriced country went out free

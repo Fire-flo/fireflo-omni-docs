@@ -341,6 +341,55 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.27.4 from 1.27.3
+
+Release **1.27.4** goes on from 1.27.3 with `sudo ./upgrade.sh`. On an older release,
+what the sections below say for each release in between also applies. One module
+changed: **SMS**. Every other module is as in 1.27.3.
+
+**Gateway.** 1.27.4 works with FireFlo gateway **0.18.2** and later. The message details
+in Gateway traffic need **0.18.5**.
+
+**Database.** No change. No migration. **Settings.** No new keys. No new scheduled work.
+
+Read before upgrading — `POST /api/sms/send/` answers differently in two cases:
+
+- A send to **several numbers** that are all refused for one reason the customer must
+  act on answers **`400`** with `detail` and a `code` (`no_units`, `reseller_paused`,
+  `insufficient_balance`), as a send to one number already did. On 1.27.3 it answered
+  `201` with `accepted: 0` and no `code`.
+- A send held back because of the country answers **`409`** with `detail` and a `code`:
+  `no_price`, `country_not_allowed` or `not_permitted`. On 1.27.3 the `409` had no
+  `code`. The Playground now answers `409` here (it was `400`).
+
+See [When a send is refused](/operators/channel-connections#when-a-send-is-refused-for-the-account).
+
+**New:**
+
+- **A row of Gateway traffic opens** with what the message was sent with: coding,
+  length, delivery receipt, message flags and optional parameters (TLVs). It works for a
+  customer's own SMPP traffic too. Nothing new is stored: OMNI asks the gateway when the
+  row is opened. See [What a message was sent with](/channels/sms#what-a-message-was-sent-with).
+- **Two reads for software**: `GET /api/sms/cdr/{gateway message id}/` for an account's
+  own records, and for staff `GET /api/sms/platform/accounts/{account}/cdr/{gateway message id}/`.
+
+**For TLVs to show**, register the tags on the gateway. The SMPP listener keeps only the
+tags named in its `registered.tlvs.submit` setting and discards the rest on arrival. A
+vendor is sent only the tags named in its own `registered.tlvs.submit`.
+
+**Known in this release:**
+
+- **After a gateway upgrade** the details can take up to an hour to appear. OMNI reads
+  what a gateway can do once an hour.
+- **A message the gateway refused** on arrival has no details at the gateway. The panel
+  says so.
+- **A send to several numbers** during which the gateway reports the account suspended
+  still answers without a `code`.
+- **SMPP messages are still not in the Delivery report or the message list.** They are in
+  Gateway traffic, Usage and the dashboard counts.
+- What 1.27.3 lists as known still applies, except its item on several numbers all
+  refused, which this release fixes.
+
 ### Upgrading to 1.27.3 from 1.27.2
 
 Release **1.27.3** goes on from 1.27.2 with `sudo ./upgrade.sh`. On an older release,
