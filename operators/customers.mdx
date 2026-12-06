@@ -145,10 +145,17 @@ channel, and isn't charged. A broadcast lists the rows it left out, by country. 
 account sees the list, read-only, under **Settings**.
 
 For SMS, the account's gateway prices cover its allowed countries only. For a direct
-customer, **taking a country away** reaches the gateway when you save: from then on, SMS to that country is
-refused there too, over SMPP as well. If another price change is already waiting for the
-account, the change waits with it under **Waiting to apply**. **Adding a country** always
-waits there, like a price change (see [Pricing](/operators/pricing#apply-sms-prices-to-the-gateway)).
+customer, a change reaches the gateway when you save, **both when you add a country and
+when you take one away**. The card then says the list is **applied**. From then on, SMS to
+a country taken away is refused at the gateway too, over SMPP as well, and SMS to a
+country added can go at once. If another price change is already waiting for the
+account, the change waits with it under **Waiting to apply** (see
+[Pricing](/operators/pricing#apply-sms-prices-to-the-gateway)). Before 1.27.3, adding a
+country always waited for **Apply prices**.
+
+A number in a country that has **no SMS price** on the account's price list is refused
+like a country the account may not send to, on every send through OMNI, and isn't
+charged. Over SMPP, see the note below.
 
 <Note>
   A **reseller's customer**, at any depth, is held to its allowed countries over SMPP as
@@ -157,8 +164,8 @@ waits there, like a price change (see [Pricing](/operators/pricing#apply-sms-pri
   needs FireFlo gateway 0.18.1 or later.
 
   For any other account, SMS sent straight to the gateway over its own SMPP login, not
-  through OMNI, is not checked against this list by OMNI. The gateway refuses it only when it is set to
-  refuse messages no rate prices and has no default rate covering those countries. See
+  through OMNI, is not checked against this list by OMNI. The gateway refuses a message to a
+  country with no price only when its setting `smsg.rating.unrated.refuse` is on. See
   [Pricing](/operators/pricing#allowed-countries-and-sms-sent-straight-to-the-gateway).
 </Note>
 
@@ -299,9 +306,9 @@ give the customer another connection than the one it is on, the card says so, wi
 | **SMS types** | At least one message type is on. The tick boxes are in the step. |
 | **Prices** | Its prices are applied at the gateway. When they wait, **Apply prices** applies them at once, for this customer alone, without the review on the Pricing page. It needs change rights on Prices. |
 | **Balance** or **Units** | It has money at the gateway, or, below a reseller, units. |
-| **SMPP login** | Its SMPP login, if it has one. |
+| **SMPP login** | Its SMPP login, if it has one. It fails while the login is still on at the gateway though the account is suspended, or still off though nothing holds it now. |
 
-**Retry** works on Gateway, Gateway account and Prices.
+**Retry** works on Gateway, Gateway account, Prices and SMPP login. On SMPP login it switches the login off or back on at once, instead of waiting for the next try.
 
 **Below a reseller, on a gateway that counts units**, the **Gateway account** step counts
 only the customer's units accounts on the gateway its link is on, and asks that gateway
@@ -326,6 +333,24 @@ button beside the FireFlo account opens every SMS the gateway carried for this c
 from OMNI, from its SMPP login and from the gateway's API. Staff also see which vendor
 carried each message. See [Gateway traffic](/channels/sms#gateway-traffic). It needs
 FireFlo gateway 0.18.0.
+
+While an hour of the customer's traffic still has fewer records in OMNI than the gateway
+counted, staff see a warning line on Gateway traffic. OMNI fetches the missing records by
+itself (see [Records the gateway handed over late](/channels/sms#records-the-gateway-handed-over-late)).
+It looks back 48 hours. To look further back, or to fetch everything that is missing
+straight away, run on the OMNI server:
+
+```bash
+sudo fireflo-omni manage sms_record_check --hours 168
+sudo fireflo-omni manage sms_record_check --hours 168 --repair
+```
+
+`--hours N` is how many hours back to compare (48 unless given). The first command only
+compares: for each gateway, gateway account and hour it prints what the gateway counted,
+what OMNI holds and the difference. `--repair` also fetches every missing record, with
+its charge, and compares again afterwards. It is safe to run again: a record OMNI already
+holds is never stored twice. If the scheduled check is busy at that moment, the command
+says so; run it again a few minutes later.
 
 #### Map to another gateway account
 
@@ -522,7 +547,24 @@ history are kept. Select **Reactivate** to put everything back.
 
 A suspended account, and every account below a suspended reseller, **sends nothing** on
 any channel. A single send is refused with the code `suspended` ("This account is
-suspended…"); its broadcasts wait instead of failing.
+suspended…"); its broadcasts wait instead of failing. A customer below a reseller that is
+refused because its reseller is suspended is told to contact its provider.
+
+**SMPP logins are switched off too.** From 1.27.3, suspending an account switches its SMPP
+logins off at the gateway, and those of every account below it. The same happens when a
+reseller suspends one of its customers. **Reactivate** switches them back on. Only the
+logins the suspension switched off come back; a login that was off for another reason
+stays off. While the account is suspended:
+
+- its SMPP clients can't bind or send, and nothing is charged;
+- a new SMPP login is refused, and so is a reset of an SMPP login's password;
+- the login's card says why it is off ("Switched off while this account is suspended.",
+  or "…while your provider's account is suspended." below a reseller).
+
+The change normally reaches the gateway at once. If the gateway can't be reached, OMNI
+tries again every 2 minutes, and the set-up check's **SMPP login** step fails, with
+**Retry**, until it has. Before 1.27.3, SMPP kept binding, sending and being charged while
+the account was suspended.
 
 An account that signed up and is still **awaiting approval** is refused on SMS, WhatsApp
 and RCS alike (`awaiting_approval`).

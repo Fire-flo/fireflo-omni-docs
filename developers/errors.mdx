@@ -51,6 +51,8 @@ and it is used instead.
 | 409 | `calls_unavailable` | The account has no channel that places calls |
 | 409 | `idempotency_mismatch` | The same `Idempotency-Key` came with a different request |
 | 409 | `idempotency_in_progress` | A request with that `Idempotency-Key` is still being answered |
+| 409 | `reference_mismatch` | A message with the same `reference` but a different body was sent in the last 24 hours ([POST /v1/messages](/api-reference/messages/send)) |
+| 409 | `reference_in_progress` | A message with that `reference` is still being answered |
 | 429 | `rate_limited` | Too many requests from this key; wait for `Retry-After` seconds |
 
 ## Why a send was refused
@@ -68,7 +70,7 @@ and the words beside it name the channel and, where it matters, the message type
 | `not_in_plan` | The account's plan doesn't include the channel. |
 | `awaiting_approval` | The account signed up and isn't approved yet. |
 | `verification_needed` | With [Business verification](/verification/overview), the business hasn't verified the level this channel needs. The words name the level ("Verify your business to Level 2 to use SMS."). |
-| `suspended` | The account, or a reseller above it, is suspended. |
+| `suspended` | The account, or a reseller above it, is suspended. A message with failover fails at once with this code; no other step is tried. |
 | `unsubscribed` | The person unsubscribed from this channel in their messaging app, or from the number it would come from. |
 
 <Warning>

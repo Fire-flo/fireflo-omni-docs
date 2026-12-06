@@ -34,12 +34,17 @@ At the top of the page, under **Figures** (**Hide** folds them to one line):
 - **You sell units**: 1 unit = 1 message, per channel and product type.
 - **Your pockets pay**: the money that pays for every message your customers send, at your
   prices. For SMS on FireFlo's connection, that is your SMS balance at the gateway.
-- **Units you can still give**: worked out from that money and your price in your home
-  country, after the units already with customers.
+- **Units you can still give**: worked out from that money, after the units already with
+  customers, with each unit valued at the dearest price it can cost you (your price in
+  the dearest country your customers may send to). See
+  [Units](/using/units#who-holds-what).
 
 If your money runs out on a channel, the page says that every customer's sends there are
-paused. If it no longer covers the units your customers hold at your current prices, it
-warns you. Nothing is taken back.
+paused. If it no longer covers the units your customers hold, valued at the dearest
+price, it warns you that you are **short**, and some of their sends are refused. Top up
+to cover them. Nothing is taken back. Because units are valued at the dearest price from
+1.27.3, you can read short after an upgrade with the same balance. **Give units** and
+"what your money covers" count at the same dearest price.
 
 **Unit history**, at the top right, lists the units you gave and took back, and the units
 you used yourself. See [Units](/using/units#unit-history).
@@ -199,7 +204,9 @@ type is switched on. Where trying again can help, the notice has **Set up again*
       [How they send](#how-they-send).
     - A switch to make them a sub-reseller.
     - **Suspend**: nobody at the customer can sign in until you **let them back in**,
-      and nothing is sent for it on any channel meanwhile.
+      and nothing is sent for it on any channel meanwhile. Its SMPP logins, and those
+      of any account below it, are switched off at the gateway, and come back on when
+      you let it back in. No new SMPP login can be made for it while it is suspended.
   </Tab>
   <Tab title="Units">
     **Their units**, each kind with its status, **Give units**, and **Their unit history**.

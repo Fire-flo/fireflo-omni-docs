@@ -72,8 +72,11 @@ A top-level reseller's page has a **Reseller** tab:
   login off**. **Export** downloads the table.
 
 A warning shows when the reseller's money has run out on a channel, which pauses sends for
-its whole tree, or when its money no longer covers the units outstanding below it at its
-current prices. Units are read-only here.
+its whole tree, or when its money no longer covers the units outstanding below it. Those
+units are valued at the dearest price a unit can cost the reseller: its price in the
+dearest country its customers may send to (before 1.27.3, its home-country price). A
+reseller can therefore read short after upgrading with the same balance. Units are
+read-only here.
 
 ## When something runs out
 
@@ -199,6 +202,8 @@ A bot set to **Every customer may use it** has nothing to pass on. See
 A reseller can suspend one of its customers. Nobody there can sign in until the reseller
 lets them back in, and anything still running stops. A suspended account, and every
 account below a suspended reseller, sends nothing on any channel: single sends are
-refused and broadcasts wait. Their data, settings and credit are
-kept. This is the reseller's own switch. It is separate from **Suspend** on the
+refused and broadcasts wait. Their SMPP logins, and those of every account below, are
+switched off at the gateway and come back on when the reseller lets them back in (see
+[Suspending an account](/operators/customers#suspending-an-account)). Their data, settings
+and credit are kept. This is the reseller's own switch. It is separate from **Suspend** on the
 customer's page under Platform → Customers, which only staff use.

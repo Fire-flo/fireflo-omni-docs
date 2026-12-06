@@ -29,6 +29,11 @@ for Owners and Admins, on accounts whose plan includes the API.
     or message — so the first run works. **Sample from your account** switches to
     another record; **Reset** puts the sample back. Add an `Idempotency-Key` and run
     twice to see a replay.
+
+    The sample for `POST /v1/messages` always carries the same `reference`, and a
+    `reference` sends only once in 24 hours. Run it again unchanged and you get the
+    first message back; edit the body and you get `409 reference_mismatch`. Change the
+    `reference` to send a new message.
   </Step>
   <Step title="Run it">
     With a live key, anything that reaches people asks first: *Send a real message to

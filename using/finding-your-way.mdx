@@ -122,18 +122,24 @@ there instead, with no current password to enter.
 password after an invitation, a link from an email, or Sign-in security. The password
 and its second copy are on show together:
 
-- **The first field** says what a strong password takes: 14 or more characters, mixing
-  at least three of capitals, small letters, numbers and symbols. As you type, a bar
-  under it says how strong the password is (**Too short**, **Weak**, **Fair**, **Good**,
-  **Strong**). Once it is strong, **✓ Strong** appears inside the field.
+- **The first field** says what a password takes: 10 or more characters, mixing at
+  least three of capitals, small letters, numbers and symbols. As you type, a bar under
+  it says how strong the password is (**Too short**, **Weak**, **Fair**, **Good**,
+  **Strong**). Once it is **Good**, **✓ Good** (or **✓ Strong**) appears inside the field,
+  and the line under it says what would make it strong, such as 14 or more characters.
+- **Suggest a password**, under the first field, fills in both fields with a new,
+  strong 16-character password and shows it. **Copy password** copies what is in the
+  field, so you can keep it in a password manager. If your browser doesn't allow
+  copying, you are asked to select the password and copy it yourself.
 - **The second field** (**Confirm password**) shows **✓ Matches** inside once both are
   the same. A copy that differs turns red, with "Doesn't match the password above."
-- The button works only once the password is **Strong** and the second copy matches.
+- The button works once the password is **Good** or **Strong** and the second copy
+  matches. Before OMNI 1.27.3, only a Strong password was accepted.
   OMNI can still refuse a password, for example one that is too common, and says why.
 - The eye in each field shows or hides what you typed.
 
 A password you set before OMNI 1.26.0 keeps working, even if it wouldn't count as
-Strong now.
+Good now.
 
 **Light or dark before you sign in.** The three small icons under the sign-in and sign-up
 pages choose Light, Dark or your computer's setting, and that browser remembers it. Once

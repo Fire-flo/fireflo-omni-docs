@@ -124,6 +124,9 @@ What is particular to SMS:
   </Step>
 </Steps>
 
+If a send is refused, the page shows the reason: for example no units left, no credit,
+a suspended account, or a country with no SMS price on your plan.
+
 <Frame caption="Send with SMS chosen: who it goes to, the sender ID and SMS type, the message, when, and the preview.">
   <img className="block dark:hidden" src="/images/shots/sms-send-light.webp" alt="Send SMS with the sender ID, the SMS type, the message with its character and part count, and the preview." />
   <img className="hidden dark:block" src="/images/shots/sms-send-dark.webp" alt="Send SMS with the sender ID, the SMS type, the message with its character and part count, and the preview." />
@@ -183,6 +186,12 @@ each figure is compared with the period before.
   and **No stat from the carrier**, and agrees with the figures above it.
 - **By country**, **when people click**, recent broadcasts and the breakdowns by SMS type
   and by sender ID.
+- **SMPP traffic counts.** From 1.27.3, messages sent from your own SMPP client or over
+  the gateway's own API are counted beside the ones sent from OMNI, so the counts cover
+  what the Cost figure charges. They don't appear in the Delivery report or the message
+  list; [Gateway traffic](#gateway-traffic) lists them. For software that reads the
+  dashboard's answer: these counts are in its `frame`. The older `totals`, `segments` and
+  `series` fields still count OMNI's own messages only.
 - **Health**: your gateway account, and your sender IDs and templates by status. Only
   approved ones are offered when you send.
 
@@ -212,8 +221,30 @@ traffic** button on the SMS dashboard. It has no line of its own in the menu.
 - **Records arrive one to three minutes after the message.** A badge says **Receiving**
   or **Not receiving**, with the time the last record came. When records stop, the list
   is complete up to that time, and the rest arrives when the connection is back.
-- **The message text is never kept or shown here.** Gateway traffic doesn't change
-  usage, charges or units.
+- **The message text is never kept or shown here.** Opening or filtering Gateway
+  traffic doesn't change usage, charges or units.
+
+### Records the gateway handed over late
+
+The gateway hands OMNI its message records about two minutes behind. Under heavy load its
+own storage can fall further behind than that, and a record written late used to be
+passed over: the message was delivered and the balance was right, but Usage, the
+statement and a reseller's spend were short.
+
+From 1.27.3, OMNI checks this by itself. **Every 10 minutes** it compares, for each hour
+of the **last 48 hours**, the number of messages the gateway counted for the hour with
+the records OMNI holds for it. An hour is compared only once it has closed and the
+gateway has had time to finish writing it. Where the gateway counted more, OMNI fetches
+the missing records, and their charges, Usage and units follow as for any record.
+Nothing is ever taken away.
+
+- **Usage can be short for up to about an hour and a half** when the gateway handed
+  records over late: the missing records are fetched only after their hour has closed.
+- **Staff see a warning line** on Gateway traffic while an hour is still short, such as
+  "1 hour of traffic has fewer records here than the gateway counted; the missing records
+  are being fetched." If fetching an hour again doesn't fill the gap, the line says so.
+  See [Customers](/operators/customers#channel-set-up) for how operators check a longer
+  period.
 
 A reseller sees its own traffic and its customers', with a **Customer** column and
 filter. An account below a reseller sees no price. Staff open the same list for any

@@ -167,6 +167,10 @@ services are system services that run as that user.
 From release 1.5.2, an upgrade finds the folder and the user by itself: `sudo ./upgrade.sh`
 is enough, and it says what it found under "Checking this server".
 
+If the account has a disk quota, leave room in it for one more release folder, about
+0.8 GB: an upgrade writes the new release beside the ones kept before it switches over.
+When the quota is hit, the upgrade stops before switching anything.
+
 <Warning>
   An install on 1.5.1 or earlier: upgrade with the same folder **and** the same user,
   `sudo ./upgrade.sh --prefix /srv/acme/omni --user acme`. Without `--user`, those
@@ -336,6 +340,133 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 ```
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
+
+### Upgrading to 1.27.3 from 1.27.2
+
+Release **1.27.3** goes on from 1.27.2 with `sudo ./upgrade.sh`. On an older release,
+what the sections below say for each release in between also applies. Three modules
+changed: **SMS**, the **OMNI API** and **Analytics**. Every other module is as in 1.27.2.
+
+**Gateway.** 1.27.3 works with FireFlo gateway **0.18.2** and later. Use **0.18.4**.
+
+**Database.** No change. No migration. **Settings.** No new keys.
+
+**Disk room under a hosting account.** The new release is written beside the releases
+already kept, and the oldest is removed only after the switch. An install
+[under a hosting account](#install-under-a-hosting-account) with a disk quota needs room
+in that quota for one more release folder, about **0.8 GB**, during the upgrade. If the
+quota is hit, the upgrade stops before it switches anything, and the running release
+carries on. Raise the quota or free some room, then run `sudo ./upgrade.sh` again.
+
+**New scheduled work.** The SMS module adds two jobs. Nothing has to be set up.
+
+- **Every 10 minutes**, it compares the gateway's hourly message counts with OMNI's own
+  records, for the last 48 hours, and fetches any records that are missing. See
+  [Records the gateway handed over late](/channels/sms#records-the-gateway-handed-over-late).
+- **Every 2 minutes**, it checks the SMPP logins of suspended accounts, and switches off
+  any that are still on (and back on any that should be). See
+  [Suspending an account](/operators/customers#suspending-an-account).
+
+Read before upgrading — the API answers that changed. Two APIs answer differently. If
+you have clients of either, read this first:
+
+- **`POST /api/sms/send/`** (the SMS send that the panel and the Playground use):
+  - A message the gateway refused is **no longer counted in `accepted`**. Its number is
+    listed in `rejected`.
+  - A send to **one number** that is refused for a reason the customer must act on now
+    answers **`400`** with `detail` and a `code`: `no_units`, `reseller_paused`,
+    `insufficient_balance` or `suspended`. On 1.27.2 it answered `201` with
+    `accepted: 1` and an `error`.
+  - A send to **several numbers** that are all refused still answers `201`, now with
+    `accepted: 0`.
+  - A number in a **country with no SMS price** on the account's price list is refused
+    like a country the account may not send to: `409`, naming the country. The number is
+    held back, and nothing is made or charged for it. On 1.27.2 such a message went out
+    free and, below a reseller, still took a unit.
+
+  See [When a send is refused](/operators/channel-connections#when-a-send-is-refused-for-the-account).
+- **`POST /v1/messages`**:
+  - Empty SMS text, an SMS type the account doesn't have, or steps none of whose
+    channels has content: **`400` `invalid_request`**, with `field` naming what is
+    wrong. On 1.27.2 the request was taken (`202`) and the message failed later.
+  - **`reference` now de-duplicates.** The same `reference` again within 24 hours
+    answers the first message and sends nothing. The same `reference` with a different
+    body answers **`409` `reference_mismatch`**. On 1.27.2 `reference` was only a filter,
+    and each request made a message and a charge. `Idempotency-Key` works as before.
+  - A number in a country with no price, or one the account may not send to, fails with
+    `not_permitted`.
+  - A suspended account's message fails with **`suspended`** (it was
+    `no_channel_left`). A message whose every attempt was refused for one and the same
+    reason fails with that reason.
+
+  See [POST /v1/messages](/api-reference/messages/send).
+
+Two answers of the panel's own API gain fields. Nothing was removed:
+
+- **Reseller units**: each units row gains `dearest_price` (the price a unit is valued
+  at) and `words` (what the figures assume, in words). See
+  [Units](/using/units#who-holds-what).
+- **Staff allowed countries**: `gateway.state` can now be `applied`, with
+  `gateway.words` saying what was applied.
+
+What changes for customers and staff:
+
+- **A suspension reaches SMPP.** Suspending an account (staff), a customer (its
+  reseller) or a reseller (staff: every account below it) switches its SMPP logins off at
+  the gateway. They come back on when the suspension is lifted. On 1.27.2, SMPP kept
+  binding, sending and being charged. New SMPP logins and password resets are refused
+  while the account is suspended. See
+  [Suspending an account](/operators/customers#suspending-an-account).
+- **Allowed countries are applied by the save**, both when a country is added and when
+  one is taken away. Adding a country no longer waits for **Apply prices**. See
+  [Sending](/operators/customers#sending).
+- **A country with no SMS price is refused** on every send through OMNI. Over SMPP it
+  depends on a gateway setting: see
+  [Allowed countries and SMS sent straight to the gateway](/operators/pricing#allowed-countries-and-sms-sent-straight-to-the-gateway).
+- **Reseller units are valued at the dearest price.** What a reseller has given out,
+  what it can still give and what its money covers are counted at the dearest price a
+  unit can cost it: its price for the dearest country its customers may send to. On
+  1.27.2 they were counted at its home-country price, which understated what was owed.
+  **A reseller can read "short" after upgrading, with the same balance.** See
+  [Units](/using/units#who-holds-what).
+- **Messages the gateway handed over late are fetched.** Usage, the statement and a
+  reseller's spend could be short when the gateway handed records over late under load.
+  OMNI now finds and fetches them. Staff see a warning on **Gateway traffic** while an
+  hour is still short. See
+  [Records the gateway handed over late](/channels/sms#records-the-gateway-handed-over-late).
+- **The SMS dashboard counts SMPP.** Messages sent from a customer's own SMPP client or
+  over the gateway's API are counted beside OMNI's own. See
+  [The SMS dashboard](/channels/sms#the-sms-dashboard).
+- **Analytics → Spend** showed 0 for an account that pays from its SMS Pocket. It now
+  includes what the gateway charged. See [Reports](/analytics/reports#what-each-source-counts).
+- **A reseller's customer** refused because of its reseller's credit or suspension is
+  told whom to contact, in place of "Insufficient credit" or "This account is suspended".
+- **Messages per second** is reached. On 1.27.2 a connection could send well below its
+  setting, and sends queued behind a full queue went out slowly. They now go out at the
+  set pace. A `429` could also come when the queue had already emptied; it no longer
+  does. See [SMS pace](/operators/channel-connections#sms-pace).
+- **New passwords**: a **Good** password is accepted (it was **Strong** only), and the
+  form can suggest a password and copy it. See [Passwords](/using/finding-your-way#passwords).
+- **The Send page** shows the API's reason when a send is refused.
+
+**Known in this release:**
+
+- **The gateway can still hand records over late** when its own storage falls more than
+  two minutes behind. OMNI finds and fetches them after the hour closes, so Usage can be
+  short for up to about an hour and a half. A gateway fix is planned.
+- **SMPP messages are not in the Delivery report or the message list.** They are in
+  Gateway traffic, Usage and the dashboard counts.
+- **A send to several numbers that are all refused** answers `201` with `accepted: 0` and
+  no `code`. When the gateway refused them for credit, the words read "Every message was
+  refused by the gateway." instead of the reason. One number alone answers `400` with the
+  code.
+- **The worker log** says a message refused for credit "is tried again later". It is
+  not: it is final, failed and not charged.
+- **Units given to a customer** take a few seconds to be usable at the gateway.
+- **The reseller's own Allowed countries card** doesn't say "applied". Only the staff
+  card does.
+- **The Playground's sample request** always uses the same `reference`. Sending it again
+  with an edited body answers `409` `reference_mismatch`; change the reference.
 
 ### Upgrading to 1.27.2 from 1.27.1
 

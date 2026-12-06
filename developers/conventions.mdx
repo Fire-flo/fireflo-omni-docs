@@ -25,6 +25,11 @@ curl https://api.fireflo.au/v1/messages \
 
 Keys are remembered for 24 hours, are per account, and are at most 255 characters.
 
+On `POST /v1/messages`, the message's own `reference` also works like a key: the same
+`reference` within 24 hours answers the first message, and the same `reference` with a
+different body is refused with `409 reference_mismatch`. See
+[POST /v1/messages](/api-reference/messages/send).
+
 ## Paging
 
 Lists answer newest first, a page at a time:

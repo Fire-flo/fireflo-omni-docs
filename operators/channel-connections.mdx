@@ -241,6 +241,58 @@ about a minute later. The answer says how many:
 - On 1.27.0 the answer had no `queued`, and its words said the gateway took messages
   that were still waiting.
 
+### When a send is refused for the account
+
+From 1.27.3, `POST /api/sms/send/` says plainly when a message was not taken. This holds
+on every connection, paced or not.
+
+- **`accepted` counts only messages that were taken.** A message the gateway refused as
+  it was handed over is not in `accepted`. Its number is listed in `rejected`, beside any
+  numbers that could not be read. Nothing is charged for it.
+- **One number, refused for a reason the customer must act on**, answers `400` with
+  `detail` (the reason in words) and `code`, beside the usual fields:
+
+  ```http
+  HTTP/1.1 400 Bad Request
+
+  {
+    "detail": "No SMS Transactional units left. Ask Northwind for more.",
+    "code": "no_units",
+    "accepted": 0,
+    "rejected": ["+919876543210"]
+  }
+  ```
+
+  | `code` | What happened |
+  | :--- | :--- |
+  | `no_units` | An account below a reseller has no units of the message's type left. |
+  | `reseller_paused` | The reseller's money for SMS has run out, or can't cover this send now. |
+  | `insufficient_balance` | An account that pays in money can't cover the send. |
+  | `suspended` | The account, or a reseller above it, is suspended. |
+
+  The same codes are listed under [Why a send was refused](/developers/errors#why-a-send-was-refused).
+  On 1.27.2 such a send answered `201` with `accepted: 1` and an `error`.
+- **Several numbers, all refused**, answer `201` with `accepted: 0` and every number in
+  `rejected`. This answer has no `code` (see the known limits in
+  [Upgrading to 1.27.3](/operators/installing#upgrading-to-1273-from-1272)).
+- **A country with no SMS price.** A number in a country that has no SMS price on the
+  account's price list is held back, like a number in a country the account may not send
+  to. Nothing is made or charged for it. When every number is held back, the answer is
+  `409`, naming the country:
+
+  ```http
+  HTTP/1.1 409 Conflict
+
+  {
+    "recipients": ["Brazil has no price on your plan, so nothing was sent there."],
+    "held_back": 1
+  }
+  ```
+
+  When only some are held back, the rest are sent, and the `201` gives how many were
+  held back in `held_back`. On 1.27.2 a message to an unpriced country went out free
+  and, below a reseller, still took a unit.
+
 ## Receipts that arrive early
 
 A delivery receipt can reach OMNI before its message has the gateway's id.

@@ -26,9 +26,25 @@ A unit works for any country the account is [allowed to send to](/using/billing#
 
     **Units you can still give**, per channel and product type, is worked out from the
     money that pays for that channel, less what the units already given out would cost,
-    divided by the reseller's own price in its home country. Giving more than that is
-    refused. Giving units moves no money: each message is charged to the reseller when it
-    is sent.
+    divided by the price of one unit. Giving more than that is refused. Giving units
+    moves no money: each message is charged to the reseller when it is sent.
+
+    **A unit is valued at the dearest price it can cost the reseller**: its price for
+    that type in the dearest country its customers may send to. A unit is one message
+    part wherever it goes, but the reseller is charged the price of the country it goes
+    to. So the units given out, the units it can still give and "what your money covers"
+    are all counted at that dearest price, and the page says so. Before 1.27.3 they were
+    counted at the reseller's home-country price, which understated what the units given
+    out could cost.
+
+    **"Short" after upgrading.** Because units are now valued at the dearest price, a
+    reseller can read **short** after the upgrade with the same balance: its money no
+    longer covers the units its customers hold if they all went to the dearest country.
+    Nothing is taken back. Top up to cover them. The page also reads short when the
+    gateway has already refused its customers' sends for want of money.
+
+    In the panel's API, each units row carries `dearest_price`, the price a unit is
+    valued at, and `words`, what the figures assume and what short means, in words.
 
     What the reseller charges its customers for units is between them.
   </Tab>
@@ -68,8 +84,8 @@ A unit works for any country the account is [allowed to send to](/using/billing#
   units and is free below the reseller.
 - **The reseller's money runs out:** sends on that channel pause for every account below
   it, whatever units they hold. They carry on when money arrives.
-- **The reseller's money no longer covers the units given out:** its Customers page warns
-  it. Nothing is taken back.
+- **The reseller's money no longer covers the units given out**, valued at the dearest
+  price: its Customers page warns it that it is short. Nothing is taken back.
 
 ## Prices never change units
 

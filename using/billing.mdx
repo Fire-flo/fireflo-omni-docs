@@ -158,7 +158,9 @@ It counts what was handed over to a channel, today included. SMS you send straig
 the gateway over your own SMPP login, or over the gateway's own API, is counted and
 charged like SMS sent from OMNI, so it also shows in "charged this month" and the Pocket
 statement. Messages still waiting, cancelled before they were sent, or refused as they
-were handed over aren't counted as sent. The figures can be a few minutes behind. See also
+were handed over aren't counted as sent. The figures can be a few minutes behind. When
+the SMS gateway hands its records over late, under heavy load, they can be short for up
+to about an hour and a half, until OMNI fetches the missing ones by itself. See also
 [Analytics → Usage](/analytics/usage).
 
 ## Accounts below a reseller
@@ -228,7 +230,9 @@ list. FireFlo sets it, or your reseller if you have one; you can read it but not
 it. Ask them to add a country.
 
 A message to a number anywhere else is refused before it is sent, with the country the
-number was read as, and isn't charged. A broadcast lists the rows it left out, by country.
+number was read as, and isn't charged. So is an SMS to a country that has no SMS price
+on your plan: you are told that country "has no price on your plan, so nothing was sent
+there". A broadcast lists the rows it left out, by country.
 
 The official drama and test ranges — UK +44 7700 900000 to 900999, Australia +61 491 570
 000 to 999, and North America's 555 0100 to 0199 — are accepted wherever OMNI checks a

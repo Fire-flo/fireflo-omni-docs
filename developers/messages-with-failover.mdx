@@ -26,7 +26,10 @@ curl https://api.fireflo.au/v1/messages \
 ```
 
 The answer is `202 Accepted` with the message as it stands — usually its first attempt
-already made. What happens next arrives as [webhooks](/developers/webhooks), and
+already made. A `reference` sends once: the same `reference` again within 24 hours answers
+the first message and sends nothing, and the same `reference` with a different body is
+refused with `409 reference_mismatch`. Empty SMS text, an SMS type you don't have, or
+steps none of whose channels has content are refused at once with `400 invalid_request`. What happens next arrives as [webhooks](/developers/webhooks), and
 `GET /v1/messages/{message_id}` tells the whole story at any time.
 
 ## Steps: which channels, in what order
@@ -171,7 +174,7 @@ Every attempt is screened like any message OMNI sends:
 | `delivering` | A step is waiting for its goal | `message.attempted`, `message.failed_over` |
 | `postponed` | Waiting for the person's quiet hours to end | |
 | `succeeded` | A step reached its goal; `outcome` says which channel and how far | `message.succeeded` |
-| `failed` | Every step was tried, or the person may not be reached | `message.failed` |
+| `failed` | Every step was tried, or the person may not be reached, or the account is suspended. When every attempt was refused for the same reason, `error.code` is that reason | `message.failed` |
 | `expired` | The `expires_in` you gave (60 seconds to 7 days) passed first. Without one, a message is tried until its steps run out | `message.expired` |
 | `canceled` | You stopped it with `POST /v1/messages/{message_id}/cancel` | `message.canceled` |
 

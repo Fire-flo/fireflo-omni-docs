@@ -150,9 +150,22 @@ apply stops and says so, rather than charge one country the other's price.
 
 A customer limited to some [allowed countries](/operators/customers#sending) has SMS
 prices on the gateway for those countries only. OMNI refuses its sends to other countries
-on every path through OMNI. SMS the customer sends straight to the gateway over its own
-SMPP login is refused there only when the gateway is set to refuse messages no rate
-prices, and has no default rate of its own covering those countries.
+on every path through OMNI. From 1.27.3 it also refuses a number in a country that has no
+SMS price on the customer's price list, and charges nothing for it.
+
+SMS the customer sends straight to the gateway over its own SMPP login doesn't pass
+through OMNI. Whether the gateway refuses such a message to a country with no price
+depends on one gateway setting:
+
+| Key | Scope | Default | What it limits |
+| :--- | :--- | :--- | :--- |
+| `smsg.rating.unrated.refuse` | The whole gateway: every account on it, every way in (SMPP, the gateway's API and OMNI) | Off | On, the gateway refuses any message that no price covers, instead of delivering it free. A default rate set on the gateway counts as a price. |
+
+**OMNI does not switch this setting on.** It is set on the gateway itself. With it off,
+OMNI's own sends to an unpriced country are still refused by OMNI, but SMPP sends there go
+out free; below a reseller, such a message still takes a unit. A reseller's customer is
+also held to its allowed countries over SMPP by its account at the gateway (see
+[Sending](/operators/customers#sending)).
 
 ## Price lists
 

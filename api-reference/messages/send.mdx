@@ -18,13 +18,17 @@ Sends one message to one person, with failover: each of its steps names a channe
 | `content` | object | One of `template` or `content` | Content by channel, e.g. `{"sms": {"text": "…"}}`. Replaces the template's version for that channel. |
 | `steps` | array | No | The channels to try, in order: up to 6 of `{"channel", "succeed_on", "within"}`. Left out, each channel the account has on is tried in turn (never a call), each done when delivered, within 15 minutes. |
 | `purpose` | string | No | `transactional` (the default) or `marketing`: which consent the person's settings are checked against. |
-| `reference` | string | No | Your own reference, up to 128 characters. Filter by it on GET /v1/messages. |
+| `reference` | string | No | Your own reference, up to 128 characters. Filter by it on GET /v1/messages. It also stops a message being sent twice: see below. |
 | `expires_in` | integer | No | Seconds, from 60 to 604800: stop trying after this. |
 | `shorten_links` | boolean | No | With the Short links module: `false` sends web addresses as written. Your account's default otherwise. |
 
 What each channel takes as content: **SMS** `{"text"}`, and optionally `sender` (one of your sender IDs) and `message_type` (one of your SMS types) — without them it goes from your default sender with your first type; **WhatsApp** `{"text"}` inside the 24-hour window, and `{"template", "language", "params"}` (an approved WhatsApp template and its values, in order) outside it. A message to someone who has asked not to be contacted fails at once on every channel; one inside their quiet hours is `postponed` until they end.
 
 Send an `Idempotency-Key` header to make a retry safe: the same key with the same body is answered once, and the first answer repeated (with `Idempotent-Replayed: true`).
+
+A `reference` works the same way, for 24 hours. The same `reference` again with the same body answers the first message, with `Idempotent-Replayed: true`, and sends nothing. The same `reference` with a different body is refused with `409 reference_mismatch`. A test key's references are kept apart from a live key's. When a request carries both an `Idempotency-Key` and a `reference`, the key is checked first. A request that was refused keeps nothing, so its `reference` may be used again.
+
+Some faults are told at once, as `400 invalid_request` with `field` naming the part at fault, rather than as a message that fails later: SMS content with no text (`content.sms.text`), an SMS type the account doesn't have (`content.sms.message_type`), and steps none of whose channels has content (`content`).
 
 ## Request
 
@@ -158,12 +162,24 @@ console.log(response.status, await response.json());
 | `reference`, `purpose` | As sent. |
 | `test` | True when sent with a test key: no channel is reached, and the first step succeeds at once. |
 | `outcome` | Once it succeeded: `{"channel", "status"}` — the channel that got there and how far (`sent`, `delivered`, `read` or `answered`). Otherwise null. |
-| `error` | Once it failed, expired or was canceled: `{"code", "message"}`, with code `not_permitted` (the person may not be contacted), `no_channel_left`, `expired` or `canceled`. Otherwise null. |
+| `error` | Once it failed, expired or was canceled: `{"code", "message"}`. Otherwise null. The codes are below. |
 | `steps` | The steps it follows: each `{"channel", "succeed_on", "within"}`. |
 | `attempts` | One per channel tried: `step` (from 0), `channel`, `status` (`refused`, `sent`, `delivered`, `read`, `answered`, `failed` or `timed_out`), `code` and `reason` when refused, `channel_message` (the `cm_` id of the message it sent, or null), `call` (the id of the call a Voice step placed, or null), `at`, `updated`. |
 | `created`, `finished_at` | When it was asked for, and when it settled (null until then). |
 
-An attempt is `refused` when its channel can't take the message now and the next step runs at once. Its `code` says why: `channel_off`, `no_content`, `window_closed` (WhatsApp's 24-hour window is closed and no approved template was given), `no_dlt_match` (the SMS text fills in none of your registered DLT templates), `invalid_message_type` (the SMS `message_type` isn't one of your types), `not_permitted` or `provider_refused`.
+Why a message failed, in `error.code`:
+
+| Code | When |
+| :--- | :--- |
+| `not_permitted` | The person may not be contacted, or the number is in a country the account may not send to or that has no price on its price list. |
+| `suspended` | The account, or a reseller above it, is suspended. The message fails at once; no other step is tried. |
+| `no_channel_left` | Every step was tried and none got there. |
+| `expired` | The `expires_in` passed first. |
+| `canceled` | You cancelled it. |
+
+When every attempt was refused for one and the same reason, the message fails with that reason's code (for example `no_units` or `insufficient_balance`), not `no_channel_left`. See [Why a send was refused](/developers/errors#why-a-send-was-refused).
+
+An attempt is `refused` when its channel can't take the message now and the next step runs at once. Its `code` says why: `channel_off`, `no_content`, `window_closed` (WhatsApp's 24-hour window is closed and no approved template was given), `no_dlt_match` (the SMS text fills in none of your registered DLT templates), `invalid_message_type` (the SMS `message_type` isn't one of your types), `not_permitted` (also for a number in a country the account may not send to, or that has no price), `provider_refused`, or one of the account and money codes under [Why a send was refused](/developers/errors#why-a-send-was-refused).
 
 ## Errors
 
@@ -171,12 +187,14 @@ Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there whe
 
 | Status | Error code | When |
 | :--- | :--- | :--- |
-| 400 | `invalid_request` | An input is wrong; `field` names it (`to`, `contact`, `template`, `values`, `content`, `steps`, `purpose` or `expires_in`). |
+| 400 | `invalid_request` | An input is wrong; `field` names it (`to`, `contact`, `template`, `values`, `content`, `steps`, `purpose` or `expires_in`, or a part of the content such as `content.sms.text`). |
 | 400 | `no_channel` | No steps were given and the account has no channel that takes messages. |
 | 400 | `invalid_json` | The body isn't valid JSON. |
 | 400 | `invalid_idempotency_key` | The `Idempotency-Key` is over 255 characters. |
 | 409 | `idempotency_mismatch` | The `Idempotency-Key` was used for a different request. |
 | 409 | `idempotency_in_progress` | A request with the same `Idempotency-Key` is still being answered. |
+| 409 | `reference_mismatch` | The `reference` was used for a different message in the last 24 hours. |
+| 409 | `reference_in_progress` | A message with the same `reference` is still being answered. |
 | 403 | `scope_missing` | The key doesn't have the `messages:send` scope. |
 
 Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).
