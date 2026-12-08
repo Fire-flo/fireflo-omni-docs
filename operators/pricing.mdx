@@ -1,11 +1,18 @@
 ---
 title: "Pricing"
-description: "How to set what each channel costs per country and product type, keep separate price lists, and apply SMS prices to the gateway after checking what changes."
+description: "How to set what each channel costs per country and product type, price an SMS network or one gateway on its own, keep separate price lists, and apply SMS prices to the gateway after checking what changes."
 ---
 
 **Platform → Pricing** sets what your customers pay per message on each channel. Prices
 are kept in **price lists**. Each list holds a grid for each channel: countries down the
 side, product types across the top.
+
+From OMNI 1.28.0 the grid holds the **global prices**: what a customer pays on every
+gateway, unless a gateway has a price of its own. Each country is shown by its name, with
+its two-letter code and calling code beside it. On SMS, a country can also be opened to
+its networks, each priced on its own (see [Prices by network](#prices-by-network)). A
+price for one gateway only is set on that gateway's
+[Prices and routes](/operators/channel-connections#prices-and-routes) tab, not here.
 
 **Who can use it:** platform staff.
 
@@ -26,8 +33,24 @@ Two questions decide the price of one message:
    their product carries. Otherwise, the **default** list.
 2. **Which row?** The row for the recipient's country, as the
    [country directory](/operators/countries) reads the number. If that country has no
-   price of its own, the **All other countries** row applies. For SMS, a country with
-   neither is charged the gateway's own price.
+   price of its own, the **All other countries** row (the **Default** price) applies. For
+   SMS, a country with neither is charged the gateway's own price.
+
+On SMS, a list can also hold prices for one network and prices for one gateway. Then the
+most exact price wins, network first:
+
+1. This gateway's price for the network.
+2. The global price for the network.
+3. This gateway's price for the country.
+4. The global price for the country.
+5. The Default price: this gateway's, then the global one.
+
+"This gateway" is the gateway the customer's account is on. A long message is priced part
+by part, each part at the same price.
+
+Some figures read **global country prices only**, never a network's or one gateway's
+price: a reseller's [unit](/using/units) value, the low-balance figures, and the prices a
+customer sees on their [Billing](/using/billing#prices) page.
 
 A reseller pays from its own list. Its customers have no prices at all: they send with
 [units](/using/units), and each message is charged to the reseller at the reseller's price.
@@ -46,6 +69,44 @@ zero counts as "not priced yet", so it isn't listed there.
 
 Only channels this deployment carries appear as tabs.
 
+## Prices by network
+
+On SMS, two columns follow the product types:
+
+- **Network prices** counts the networks priced in that country. Select it (or **Add**)
+  to open the country's networks, one row per network by its MCC+MNC code, each with its
+  name where the gateway knows it. Type a network's prices there; a price left empty uses
+  the country's price. **Add a network by MCC+MNC** adds one the list doesn't show (5 or
+  6 digits).
+- **Gateways with their own** names each gateway that has a price of its own for that
+  country, and opens its [Prices and routes](/operators/channel-connections#prices-and-routes).
+
+Network prices are kept with the rest of the list and saved with **Save prices**. Like
+every SMS price, they reach the gateway only when [applied](#apply-sms-prices-to-the-gateway).
+
+**Network prices are for staff only, and SMS only.** WhatsApp, RCS and Voice are priced per
+country as before; their **Network prices** column reads **Not split on this channel**.
+
+**What it needs:**
+
+- **FireFlo gateway 0.19.0 or newer.** Until one of the channel's active FireFlo gateways
+  is on 0.19.0, the column reads **Not split on this channel**. A gateway older than
+  0.19.0 is sent no network price: the alert and the apply say the network prices need
+  gateway 0.19.0, and every other price is written to it as before.
+- **The gateway's network data**, loaded on the gateway, for OMNI to list a country's
+  networks. When OMNI can't read them, the priced networks are shown by their MCC+MNC
+  code only, and the panel says why.
+
+<Warning>
+  **A country with a network price but no country price.** OMNI can't know a number's
+  network before it sends. A message to such a country is held back as unpriced, and not
+  sent, until the country gets a price of its own or a Default price is set. The grid marks
+  the country, and saving warns about it, naming the country. The price is still saved.
+</Warning>
+
+A ported number is priced by the network its number range first belonged to, not the
+network it moved to.
+
 ## Set prices
 
 <Steps>
@@ -60,7 +121,8 @@ Only channels this deployment carries appear as tabs.
   </Step>
   <Step title="Enter prices">
     Type each price in the currency shown beside **Per message in**, to up to four decimal
-    places. Changed rows are highlighted. Clearing a cell removes that price.
+    places. Changed rows are highlighted. Clearing a cell removes that price. On SMS,
+    open **Network prices** to price a country's networks.
   </Step>
   <Step title="Save">
     Select **Save prices**. Only the rows you changed are sent, so two people pricing
@@ -117,6 +179,9 @@ customer's waiting prices at once, without this review (see
   <Step title="Check what will be replaced">
     For each gateway, the alert lists every country and product type that changes, with
     the price **On gateway now** beside the **New** one, and the accounts it reaches.
+    From 1.28.0 it also lists network prices, by network name and code, and every price
+    the apply removes: a removed network or country price, and a new, changed or removed
+    Default price. A removed row shows what the gateway charges after it.
     **Warnings** names any account with a problem to look at first.
   </Step>
   <Step title="Confirm">
@@ -126,7 +191,12 @@ customer's waiting prices at once, without this review (see
 </Steps>
 
 OMNI writes the prices and reads them back from the gateway. An account counts as applied
-only when the read-back matches. One that fails stays waiting with the old prices and the
+only when the read-back matches. A write waits up to 30 seconds for the gateway. If it
+still gets no answer, OMNI reads the gateway back once: if the prices landed, the account
+counts as applied; if not, it stays waiting with "The gateway did not answer in time;
+nothing is known to have changed. Check again before retrying." A gateway that can't be
+reached is reported as "The gateway could not be reached. Try again in a moment.", and a
+gateway that refuses says why in its own words. One that fails stays waiting with the old prices and the
 reason; one that was skipped says why. The panel then shows **Gateway last matched OMNI**
 with the date.
 

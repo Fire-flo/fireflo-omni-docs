@@ -23,11 +23,17 @@ A removed price reads **removed**.
 History starts on the day your install moved to the release that brought it. The prices
 in place that day are recorded as opening prices.
 
+From OMNI 1.28.0 a change also records the **network** (its MCC+MNC code) and the
+**gateway** it was for, when it was for one. An empty network is the whole country; an
+empty gateway is the global price. The gateway's name is kept with the change, so the row
+still reads right after that gateway is removed.
+
 ### Filter and export
 
 Narrow the list by **Price list**, **Channel**, **Country**, **Product type**, **Changed
 by** (anyone, the system, or one person) and the dates **From** and **To**. **Export
-history** downloads the changes that match the filters as a CSV.
+history** downloads the changes that match the filters as a CSV. From 1.28.0 its last two
+columns are `mccmnc` and `gateway`.
 
 ### Price on a date
 
@@ -48,8 +54,16 @@ Select **Export** on the grid. Choose:
 
 | Layout | Columns |
 | :--- | :--- |
-| **One row per price** | `country`, `country_name`, `calling_code`, `product_type`, `price`, `currency` |
+| **One row per price** | `country`, `country_name`, `calling_code`, `product_type`, `price`, `currency`, `mccmnc`, `gateway` |
 | **One column per product type** | `country`, then a column per product type |
+
+From 1.28.0 the one-row-per-price layout has two more columns at the end, and also holds
+[network prices](/operators/pricing#prices-by-network) and prices for one gateway:
+
+- `mccmnc`: the network's MCC+MNC code. Empty is the whole country.
+- `gateway`: the name of the gateway the price is for. Empty is the global price.
+
+The one-column-per-product-type layout holds the global country prices only.
 
 The first lines of the file are shown before you download it.
 
@@ -83,9 +97,16 @@ How a file is read:
   code several countries share, such as `+1`, prices all of them, and the row says so.
 - **An empty price** removes that price in the one-row-per-price layout. In the
   one-column-per-type layout, an empty cell is left alone.
+- **`mccmnc` and `gateway`**, in the one-row-per-price layout, say which network's and
+  which gateway's price a row is. A network is its MCC+MNC code, 5 or 6 digits, and needs
+  one country: not `*`, and not a calling code several countries share. A gateway is
+  named as it is in OMNI, in any case, and must be one of the channel's gateways.
+- **A file without those two columns** imports as before: every row is a global price for
+  the whole country, and no network or gateway price changes.
 - **Prices not in the file** stay as they are.
 - **A row is refused** when its country or product type is unknown, its price is
-  negative or not a number, or its currency differs from the list's.
+  negative or not a number, its currency differs from the list's, its MCC+MNC code isn't
+  5 or 6 digits, or it names a gateway the channel doesn't have.
 - **A whole file is refused** when it isn't text or holds more than 2,000 rows.
 
 A preview is kept for 30 minutes. After that, import the file again.
