@@ -553,8 +553,9 @@ country, adds a line. Such a line has its own vendor, its own prices, or both:
 - **Add a network by MCC+MNC**, in the same list, adds one the gateway doesn't name.
 - **Same as the country line**, as the vendor, makes a line that changes only the price.
   Its state reads **Price only**.
-- A line with the same vendor as its country line and no price of its own changes
-  nothing. The table says so, and offers to remove it.
+- A line with the same vendor as its country line and no price of its own is marked
+  **Same vendor as the country line**. It is a valid line: use it to keep an explicit
+  route for those networks.
 - Two lines given the same vendor and the same prices become one line.
 
 **Route only when**, in the network list, narrows every network line of that country that
@@ -568,6 +569,11 @@ goes somewhere of its own:
 
 A country with a network price but no country price is marked, and saving warns about it:
 its messages are held back as unpriced until it has a country price or a Default price.
+
+From 1.29.1, when a save would remove routes OMNI holds, **Save** stops once and says how
+many, for each country. Select **Save** again to go ahead, or **Undo**. Routes removed
+from OMNI stay on the gateway until **Check and apply** removes them. In 1.29.0 such a
+save went through without a warning.
 
 **Save** keeps the prices and routes in OMNI. A saved price reaches customers' gateway
 prices through [Waiting to apply](/operators/pricing#apply-sms-prices-to-the-gateway),
