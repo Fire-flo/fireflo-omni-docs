@@ -341,6 +341,42 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.29.0 from 1.28.0
+
+Release **1.29.0** goes on from 1.28.0 with `sudo ./upgrade.sh`. On an older release,
+read the sections below for each release you skip first.
+
+<Warning>
+**Email goes out by itself after this upgrade, unless you switch it off.** 1.29.0 adds a
+daily usage report and a price alert, and both are on by default. To hold them back, open
+**Platform → Email**, **Emails OMNI sends**, right after the upgrade, and switch off
+**Send the daily usage report** and **Tick "Send the price alert by email" by default**.
+See [Emails OMNI sends](/operators/domains-and-email#emails-omni-sends).
+</Warning>
+
+- **The first usage report** is for the day after the upgrade. The day of the upgrade
+  and the days before it are not reported.
+- **Nothing is sent where the email server is not set up.** Each such email is recorded
+  as not sent, with the reason.
+- **Database.** The server makes the changes during the upgrade; nothing is copied or
+  converted. Platform settings gain the report's switch, its send time and the price
+  alert's default. Accounts gain their own report switch and their extra addresses. One
+  new table records each report and alert per recipient, so none is sent twice.
+- **Background work.** One new scheduled task checks every five minutes whether the day's
+  reports are due.
+- **Optional settings in the server's environment:** `NOTIFY_BATCH_SIZE` (emails in one
+  batch, default 50), `NOTIFY_BATCH_PAUSE` (seconds between batches, default 2),
+  `USAGE_REPORT_MAX_ATTACHMENT` (largest attachment in bytes, default 10 MB; a larger file
+  is offered as a link) and `USAGE_REPORT_BUDGET_SECONDS` (the longest one run may take,
+  default 1,500).
+- **Modules:** SMS 1.21.0 and Team 1.5.0. Every other module is as in 1.28.0.
+- **Gateway:** as for 1.28.0, FireFlo gateway 0.18.2 or newer; network prices and routes
+  need 0.19.0 or newer.
+- **Prices and routes.** The tab of an SMS gateway connection is one table from this
+  release. Prices and routes saved in 1.28.0 are unchanged and appear as lines; nothing
+  needs to be saved or applied again. See
+  [Prices and routes](/operators/channel-connections#prices-and-routes).
+
 ### Upgrading to 1.28.0 from 1.27.4
 
 Release **1.28.0** goes on from 1.27.4 with `sudo ./upgrade.sh`. On an older release,

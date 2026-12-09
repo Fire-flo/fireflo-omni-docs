@@ -512,26 +512,59 @@ The tab also shows on other channels' connections. There, the network and route 
 read **Not split on this channel** and **Not routed on this channel**. WhatsApp, RCS and
 Voice charge the [global prices](/operators/pricing).
 
-### This gateway's prices
+### One table: networks, vendor and price on each line
 
-Choose the **Price list** at the top. Each country is a row, with its name, two-letter
-code and calling code; **Default** is last and covers a country with no row of its own.
-**Find a country or +code** narrows the rows, and **Add a country** adds one by its
-two-letter code.
+From OMNI 1.29.0 the tab is one table, and each line is one combination: **which
+networks**, **which vendor** and **at what price**. (In 1.28.0 prices, "Goes to" and a
+country's networks were set in separate places; what was saved there appears as lines.)
 
-Each price cell is this gateway's own price. A cell left empty uses the global price,
-which shows in grey inside it. Under each cell a tag says where the price comes from:
+Choose the **Price list** at the top. A line above the table counts the lines **applied on
+the gateway**, **already done by the gateway's own rules** and **waiting for Check and
+apply**. **Find a country, +code or vendor** narrows the table. **Add country** opens a
+small list to find a country by name, two-letter code or calling code.
 
-| Tag | Where the price comes from |
+Each country starts with one line:
+
+| Column | What it holds |
 | :--- | :--- |
-| **This gateway** | This gateway's own price. The global price is shown beside it. |
-| **Global** | The [global price](/operators/pricing) for the country, or the global Default. |
-| **Country** | In a network's row: the country's price, because the network has no price of its own. |
+| **Country** | The country's name, two-letter code, calling code and how many networks the gateway knows there. |
+| **Networks** | **All networks**, with the numbers whose network is not known. Once the country has more lines, this reads **All other networks**. |
+| **Vendor** | Where these messages go on this gateway: one of the gateway's **vendors** or **vendor groups**, as its control panel names them. **Gateway's own routing** leaves them to the rules already on the gateway. |
+| A price per SMS type | This gateway's price for the line. |
+| **On the gateway** | The line's state, as a coloured dot and a word. The info button beside it gives the full sentence. |
 
-**Networks** opens a country's networks, by name and MCC+MNC code, where the gateway's
-network data names them. Each network can have this gateway's own price. **Add a network
-by MCC+MNC** adds one the list doesn't show. The order in which prices apply is on
+**Default**, the last row, covers a country with no line of its own.
+
+**Prices.** A price shown in grey is inherited: on a country line it is the
+[global price](/operators/pricing), on a network line the country's price. A marked price
+is one set on that line. Select a price to change it; clear it to go back to the
+inherited one. The order in which prices apply is on
 [Pricing](/operators/pricing#which-price-a-customer-pays).
+
+**A line for some networks.** **Add a vendor and price for some networks**, under a
+country, adds a line. Such a line has its own vendor, its own prices, or both:
+
+- Select the line's networks to choose them. A list opens with every network of the
+  country, biggest first by its share of number ranges, each with its name and MCC+MNC
+  code. Tick as many as you need. **5 biggest**, **All on the country line**, **All** and
+  **None** tick in one step, and while you search, **All found** ticks every match.
+- A network belongs to one line. Ticking a network that is on another line moves it; the
+  list says which vendor it is on now.
+- **Add a network by MCC+MNC**, in the same list, adds one the gateway doesn't name.
+- **Same as the country line**, as the vendor, makes a line that changes only the price.
+  Its state reads **Price only**.
+- A line with the same vendor as its country line and no price of its own changes
+  nothing. The table says so, and offers to remove it.
+- Two lines given the same vendor and the same prices become one line.
+
+**Route only when**, in the network list, narrows every network line of that country that
+goes somewhere of its own:
+
+- **SMS type**: only one kind of message, such as Transactional. **Every SMS type** is the
+  default.
+- **Filter**: one of the gateway's own filters, chosen from its list. **Always** is the
+  default. The filter's conditions are shown, read from the gateway. To change a filter,
+  edit it in the gateway's control panel.
 
 A country with a network price but no country price is marked, and saving warns about it:
 its messages are held back as unpriced until it has a country price or a Default price.
@@ -544,23 +577,6 @@ like any other SMS price. Routes reach the gateway only with **Check and apply**
 would charge and where the message would go: its network, the price and the rule that
 priced it, and the place it goes to with the rule that sent it there. Use a test number,
 such as `447700900123`.
-
-### Routes
-
-**Goes to**, on each country's row, chooses where that country's messages go on this
-gateway: one of the gateway's **vendors** or **vendor groups**, as its control panel
-names them. **Gateway's own routing** leaves the country to the rules already on the
-gateway.
-
-In a country's **Networks**, each network can go somewhere of its own; **Same as
-country** follows the country's line. **Route only when** then narrows those network
-lines:
-
-- **SMS type**: only one kind of message, such as Transactional. **Every SMS type** is the
-  default.
-- **Filter**: one of the gateway's own filters, chosen from its list. **Always** is the
-  default. The filter's conditions are shown, read from the gateway. To change a filter,
-  edit it in the gateway's control panel.
 
 **Countries that share a calling code** on the gateway, such as the United States and
 Canada on +1, are one destination there. They need the same route. When their routes
@@ -583,13 +599,14 @@ the saved routes would do. Nothing is written yet. The answer comes in parts:
 Select **Apply** to write. If the gateway's answer has changed in the meantime, nothing
 is applied and the new answer is shown to decide on.
 
-Each saved route shows its state:
+Each line shows its state in **On the gateway**:
 
 | State | Meaning |
 | :--- | :--- |
-| **Applied** | The gateway holds the route as saved. |
-| **Already covered** | An existing gateway rule already does it, so it wasn't added. The rule is named. |
-| **Not applied yet** | Saved in OMNI, not yet on the gateway. |
+| **Applied** | The gateway holds the line as saved. |
+| **Already done** | An existing gateway rule already does it, so it wasn't added. The rule is named. (1.28.0 called this "Already covered".) |
+| **Not applied yet** | Saved in OMNI, or not saved yet; not on the gateway. |
+| **Price only** | The line's networks go where the country line sends them. Only their price is their own. |
 
 A route write waits up to 30 seconds for the gateway. If it still gets no answer, OMNI
 reads the gateway's routes back once: if they landed, the routes count as applied; if

@@ -78,6 +78,8 @@ On SMS, two columns follow the product types:
   name where the gateway knows it. Type a network's prices there; a price left empty uses
   the country's price. **Add a network by MCC+MNC** adds one the list doesn't show (5 or
   6 digits).
+  From 1.29.0 the prices there carry no tag under each cell: a grey price is the country's,
+  a marked price is the network's own.
 - **Gateways with their own** names each gateway that has a price of its own for that
   country, and opens its [Prices and routes](/operators/channel-connections#prices-and-routes).
 
@@ -208,6 +210,27 @@ they were charged.
   difference is listed under **Waiting to apply**. The nightly check never changes a
   gateway.
 </Note>
+
+### Who will be told
+
+From OMNI 1.29.0. When staff apply SMS prices, the review shows **Who will be told**: the
+accounts whose prices change. **Send the price alert by email** decides whether they are
+emailed; it starts ticked or not as set under
+[Emails OMNI sends](/operators/domains-and-email#emails-omni-sends).
+
+- Each account gets one email, to its Owner, with only its own changes and its own price
+  list attached as a CSV file. Changed lines carry the previous price, the change and when
+  the new price takes effect, by country and network.
+- An account moved to another price list gets an alert for what changes for it.
+- An account getting its first prices gets none. The review lists it as not told, with
+  the reason.
+- **Preview the price alert** shows the email for one account before anything is sent.
+  Nothing is sent from the preview.
+- After applying, the same place shows what was sent, and **Send again** repeats one.
+
+For channels whose prices OMNI holds itself, saving prices asks **Tell customers about the
+new prices?** The prices are already saved and in force; nothing is emailed unless you
+send it.
 
 ### Where the gateway can't tell countries apart
 

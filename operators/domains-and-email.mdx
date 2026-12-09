@@ -121,6 +121,34 @@ System email keeps a record of each email it sent: to whom, what it was, and whe
 went. Bounces and spam reports are not recorded. **Hide** folds the figures above the
 list to one line.
 
+### Emails OMNI sends
+
+From OMNI 1.29.0. Under the email server, **Emails OMNI sends** holds two emails that go
+to customers and resellers through it. Both are on after an upgrade to 1.29.0.
+
+**Daily usage report.** **Send the daily usage report** switches it on or off for
+everyone. **Send it at** sets the time, on the server's clock.
+
+- Every account's Owner gets one email a day with the day before's figures, a table per
+  channel: sent, final status received, delivered and the delivery rate.
+- SMS figures include messages sent straight to the gateway over SMPP or its API, not
+  only those sent from OMNI. No message is counted twice.
+- A reseller's Owner gets one email for all its customers, with an Excel file: one row
+  per customer and channel, and a totals sheet. With the Team module,
+  [Account Managers](/operators/team#account-managers) get the same for the accounts they
+  manage.
+- A customer below a reseller still gets its own report.
+- Each recipient gets a day's report once. An account's Owner can switch its own report
+  off, and add up to ten more addresses, under **Settings**, **Emails you receive**.
+- An attachment over 10 MB is offered as a link in the email.
+
+**Price alert.** **Tick "Send the price alert by email" by default** decides whether the
+tick starts on when staff apply or save prices. Staff can change the tick each time. See
+[Who will be told](/operators/pricing#who-will-be-told).
+
+**What was sent** lists these emails with the others, each with its result. Where the
+email server is not set up, nothing is sent and the reason is recorded.
+
 ### Self-signup
 
 Turn on **Let new customers sign up** to open the signup page on your own address, and
