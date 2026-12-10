@@ -177,6 +177,17 @@ customer's waiting prices at once, without this review (see
     currency can be applied; it reads **Currency matches**. A gateway in another currency
     is **Skipped**, and its accounts keep their current gateway prices. Untick a gateway
     to leave it out this time.
+
+    From 1.29.2, the currency is judged for each account by the prices it pays on its
+    gateway: the SMS types it sends, and that gateway's own prices before the global
+    ones. Prices for a type it doesn't send, or for another gateway, don't count. So
+    adding or removing one price never changes whether the other accounts apply.
+
+    - Every price the account pays is in another currency: the account is **Skipped**.
+    - Some are in the gateway's currency and some are not: the apply fails for that
+      account and names each price in the wrong currency, such as "otp NP: priced in
+      AUD, but the gateway charges in EUR". Put those prices into the gateway's
+      currency, then apply again.
   </Step>
   <Step title="Check what will be replaced">
     For each gateway, the alert lists every country and product type that changes, with

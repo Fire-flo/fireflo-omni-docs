@@ -341,18 +341,26 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
-### Upgrading to 1.29.1 from 1.29.0
+### Upgrading to 1.29.2 from 1.29.0
 
-Release **1.29.1** goes on from 1.29.0 with `sudo ./upgrade.sh`. It changes the panel
-only: no database change, no new settings, every module as in 1.29.0. From 1.28.0 or
-earlier, go straight to 1.29.1 and read the 1.29.0 section below as well.
+Release **1.29.2** goes on from 1.29.0 with `sudo ./upgrade.sh`. No database change, no
+new settings; the SMS module is 1.21.1, every other module as in 1.29.0. From 1.28.0 or
+earlier, go straight to 1.29.2 and read the 1.29.0 section below as well.
 
-It fixes the **Prices and routes** tab of an SMS gateway connection: in 1.29.0 a save
-could remove a country's network routes from OMNI without a warning. If you saved on
-that tab in 1.29.0, open it after the upgrade, select **Check and apply**, and read
-**Would remove** without applying: routes listed there are still on the gateway but no
-longer saved in OMNI. Add them again and save to keep them. See
-[Prices and routes](/operators/channel-connections#prices-and-routes).
+It fixes two things:
+
+- **The Prices and routes tab of an SMS gateway connection.** In 1.29.0 a save could
+  remove a country's network routes from OMNI without a warning. If you saved on that
+  tab in 1.29.0, open it after the upgrade, select **Check and apply**, and read
+  **Would remove** without applying: routes listed there are still on the gateway but no
+  longer saved in OMNI. Add them again and save to keep them. See
+  [Prices and routes](/operators/channel-connections#prices-and-routes).
+- **Applying SMS prices when a price list holds two currencies.** Before, one price more
+  or less could turn every account on the list to **Skipped**, so a price removed for
+  one gateway stayed charged there. After the upgrade, open **Review and apply**: an
+  account that was skipped may now be applied, or fail with the price that is in the
+  wrong currency named. See
+  [Apply SMS prices to the gateway](/operators/pricing#apply-sms-prices-to-the-gateway).
 
 ### Upgrading to 1.29.0 from 1.28.0
 
