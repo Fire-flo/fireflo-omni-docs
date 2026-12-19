@@ -1,0 +1,126 @@
+---
+title: "GET /v1/channels/whatsapp/flows"
+description: "Your WhatsApp Flows (forms that open inside WhatsApp), newest first."
+---
+
+Your WhatsApp Flows — forms that open inside WhatsApp — newest first: the ones built in OMNI, and the ones made in WhatsApp Manager that OMNI has read. An account on a shared number has no Flows of its own: its list is empty.
+
+<Note>Needs the `whatsapp.flows:read` scope.</Note>
+
+## Query parameters
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `limit` | integer | No | 1 to 100; 50 by default. |
+| `starting_after` | string | No | The last id of the previous page — `next` from it. |
+
+A Flow has `id` (OMNI's id for it), `name`, `status` (`draft`, `published`, `throttled` — WhatsApp's Limited, 10 messages an hour —, `blocked` or `deprecated`, which is withdrawn), `kind` (`lead_form`, `appointment`, `survey`, `sign_up` or `other`), `source` (`omni` when built in OMNI, `meta` when made in WhatsApp Manager), `screens` (each `id` and `title`), `fields` (each answer's `name`, `label` and `kind`), `supported` (false for a Flow that talks to your own server while open: it is listed but can't be used), `after` (`none`, `agent` or `person`: what happens once it is completed), `save_segment` (the segment answers are saved into, or empty), `created` and `updated`.
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl "https://api.fireflo.au/v1/channels/whatsapp/flows?limit=20" \
+  -H "Authorization: Bearer $OMNI_API_KEY"
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.get(
+    "https://api.fireflo.au/v1/channels/whatsapp/flows",
+    headers={"Authorization": f"Bearer {os.environ['OMNI_API_KEY']}"},
+    params={
+        "limit": 20,
+    },
+)
+print(response.status_code, response.json())
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/channels/whatsapp/flows?limit=20", {
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+  },
+});
+console.log(response.status, await response.json());
+```
+
+</CodeGroup>
+
+## Response
+
+`200 OK` — `has_more` says whether there is another page, and `next` is the `starting_after` for it.
+
+```json
+{
+  "data": [
+    {
+      "id": "k7m2p9qx4r",
+      "name": "Loan enquiry",
+      "status": "published",
+      "kind": "lead_form",
+      "source": "omni",
+      "screens": [
+        {
+          "id": "ABOUT_YOU",
+          "title": "About you"
+        },
+        {
+          "id": "YOUR_LOAN",
+          "title": "Your loan"
+        }
+      ],
+      "fields": [
+        {
+          "name": "full_name",
+          "label": "Full name",
+          "kind": "input"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "kind": "email"
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "kind": "number"
+        },
+        {
+          "name": "call_time",
+          "label": "Best time to call",
+          "kind": "radio"
+        },
+        {
+          "name": "may_call",
+          "label": "You may call me about this loan",
+          "kind": "optin"
+        }
+      ],
+      "supported": true,
+      "after": "agent",
+      "save_segment": "Loan leads",
+      "created": "2026-12-19T10:02:11+05:30",
+      "updated": "2026-12-19T10:40:03+05:30"
+    }
+  ],
+  "has_more": false,
+  "next": null
+}
+```
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 400 | `invalid_request` | `limit` isn't 1 to 100, or `starting_after` isn't an id from this list (`field` names it). |
+| 404 | `channel_off` | The account doesn't have WhatsApp on. |
+| 403 | `scope_missing` | The key doesn't have the `whatsapp.flows:read` scope. |
+
+Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

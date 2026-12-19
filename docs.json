@@ -126,7 +126,7 @@
               },
               {
                 "group": "WhatsApp",
-                "pages": ["channels/whatsapp", "channels/whatsapp-templates"]
+                "pages": ["channels/whatsapp", "channels/whatsapp-templates", "channels/whatsapp-flows"]
               },
               {
                 "group": "RCS",
@@ -331,7 +331,17 @@
                   "api-reference/whatsapp/submit-template",
                   "api-reference/whatsapp/get-template",
                   "api-reference/whatsapp/edit-template",
-                  "api-reference/whatsapp/delete-template"
+                  "api-reference/whatsapp/delete-template",
+                  "api-reference/whatsapp/list-flows",
+                  "api-reference/whatsapp/create-flow",
+                  "api-reference/whatsapp/get-flow",
+                  "api-reference/whatsapp/update-flow",
+                  "api-reference/whatsapp/delete-flow",
+                  "api-reference/whatsapp/publish-flow",
+                  "api-reference/whatsapp/copy-flow",
+                  "api-reference/whatsapp/withdraw-flow",
+                  "api-reference/whatsapp/list-flow-answers",
+                  "api-reference/whatsapp/get-flow-answer"
                 ]
               },
               {

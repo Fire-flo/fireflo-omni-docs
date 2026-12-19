@@ -44,6 +44,8 @@ Present when the account has the channel.
 | :--- | :--- |
 | `whatsapp.templates:read` | See WhatsApp message templates and their approval |
 | `whatsapp.templates:write` | Submit, edit and delete WhatsApp message templates |
+| `whatsapp.flows:read` | See WhatsApp Flows and the answers people gave |
+| `whatsapp.flows:write` | Create, change, publish and withdraw WhatsApp Flows |
 | `sms.senders:read` | See SMS sender ID registrations |
 | `sms.senders:write` | Request and withdraw SMS sender IDs |
 | `sms.templates:read` | See SMS DLT template registrations |
@@ -101,6 +103,7 @@ How they are delivered, signed and retried: [Webhooks](/developers/webhooks).
 | `channel_message.delivered` | `channel_message` | A channel message reached the phone |
 | `channel_message.read` | `channel_message` | A channel message was read |
 | `channel_message.failed` | `channel_message` | A channel message could not be delivered |
+| `flow.completed` | `flow` (`id`, `name`; null for a Flow sent from outside OMNI), `answer_id`, `contact` (`id`, `number`), `origin`, `broadcast`, `message_id`, `answers`, `skipped` | Someone completed a [WhatsApp Flow](/channels/whatsapp-flows) — with WhatsApp |
 | `call.started` | `call` | A call started, either way |
 | `call.answered` | `call` | A call was answered |
 | `call.ended` | `call` | A call ended after being answered |

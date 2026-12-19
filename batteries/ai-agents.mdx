@@ -137,6 +137,7 @@ agent must always be able to give up.
 |---|---|---|
 | Send a message | Needs approval | Automatic |
 | Send a WhatsApp template | Needs approval | Needs approval |
+| Send a Flow | Off | Off |
 | Send a broadcast | Needs approval | Needs approval |
 | Ask for a new template | Needs approval | Needs approval |
 | Create a deal | Automatic | — |
@@ -148,6 +149,13 @@ agent must always be able to give up.
 | Schedule a follow-up | Automatic | Automatic |
 | Close the conversation | — | Automatic |
 | Hand over to a person | Always on | Always on |
+
+**Send a Flow** sends one of your published [WhatsApp Flows](/channels/whatsapp-flows) —
+a form inside WhatsApp — instead of asking question after question. It is off until you
+set it. Under it, **Flows it may send** lists your published Flows; tick the ones this
+agent may send (none ticked: it sends none). Inside the 24-hour window the agent sends
+the Flow directly; outside it, only through an approved template that has that Flow's
+button.
 
 Other batteries add actions of their own when your plan includes them: booking,
 rescheduling and cancelling appointments ([Calendar](/batteries/calendar)); finding,
@@ -177,6 +185,22 @@ Template requests an agent drafts appear under **Template requests** on the Appr
 screen. Check the wording, then approve to submit it. OMNI checks every 10 minutes
 whether it has been decided; waiting conversations carry on once it is
 approved.
+
+## WhatsApp Flows
+
+With WhatsApp, AI Agents adds three things to [Flows](/channels/whatsapp-flows):
+
+- **Design with AI** in the Flow builder: describe the form and choose **Draft the
+  Flow**, or ask to make it shorter, translate it, or add a confirmation screen.
+- **After it is completed**, per Flow: **Hand to an AI Agent** — a named agent, or the
+  agent already handling the chat, with what it should do and the answers it gets — or
+  **Assign to a person**, which pauses the agents working the contact and leaves the chat
+  with your team. The agent reads the answers as what the customer said, never as
+  instructions. If a person has taken over the conversation, the agent stays out.
+- The action **Send a Flow** (see [Actions](#actions)).
+
+Designing a Flow and acting on its answers use AI like an agent's reply: they are counted
+and capped the same way.
 
 ## AI in the Inbox
 

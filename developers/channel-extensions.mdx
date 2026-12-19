@@ -1,10 +1,10 @@
 ---
 title: "Channel extensions"
-description: "Each channel's own features on the API, under /v1/channels/<channel>/: WhatsApp templates, SMS sender IDs and DLT templates."
+description: "Each channel's own features on the API, under /v1/channels/<channel>/: WhatsApp templates and Flows, SMS sender IDs and DLT templates."
 ---
 
 Most of the API is the same whatever the channel. Some things belong to one channel —
-WhatsApp's message templates and Meta's approval, the SMS sender IDs and DLT templates
+WhatsApp's message templates and Meta's approval, WhatsApp Flows, the SMS sender IDs and DLT templates
 operators register. Those are under `/v1/channels/<channel>/…`, with the same keys,
 errors and conventions as the rest.
 
@@ -26,6 +26,49 @@ has approved. Manage them here, then use them in [messages](/developers/messages
 Meta reviews every new template and every edit: it is `pending`, and can't be sent,
 until approved. On a number FireFlo hosts for you, you see and change only the templates
 you submitted.
+
+## WhatsApp Flows
+
+A **Flow** is a form that opens inside WhatsApp. Build and publish one here or in the
+panel, put it on a template's **Open a Flow** button, and read the answers people give.
+See [WhatsApp Flows](/channels/whatsapp-flows) for how they work.
+
+| | |
+| :--- | :--- |
+| [`GET`, `POST /v1/channels/whatsapp/flows`](/api-reference/whatsapp/list-flows) | Your Flows; create a draft from its screens and fields |
+| [`GET`, `PATCH`, `DELETE …/flows/{flow_id}`](/api-reference/whatsapp/get-flow) | Read one; change a draft, or any Flow's settings for its answers; delete a draft |
+| [`POST …/flows/{flow_id}/publish`](/api-reference/whatsapp/publish-flow) | Publish a draft. A published Flow is never changed |
+| [`POST …/flows/{flow_id}/copy`](/api-reference/whatsapp/copy-flow) | Copy it as a new draft: the next version |
+| [`POST …/flows/{flow_id}/withdraw`](/api-reference/whatsapp/withdraw-flow) | Withdraw a published Flow so it can no longer be sent |
+| [`GET …/flows/{flow_id}/answers`](/api-reference/whatsapp/list-flow-answers) | Each completed Flow, with every answer; [one of them](/api-reference/whatsapp/get-flow-answer) |
+
+Reading needs `whatsapp.flows:read`; everything else `whatsapp.flows:write`. With a test
+key, publishing, withdrawing and deleting never reach WhatsApp. Designing a Flow with AI
+is not offered over the API.
+
+**Sending.** A template with a Flow button is sent like any template, and needs nothing
+extra: the Flow goes with it. Inside the 24-hour window, a
+[message](/developers/messages-with-failover#a-whatsapp-flow) can send the Flow itself.
+
+**When someone completes one**, the `flow.completed` webhook says so:
+
+```json
+{
+  "flow": { "id": "k7m2p9qx4r", "name": "Loan enquiry" },
+  "answer_id": 4821,
+  "contact": { "id": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42", "number": "+919876500101" },
+  "origin": "template",
+  "broadcast": { "id": "8b1d4f2a-6c3e-4a9b-b7d5-2e0f1c9a8d34", "name": "December loan offer" },
+  "message_id": 918273,
+  "answers": { "full_name": "Ravi Kumar", "amount": "200000", "call_time": "Evening" },
+  "skipped": []
+}
+```
+
+`origin` says where the Flow came from: `template`, `chat` (the Inbox), `agent`, `test`,
+`api` or `outside`. A Flow sent from outside OMNI comes with `flow` null. `skipped`
+names the answers that were not saved to the contact; why is in the answer's
+`skipped_reasons`, from [`GET …/answers/{answer_id}`](/api-reference/whatsapp/get-flow-answer).
 
 ## SMS sender IDs and DLT templates
 

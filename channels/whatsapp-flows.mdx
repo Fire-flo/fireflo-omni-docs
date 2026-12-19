@@ -1,0 +1,252 @@
+---
+title: "WhatsApp Flows"
+description: "How to build a WhatsApp Flow — a form that opens inside WhatsApp — test and publish it, put it on a template or send it in a chat, read the answers, save them to contacts in a segment, and hand a completed Flow to an AI Agent or a person."
+---
+
+A **Flow** is a form that opens inside WhatsApp. The person taps a button in your message,
+fills in one or more screens of fields — a name, a date, a choice, a consent tick — and
+sends it, without leaving the chat. The answers come back to OMNI.
+
+**The plan must include WhatsApp.** Flows are under **WhatsApp → Message templates**, in
+the **Flows** tab beside **Templates**. With the [AI Agents](/batteries/ai-agents)
+battery, you can also design a Flow with AI, hand a completed Flow to an agent, and let an
+agent send Flows.
+
+## The Flows list
+
+The **Flows** tab lists the Flows built here, and the Flows already in your WhatsApp
+Business account. **Refresh** reads the Flows from WhatsApp Manager again. Search by name,
+or filter by state.
+
+Each row shows the Flow's **Kind**, its **State**, how many approved templates use it
+(**Used by**) and its **Answers, 30 days**. **Preview** opens WhatsApp's own preview of
+the Flow; **Use in a template** starts a new template with the Flow's button already on
+it.
+
+| State | Meaning |
+| :--- | :--- |
+| **Draft** | Being built. It can be previewed, and sent to your own number as a test, but not put on a template or sent to customers. |
+| **Published** | In WhatsApp, ready to send. It can no longer be changed. |
+| **Limited** | WhatsApp allows it 10 messages an hour. It still goes to one person at a time, but not in a broadcast. |
+| **Blocked** | WhatsApp blocked it. It can't be sent. |
+| **Withdrawn** | Withdrawn in WhatsApp Manager. It can't be sent. |
+
+**Flows made in WhatsApp Manager** are listed too, marked **Made in WhatsApp Manager**.
+One that uses parts the builder doesn't know opens read only. One that talks to your own
+server while it is open is listed as **Not supported yet** and can't be used.
+
+On a number FireFlo hosts for you, you see only the Flows your account built in OMNI.
+
+## Build a Flow
+
+Choose **New Flow**. Give it a **Flow name** and a **Kind**: Lead form, Appointment,
+Survey, Sign up or Other. The builder shows the fields on the left and the screen as a
+phone shows it.
+
+<Steps>
+  <Step title="Add fields">
+    Drag a field onto the screen, or tap it to add it. Drag a field up or down to
+    reorder it, or tap it and use **Move up** / **Move down**. Tap a field to edit its
+    **Label**, its choices (**Choices, one per line**) and whether it is **Required**.
+  </Step>
+  <Step title="Add screens">
+    **+ Screen** adds a screen, up to 10. Screens run in a straight line, first to last.
+    Each screen has a **Title** and a **Button at the bottom**: empty, it reads
+    **Continue**, and on the last screen **Submit**, which sends the answers.
+  </Step>
+  <Step title="Save the draft">
+    **Save draft** keeps it. WhatsApp's limits are checked as you build: label lengths,
+    the number of fields on a screen, and one button at the bottom.
+  </Step>
+</Steps>
+
+There are twelve kinds of field. The first two only show words; the others are
+answers.
+
+| Field | What the person does |
+| :--- | :--- |
+| **Heading** | Reads a heading |
+| **Text** | Reads a paragraph |
+| **Short answer** | Types a line of text |
+| **Long answer** | Types several lines |
+| **Phone number** | Types a phone number |
+| **Email** | Types an email address |
+| **Number** | Types a number |
+| **Date** | Picks a date |
+| **Dropdown** | Picks one choice from a list |
+| **Pick one** | Picks one of a few choices |
+| **Pick several** | Ticks any of a few choices |
+| **Consent tick** | Ticks a box to agree |
+
+### Design with AI
+
+With the AI Agents battery, the builder shows **Design with AI**. **Describe the form**
+in your own words and choose **Draft the Flow**. Or, on what you have: **Make it
+shorter**, **Translate to** a language you name, or **Add a confirmation screen**. The
+draft is checked against WhatsApp's rules like one you built by hand; review it before
+you publish. It uses AI credits, like an agent's reply.
+
+## Test, publish and new versions
+
+- **Send a test to me** sends the Flow, draft or published, to your own WhatsApp number.
+  It goes inside the [24-hour window](/channels/whatsapp#conversations-and-the-24-hour-window):
+  send any message to your business number from your phone first.
+- **Preview** opens WhatsApp's preview of the Flow.
+- **Publish** sends it to WhatsApp, after asking. WhatsApp checks it; if it finds a
+  problem, the Flow stays a draft and OMNI says what WhatsApp found.
+
+<Warning>
+  A published Flow can't be changed. **Copy as a new draft** makes the next version: a
+  new draft with the same screens and settings. Templates already carrying the old Flow
+  keep it.
+</Warning>
+
+**Delete** removes a draft, after asking. A published Flow can't be deleted; it can be
+withdrawn in WhatsApp Manager, and is then refused wherever it is sent.
+
+## Put a Flow on a template
+
+A template can carry one **Open a Flow** button. In the template builder, add the button,
+choose one of your published Flows and the screen it opens at (its first, unless you
+choose another), and write the button's words. **Use in a template** on the Flows list
+does the same in one step. The template then goes to Meta for approval like any other.
+See [WhatsApp templates](/channels/whatsapp-templates).
+
+- A template takes one Flow button.
+- An authentication (one-time code) template can't carry one.
+- The button shows in every preview, on the template's page as **Open a Flow**, and on
+  Send and in a broadcast as **▤ Opens** and the Flow's name.
+
+**Sending a template with a Flow button needs nothing extra** — on Send, in a broadcast,
+from the Inbox or through the OMNI API. Each message carries its own link to the Flow,
+so the answers come back to the right person and the right broadcast.
+
+Before a send, OMNI checks the Flow behind the template:
+
+| The Flow is | One person | A broadcast |
+| :--- | :--- | :--- |
+| Published | Sent | Sent |
+| Limited | Sent | Refused: WhatsApp allows it 10 messages an hour |
+| Withdrawn or Blocked | Refused | Refused |
+
+A broadcast checks again as it sends: messages not yet sent fail with the reason if the
+Flow is withdrawn, blocked or limited in the meantime.
+
+## Send a Flow in a chat
+
+Inside the 24-hour window, the Inbox can send the Flow itself. In the reply box, choose
+**⋯ → Flow**, pick one of your published Flows, write the **Button text** (up to 30
+characters, no emoji) and the **Message** above it (up to 1,024 characters), and
+**Send**. The thread shows the message with **▤** and the Flow's name.
+
+When the window is closed, a Flow can't be sent this way: send a template with a Flow
+button instead.
+
+## The answers
+
+<Note>
+  Whatever else the Flow does, a completed Flow on your own or a hosted number is always saved in the person's
+  [Inbox](/using/inbox) conversation: each question with its answer, which Flow it was,
+  and where it came from — a template, a broadcast, the Inbox (and who sent it), an AI
+  Agent, a test, the OMNI API, or **Flow sent from outside OMNI**. The Inbox list's
+  **Completed a Flow** filter finds them.
+</Note>
+
+Each Flow has its own **Answers**: one row per completed Flow, with the contact, the time,
+where it came from, and each answer in its own column. Choose a period, or one broadcast.
+**Export (CSV)** gives the same rows as a spreadsheet.
+
+A broadcast of a template with a Flow button shows **Flow completed** on its
+[report](/using/broadcasts): how many people completed it, and their share of the
+messages delivered, with **See the answers** and **Export answers (CSV)**.
+
+### Save answers to contacts in a segment
+
+On a Flow's **After it is completed**, **Save answers to contacts in segment** picks one
+of your [segments](/using/contacts#segments-fields-and-tags) (**Don't save** is the default). Once a segment is chosen, each answer
+gets a field to go into — **Name**, **Email**, or one of that segment's fields — or
+**Don't save**. A change applies to the next Flow completed.
+
+When someone completes the Flow:
+
+- they are added to that segment, or created there if they aren't a contact yet;
+- a contact already in another segment is moved into this one;
+- each mapped answer is written to its field.
+
+An answer that doesn't fit its field — text in a number field, an email address that
+isn't one — is not lost. It is kept with the other answers and marked **Not saved to the
+contact**, with the reason.
+
+## After it is completed
+
+With the AI Agents battery, each Flow says what happens next, under **After it is
+completed**:
+
+| Choice | What happens |
+| :--- | :--- |
+| **Nothing more** | The answers are stored and shown. |
+| **Hand to an AI Agent** | A named agent, or **The agent already handling the chat**, reads the answers and acts. Add **What the agent should do (optional)**, and choose the **Answers the agent gets**: **All answers** or **Only chosen answers**. |
+| **Assign to a person** | The agents working the contact pause, and the chat is left with your team. |
+
+If a person has taken over the conversation, the agent stays out and the chat stays
+with that person. The agent's work on a Flow's answers uses AI credits, like its replies.
+
+An agent can also be allowed to **Send a Flow**: see
+[AI Agents](/batteries/ai-agents#actions).
+
+## On a shared number
+
+An account on a [shared number](/channels/whatsapp#how-you-connect) has no Flows of its
+own and no builder. It can send a template with a Flow button that was
+[shared with it](/channels/whatsapp-templates#templates-on-a-shared-number), like any
+shared template. A shared number is send-only, so its completed Flows open no Inbox
+conversation. They are kept for the account that sent the template, and counted under
+**Flow completed** on its broadcast's report, with the answers.
+
+## Limits
+
+| | Limit |
+| :--- | :--- |
+| Screens in a Flow | Up to 10, in a straight line |
+| Fields on a screen | Up to 48 |
+| Consent ticks on a screen | Up to 5 |
+| Flow name | Up to 200 characters |
+| Screen title | Up to 30 characters |
+| Button at the bottom of a screen | Up to 35 characters |
+| Heading / Text | Up to 80 / 4,096 characters |
+| Label of a Short answer, Long answer, Phone number, Email, Number or Dropdown | Up to 20 characters |
+| Label of a Date | Up to 40 characters |
+| Label of a Pick one or Pick several | Up to 30 characters |
+| Label of a Consent tick | Up to 120 characters |
+| Choices | Dropdown up to 200; Pick one and Pick several up to 20; each up to 30 characters |
+| Flow buttons on a template | One; none on an authentication template |
+| A Flow sent in a chat | Message up to 1,024 characters; button up to 30, no emoji |
+| A Limited Flow | 10 messages an hour, set by WhatsApp |
+
+## Not included
+
+- Rules that show or hide a field, or jump to another screen depending on an answer.
+  Screens always run first to last.
+- Photo and document upload fields.
+- Flows that read or write data on your own server while they are open.
+- Filling in the first screen ahead of time when you send.
+
+## From your own software
+
+The OMNI API [lists](/api-reference/whatsapp/list-flows),
+[creates](/api-reference/whatsapp/create-flow), [changes](/api-reference/whatsapp/update-flow),
+[publishes](/api-reference/whatsapp/publish-flow), [copies](/api-reference/whatsapp/copy-flow),
+[withdraws](/api-reference/whatsapp/withdraw-flow) and
+[deletes](/api-reference/whatsapp/delete-flow) Flows, and reads their
+[answers](/api-reference/whatsapp/list-flow-answers). Its
+[messages](/developers/messages-with-failover#a-whatsapp-flow) send a Flow in an open chat,
+and the [`flow.completed`](/api-reference/scopes-and-events#webhook-events) webhook tells
+you each time one is completed. Designing with AI is not offered over the API.
+
+## Who may
+
+| To | Permission | Roles by default |
+| :--- | :--- | :--- |
+| See Flows, preview them, send a test, and send a Flow in the Inbox | Send messages | Owner, Admin, Support |
+| Build, publish, copy and delete Flows, and change **After it is completed** | Manage WhatsApp message templates | Owner, Admin |
+| See and export a Flow's answers | View the message log and delivery reports | Owner, Admin, Support, Viewer |

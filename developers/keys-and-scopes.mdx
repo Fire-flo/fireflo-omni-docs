@@ -61,7 +61,7 @@ A key may only do what its scopes allow. A request outside them is refused with
 | `calls:read`, `calls:write` | Read calls; ring people |
 | `senders:read`, `usage:read` | See senders; see usage and balance |
 | `webhooks:read`, `webhooks:write` | Manage webhook endpoints |
-| `whatsapp.templates:*`, `sms.senders:*`, `sms.templates:*` | A channel's own features ([extensions](/developers/channel-extensions)) |
+| `whatsapp.templates:*`, `whatsapp.flows:*`, `sms.senders:*`, `sms.templates:*` | A channel's own features ([extensions](/developers/channel-extensions)) |
 
 `GET /v1/me` needs no scope: any key may ask who it is.
 

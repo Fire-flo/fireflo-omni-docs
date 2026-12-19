@@ -1,0 +1,395 @@
+---
+title: "POST /v1/channels/whatsapp/flows"
+description: "Create a draft WhatsApp Flow from its screens and fields."
+---
+
+Creates a draft Flow. It is checked against WhatsApp's rules first; a refusal names the screen and the field at fault. Nothing goes to WhatsApp until you [publish](/api-reference/whatsapp/publish-flow) it. An account on a shared number can't create Flows.
+
+<Note>Needs the `whatsapp.flows:write` scope.</Note>
+
+## Body
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `name` | string | Yes | Up to 200 characters. |
+| `kind` | string | No | `lead_form`, `appointment`, `survey`, `sign_up` or `other` (the default). |
+| `design` | object | Yes | `{"screens": [...]}`: up to 10 screens, shown first to last. |
+
+### The design
+
+Each screen has:
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | string | No | Capital letters and underscores, up to 40, not `SUCCESS`. Empty: `SCREEN_A`, `SCREEN_B`… in order. |
+| `title` | string | Yes | Up to 30 characters. |
+| `button` | string | No | The button at the bottom, up to 35 characters. Empty: `Continue`, and `Submit` on the last screen, which sends the answers. |
+| `fields` | array | Yes | At least one; up to 48 on a screen. |
+
+Each field has:
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `kind` | string | Yes | One of the kinds below. |
+| `label` | string | Yes | The words shown; its longest is below. |
+| `name` | string | No | The answer's name: a letter, then letters, digits and underscores, up to 40, each used once in the Flow. Empty: made from the label. Not for `head` and `text`. |
+| `required` | boolean | No | Whether it must be filled in. |
+| `options` | array of strings | For `drop`, `radio`, `check` | The choices, each up to 30 characters, none twice. |
+
+| `kind` | What it is | Longest `label` |
+| :--- | :--- | :--- |
+| `head` | A heading (no answer) | 80 |
+| `text` | A paragraph (no answer) | 4096 |
+| `input` | Short answer | 20 |
+| `area` | Long answer | 20 |
+| `phone` | Phone number | 20 |
+| `email` | Email | 20 |
+| `number` | Number | 20 |
+| `date` | Date | 40 |
+| `drop` | Dropdown, up to 200 options | 20 |
+| `radio` | Pick one, up to 20 options | 30 |
+| `check` | Pick several, up to 20 options | 30 |
+| `optin` | Consent tick, up to 5 on a screen | 120 |
+
+A Flow must ask at least one thing. Showing or hiding a field, jumping between screens on an answer, and photo or document uploads are not offered.
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://api.fireflo.au/v1/channels/whatsapp/flows \
+  -H "Authorization: Bearer $OMNI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Loan enquiry",
+    "kind": "lead_form",
+    "design": {
+      "screens": [
+        {
+          "id": "ABOUT_YOU",
+          "title": "About you",
+          "button": "Continue",
+          "fields": [
+            {
+              "kind": "head",
+              "label": "Tell us about you"
+            },
+            {
+              "kind": "input",
+              "name": "full_name",
+              "label": "Full name",
+              "required": true
+            },
+            {
+              "kind": "email",
+              "name": "email",
+              "label": "Email"
+            }
+          ]
+        },
+        {
+          "id": "YOUR_LOAN",
+          "title": "Your loan",
+          "button": "Submit",
+          "fields": [
+            {
+              "kind": "number",
+              "name": "amount",
+              "label": "Amount",
+              "required": true
+            },
+            {
+              "kind": "radio",
+              "name": "call_time",
+              "label": "Best time to call",
+              "required": true,
+              "options": [
+                "Morning",
+                "Afternoon",
+                "Evening"
+              ]
+            },
+            {
+              "kind": "optin",
+              "name": "may_call",
+              "label": "You may call me about this loan"
+            }
+          ]
+        }
+      ]
+    }
+  }'
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.post(
+    "https://api.fireflo.au/v1/channels/whatsapp/flows",
+    headers={"Authorization": f"Bearer {os.environ['OMNI_API_KEY']}"},
+    json={
+        "name": "Loan enquiry",
+        "kind": "lead_form",
+        "design": {
+            "screens": [
+                {
+                    "id": "ABOUT_YOU",
+                    "title": "About you",
+                    "button": "Continue",
+                    "fields": [
+                        {
+                            "kind": "head",
+                            "label": "Tell us about you"
+                        },
+                        {
+                            "kind": "input",
+                            "name": "full_name",
+                            "label": "Full name",
+                            "required": True
+                        },
+                        {
+                            "kind": "email",
+                            "name": "email",
+                            "label": "Email"
+                        }
+                    ]
+                },
+                {
+                    "id": "YOUR_LOAN",
+                    "title": "Your loan",
+                    "button": "Submit",
+                    "fields": [
+                        {
+                            "kind": "number",
+                            "name": "amount",
+                            "label": "Amount",
+                            "required": True
+                        },
+                        {
+                            "kind": "radio",
+                            "name": "call_time",
+                            "label": "Best time to call",
+                            "required": True,
+                            "options": [
+                                "Morning",
+                                "Afternoon",
+                                "Evening"
+                            ]
+                        },
+                        {
+                            "kind": "optin",
+                            "name": "may_call",
+                            "label": "You may call me about this loan"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+)
+print(response.status_code, response.json())
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/channels/whatsapp/flows", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    "name": "Loan enquiry",
+    "kind": "lead_form",
+    "design": {
+      "screens": [
+        {
+          "id": "ABOUT_YOU",
+          "title": "About you",
+          "button": "Continue",
+          "fields": [
+            {
+              "kind": "head",
+              "label": "Tell us about you"
+            },
+            {
+              "kind": "input",
+              "name": "full_name",
+              "label": "Full name",
+              "required": true
+            },
+            {
+              "kind": "email",
+              "name": "email",
+              "label": "Email"
+            }
+          ]
+        },
+        {
+          "id": "YOUR_LOAN",
+          "title": "Your loan",
+          "button": "Submit",
+          "fields": [
+            {
+              "kind": "number",
+              "name": "amount",
+              "label": "Amount",
+              "required": true
+            },
+            {
+              "kind": "radio",
+              "name": "call_time",
+              "label": "Best time to call",
+              "required": true,
+              "options": [
+                "Morning",
+                "Afternoon",
+                "Evening"
+              ]
+            },
+            {
+              "kind": "optin",
+              "name": "may_call",
+              "label": "You may call me about this loan"
+            }
+          ]
+        }
+      ]
+    }
+  }),
+});
+console.log(response.status, await response.json());
+```
+
+</CodeGroup>
+
+## Response
+
+`201 Created` — the draft, in full.
+
+```json
+{
+  "id": "k7m2p9qx4r",
+  "name": "Loan enquiry",
+  "status": "draft",
+  "kind": "lead_form",
+  "source": "omni",
+  "screens": [
+    {
+      "id": "ABOUT_YOU",
+      "title": "About you"
+    },
+    {
+      "id": "YOUR_LOAN",
+      "title": "Your loan"
+    }
+  ],
+  "fields": [
+    {
+      "name": "full_name",
+      "label": "Full name",
+      "kind": "input"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "kind": "email"
+    },
+    {
+      "name": "amount",
+      "label": "Amount",
+      "kind": "number"
+    },
+    {
+      "name": "call_time",
+      "label": "Best time to call",
+      "kind": "radio"
+    },
+    {
+      "name": "may_call",
+      "label": "You may call me about this loan",
+      "kind": "optin"
+    }
+  ],
+  "supported": true,
+  "after": "none",
+  "save_segment": "",
+  "created": "2026-12-19T10:02:11+05:30",
+  "updated": "2026-12-19T10:02:11+05:30",
+  "design": {
+    "screens": [
+      {
+        "id": "ABOUT_YOU",
+        "title": "About you",
+        "button": "Continue",
+        "fields": [
+          {
+            "kind": "head",
+            "label": "Tell us about you"
+          },
+          {
+            "kind": "input",
+            "name": "full_name",
+            "label": "Full name",
+            "required": true
+          },
+          {
+            "kind": "email",
+            "name": "email",
+            "label": "Email"
+          }
+        ]
+      },
+      {
+        "id": "YOUR_LOAN",
+        "title": "Your loan",
+        "button": "Submit",
+        "fields": [
+          {
+            "kind": "number",
+            "name": "amount",
+            "label": "Amount",
+            "required": true
+          },
+          {
+            "kind": "radio",
+            "name": "call_time",
+            "label": "Best time to call",
+            "required": true,
+            "options": [
+              "Morning",
+              "Afternoon",
+              "Evening"
+            ]
+          },
+          {
+            "kind": "optin",
+            "name": "may_call",
+            "label": "You may call me about this loan"
+          }
+        ]
+      }
+    ]
+  },
+  "save_to_contact": {},
+  "after_agent": "",
+  "after_instruction": "",
+  "unsupported_reason": ""
+}
+```
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 400 | `invalid_request` | The name, kind or design breaks a rule; the message names the screen, and `field` the field (`design` for a screen). |
+| 403 | `not_permitted` | The account sends from a shared number, which has no Flows of its own, or hasn't set up WhatsApp. |
+| 404 | `channel_off` | The account doesn't have WhatsApp on. |
+| 400 | `invalid_json` | The body isn't valid JSON. |
+| 403 | `scope_missing` | The key doesn't have the `whatsapp.flows:write` scope. |
+
+Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

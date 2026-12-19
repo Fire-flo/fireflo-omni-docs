@@ -22,7 +22,7 @@ Sends one message to one person, with failover: each of its steps names a channe
 | `expires_in` | integer | No | Seconds, from 60 to 604800: stop trying after this. |
 | `shorten_links` | boolean | No | With the Short links module: `false` sends web addresses as written. Your account's default otherwise. |
 
-What each channel takes as content: **SMS** `{"text"}`, and optionally `sender` (one of your sender IDs) and `message_type` (one of your SMS types) — without them it goes from your default sender with your first type; **WhatsApp** `{"text"}` inside the 24-hour window, and `{"template", "language", "params"}` (an approved WhatsApp template and its values, in order) outside it. A message to someone who has asked not to be contacted fails at once on every channel; one inside their quiet hours is `postponed` until they end.
+What each channel takes as content: **SMS** `{"text"}`, and optionally `sender` (one of your sender IDs) and `message_type` (one of your SMS types) — without them it goes from your default sender with your first type; **WhatsApp** `{"text"}` inside the 24-hour window — or one of your published Flows, `{"type": "flow", "flow", "body", "button"}` (see [A WhatsApp Flow](/developers/messages-with-failover#a-whatsapp-flow)) — and `{"template", "language", "params"}` (an approved WhatsApp template and its values, in order) outside it. A message to someone who has asked not to be contacted fails at once on every channel; one inside their quiet hours is `postponed` until they end.
 
 Send an `Idempotency-Key` header to make a retry safe: the same key with the same body is answered once, and the first answer repeated (with `Idempotent-Replayed: true`).
 
@@ -179,7 +179,7 @@ Why a message failed, in `error.code`:
 
 When every attempt was refused for one and the same reason, the message fails with that reason's code (for example `no_units` or `insufficient_balance`), not `no_channel_left`. See [Why a send was refused](/developers/errors#why-a-send-was-refused).
 
-An attempt is `refused` when its channel can't take the message now and the next step runs at once. Its `code` says why: `channel_off`, `no_content`, `window_closed` (WhatsApp's 24-hour window is closed and no approved template was given), `no_dlt_match` (the SMS text fills in none of your registered DLT templates), `invalid_message_type` (the SMS `message_type` isn't one of your types), `not_permitted` (also for a number in a country the account may not send to, or that has no price), `provider_refused`, or one of the account and money codes under [Why a send was refused](/developers/errors#why-a-send-was-refused).
+An attempt is `refused` when its channel can't take the message now and the next step runs at once. Its `code` says why: `channel_off`, `no_content`, `window_closed` (WhatsApp's 24-hour window is closed and no approved template was given, or a Flow was sent outside it), `invalid_flow` (the WhatsApp Flow isn't published, was withdrawn or blocked, or its `body` or `button` breaks the limits), `no_dlt_match` (the SMS text fills in none of your registered DLT templates), `invalid_message_type` (the SMS `message_type` isn't one of your types), `not_permitted` (also for a number in a country the account may not send to, or that has no price), `provider_refused`, or one of the account and money codes under [Why a send was refused](/developers/errors#why-a-send-was-refused).
 
 ## Errors
 

@@ -1,0 +1,67 @@
+---
+title: "DELETE /v1/channels/whatsapp/flows/{flow_id}"
+description: "Delete a draft WhatsApp Flow."
+---
+
+Deletes a draft, and its copy in WhatsApp once it has one. A published Flow can't be deleted: [withdraw](/api-reference/whatsapp/withdraw-flow) it instead.
+
+<Note>Needs the `whatsapp.flows:write` scope.</Note>
+
+<Note>With a test key (`ff_test_…`) nothing goes to WhatsApp: the answer is `202` with `"test": true` and `"sent": false`, and the Flow is left as it was.</Note>
+
+## Path parameters
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `flow_id` | string | Yes | The Flow's `id`, from the list. |
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X DELETE https://api.fireflo.au/v1/channels/whatsapp/flows/k7m2p9qx4r \
+  -H "Authorization: Bearer $OMNI_API_KEY"
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.delete(
+    "https://api.fireflo.au/v1/channels/whatsapp/flows/k7m2p9qx4r",
+    headers={"Authorization": f"Bearer {os.environ['OMNI_API_KEY']}"},
+)
+print(response.status_code)
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/channels/whatsapp/flows/k7m2p9qx4r", {
+  method: "DELETE",
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+  },
+});
+console.log(response.status);
+```
+
+</CodeGroup>
+
+## Response
+
+`204 No Content` — no body.
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 404 | `not_found` | No Flow of this account's has that id. |
+| 400 | `invalid_request` | The Flow isn't a draft. |
+| 404 | `channel_off` | The account doesn't have WhatsApp on. |
+| 409 | `provider_refused` | WhatsApp didn't delete it; the message gives WhatsApp's reason. |
+| 403 | `scope_missing` | The key doesn't have the `whatsapp.flows:write` scope. |
+
+Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

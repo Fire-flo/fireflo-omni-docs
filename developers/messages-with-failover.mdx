@@ -123,7 +123,7 @@ channel instead of a template — or as well, to change one part of it:
 | Channel | What `content` may hold |
 | :--- | :--- |
 | SMS | `text` |
-| WhatsApp | Inside the 24-hour window: `text`, and as well `media`, `buttons` or `list` (see [WhatsApp media and buttons](#whatsapp-media-and-buttons)). Outside it: `template`, `language`, `params` — an approved WhatsApp template |
+| WhatsApp | Inside the 24-hour window: `text`, and as well `media`, `buttons` or `list` (see [WhatsApp media and buttons](#whatsapp-media-and-buttons)), or a Flow (see [A WhatsApp Flow](#a-whatsapp-flow)). Outside it: `template`, `language`, `params` — an approved WhatsApp template |
 | RCS | `template` — the name of an RCS template approved on the bot that serves the person's country — and its `values` by name (or `params` in order). The number's country picks the bot; a number with no RCS route, or a template not approved on that bot, is refused (`no_rcs_route`, `not_approved`) and the next step runs |
 | Voice (`voice`) | `ivr` — the id of one of your IVRs to ring them into — or `voice_agent`, one of your voice agents to call them; and `variables`, what the IVR or agent says back. Ids from [`GET /v1/calls/targets`](/api-reference/calls/targets) |
 
@@ -155,6 +155,37 @@ the next step runs.
 A step is also refused when the link can't be fetched, isn't public or is too large
 (`media_unavailable`), or when the buttons or list break WhatsApp's limits
 (`invalid_content`).
+
+### A WhatsApp Flow
+
+Inside the 24-hour window, a WhatsApp step can send one of your published
+[Flows](/channels/whatsapp-flows) — a form that opens inside WhatsApp:
+
+```json
+"whatsapp": {
+  "type": "flow",
+  "flow": "k7m2p9qx4r",
+  "body": "Tell us about the loan you need. It takes a minute.",
+  "button": "Start"
+}
+```
+
+| Field | What it is |
+| :--- | :--- |
+| `type` | `flow` |
+| `flow` | The Flow's id, from [`GET /v1/channels/whatsapp/flows`](/api-reference/whatsapp/list-flows). It must be published (or Limited, which WhatsApp allows 10 messages an hour) |
+| `body` | The message above the button, up to 1,024 characters |
+| `button` | The button's words, up to 30 characters, no emoji |
+
+Outside the window a Flow can't go this way: the step is refused with `window_closed`,
+and the next step runs. To reach someone outside it, send an approved template that has a
+Flow button — as `template`, like any template, without `"type": "flow"`; the Flow goes
+with it. WhatsApp content with `"type": "flow"` never falls back to a `template` given
+beside it. A
+Flow that isn't yours is refused with `not_found`; one that isn't published, is withdrawn
+or blocked, or can't be used, and a `body` or `button` that breaks the limits, with
+`invalid_flow`. When someone completes the Flow, the
+[`flow.completed`](/api-reference/scopes-and-events#webhook-events) webhook says so.
 
 ## Consent and quiet hours
 

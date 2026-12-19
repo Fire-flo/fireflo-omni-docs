@@ -2550,6 +2550,278 @@
         ]
       }
     },
+    "/v1/channels/whatsapp/flows": {
+      "get": {
+        "operationId": "whatsapp_list_flows",
+        "description": "Your WhatsApp Flows (forms that open inside WhatsApp), newest first.",
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "whatsapp_create_flow",
+        "description": "A new draft Flow: name, kind (lead_form, appointment, survey, sign_up or other) and design {screens: [{id, title, button, fields: [{kind, name, label, required, options}]}]}. A refusal names the screen and field.",
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "201": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/flows/{flow_id}": {
+      "get": {
+        "operationId": "whatsapp_get_flow",
+        "description": "One Flow with its design and where its answers are saved.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "whatsapp_patch_flow",
+        "description": "Change a draft's name, kind or design; what happens after it is completed (after, after_agent, after_instruction) and where answers are saved (save_segment, save_to_contact) any time.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "whatsapp_delete_flow",
+        "description": "Delete a draft Flow.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/flows/{flow_id}/answers": {
+      "get": {
+        "operationId": "whatsapp_list_flow_answers",
+        "description": "Completed Flows, newest first: from, to, broadcast, contact, limit and starting_after (or cursor). Every answer, and which were not saved to the contact (skipped).",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/flows/{flow_id}/answers/{answer_id}": {
+      "get": {
+        "operationId": "whatsapp_get_flow_answer",
+        "description": "One completed Flow.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "answer_id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/flows/{flow_id}/copy": {
+      "post": {
+        "operationId": "whatsapp_copy_flow",
+        "description": "Copy a Flow as a new draft (the next version).",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "201": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/flows/{flow_id}/publish": {
+      "post": {
+        "operationId": "whatsapp_publish_flow",
+        "description": "Publish a draft to WhatsApp. A published Flow is never changed.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/channels/whatsapp/flows/{flow_id}/withdraw": {
+      "post": {
+        "operationId": "whatsapp_withdraw_flow",
+        "description": "Withdraw a published Flow: it can no longer be sent, and templates carrying it are refused.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "flow_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "channels"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/v1/channels/whatsapp/templates": {
       "get": {
         "operationId": "whatsapp_list_templates",
