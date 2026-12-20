@@ -1,0 +1,326 @@
+---
+title: "Hand over a chat to a person by link"
+description: "How to give a customer's WhatsApp chat to someone without an OMNI sign-in: set it up, add people and groups, start a hand-over, what the person sees on their page, what your team sees in the Inbox, limits and the wait queue, and the Sessions list."
+---
+
+**Hand-over by link** gives a customer's WhatsApp chat to a **hand-over person**: someone
+with a name and a WhatsApp number, but no OMNI sign-in and no seat. They get a link on
+their own WhatsApp, open it, and answer the customer from a page in their browser. When
+they are done, they give the chat back.
+
+It suits people who answer customers now and then but don't work in the Inbox: a branch
+manager, a field sales person, a specialist, a partner. Each hand-over is a **session**
+with a link of its own, and their WhatsApp number is how they sign in.
+
+**The plan must include WhatsApp, on your own number.** An account on a
+[shared number](/channels/whatsapp#how-you-connect) has no Inbox for WhatsApp, so it can't
+hand chats over by link. It works on WhatsApp chats only, and works with or without
+[AI Agents](/batteries/ai-agents).
+
+Everything is under **Inbox → Automation → Hand-over by link**, with two views:
+**Set-up** and **Sessions**.
+
+## Set it up
+
+<Steps>
+  <Step title="Submit the three templates">
+    Your number can't write freely to someone who hasn't messaged it in the last 24
+    hours, so the link, the sign-in code and the number confirmation go as WhatsApp
+    templates. Under **Three WhatsApp templates, made for you**, press **Set up**: OMNI
+    submits all three to WhatsApp for approval and switches hand-over by link on.
+
+    | Template | Category | What it says |
+    | :--- | :--- | :--- |
+    | **Hand-over link** | Utility | `New chat for you. Customer: {{1}}. Why: {{2}}.` and an **Open chat** button |
+    | **Sign-in code** | Authentication | WhatsApp's own code wording and a **Copy code** button |
+    | **Confirm the number** | Utility | `{{1}} added this WhatsApp number to take chats by link. Press Confirm if the number is yours.` and a **Confirm** button |
+
+    Each shows its state: **Approved**, **Waiting for approval**, **Rejected** or **Not
+    submitted**. Hand-over by link works once WhatsApp has approved all three; until then
+    the tab says why it isn't ready. **Set up** is offered again if a template is missing
+    or was refused, and submits only the ones missing. The templates are in English. They
+    show in **WhatsApp → Templates** as system templates, and can't be deleted while
+    hand-over by link is on.
+  </Step>
+  <Step title="Add groups">
+    Under **Groups**, **Add a group**, such as Sales, Support or a branch. A hand-over to a
+    group goes to the next free person in it. Group names are unique on the account.
+  </Step>
+  <Step title="Add people">
+    Under **Hand-over people**, **Add a person**: their **Name** (as the customer and your
+    team see it, "Ravi K."), their **WhatsApp number** with the country code (the link
+    and the sign-in code go there), their **Groups** (at least one), and, if they need
+    one, their own **Most open chats at a time**.
+  </Step>
+  <Step title="The person confirms their number">
+    A new person gets one WhatsApp message asking them to confirm the number. They press
+    **Confirm**, or reply "ok" or "yes". Until then they show as **Not confirmed yet** and
+    get no chats. **Send the confirm message again** sends it once more. Changing a
+    person's number asks them to confirm again.
+  </Step>
+</Steps>
+
+The **Hand-over people** list shows each person's masked number, their groups, whether
+they are **Taking chats** (**Yes**, **Away**, **Off** or **Not confirmed yet**) and how
+many chats they have open now ("3 of 5 open" when a limit applies). The full number is
+shown only on the edit form, to those who may change the set-up.
+
+A person is **Taking chats**, **Away** (their own choice; they can say "back" on
+WhatsApp) or **Off: given no chats** (set by your team).
+
+## Start a hand-over
+
+A hand-over can start in five ways. Each one is a session, and each leaves a line in the
+conversation saying who handed it to whom and why.
+
+| From | How |
+| :--- | :--- |
+| **The Inbox** | In a WhatsApp conversation's header, **Hand over by link**. Choose **To**: a group (the next free person in it) or one person; write **Why (the person sees this)**, up to 500 characters; and, if you like, switch on **Tell the customer a colleague is joining**. Then **Send the link**. |
+| **An Inbox rule** | A keyword rule's **Then** has **Hand over by link**: **To** a group. See [Keyword replies](/using/inbox#keyword-replies). |
+| **A WhatsApp Flow** | A Flow's **After it is completed** has **Hand over by link** to a group. The reason is "Completed the Flow" with its name, and the answers are the summary. See [WhatsApp Flows](/channels/whatsapp-flows#after-it-is-completed). |
+| **An AI Agent** | An agent's **Hand over to a person** can go **By link** to a group, with the agent's reason and summary. See [AI Agents](/batteries/ai-agents#hand-over-by-link). |
+| **The OMNI API** | [`POST /v1/conversations/{contact_id}/handover-sessions`](/api-reference/handover/start). See [The Inbox through the API](/developers/conversations#handing-over-by-link). |
+
+**Tell the customer a colleague is joining** sends the customer one line, "Ravi K. from
+our team is joining the chat.", inside their 24-hour window only. Outside it nothing is
+sent, and the conversation says so.
+
+A hand-over is refused, with a sentence saying why, when:
+
+- the chat isn't a WhatsApp chat, or the account is on the shared number;
+- hand-over by link isn't set up, or WhatsApp hasn't approved its templates yet;
+- the chat already has a hand-over under way, or is already waiting for one;
+- the person chosen hasn't confirmed their number, or isn't taking chats;
+- nobody in the group is taking chats ("Nobody in Sales is taking chats now.");
+- everyone who could take it is at their limit and the wait queue is off (see
+  [below](#the-limit-per-person-and-the-wait-queue));
+- **Hand over only in working hours** is on and it is outside them.
+
+From an Inbox rule, a Flow or an AI Agent, a refused hand-over goes to the team instead,
+and the conversation says why it didn't go by link.
+
+## Who gets it
+
+A hand-over to one person goes to that person. A hand-over to a group goes to someone in
+it who is taking chats, has confirmed their number and is under their limit, picked by
+**Who gets the next chat in a group**:
+
+- **The person with the fewest open chats** (the default), or
+- **Each person in turn**.
+
+When the hand-over starts, the conversation is unassigned, opened if it was closed, and
+any AI Agent working the contact steps back. Then:
+
+<Steps>
+  <Step title="Not opened in 10 minutes: a reminder">
+    The person gets the link again, starting "Reminder: still waiting." The link sent
+    just before still works too.
+  </Step>
+  <Step title="Not opened in 20 minutes: the next person">
+    The session ends as **Nobody opened**, and a new session with a new link goes to the
+    next person in the group who hasn't had this chat yet.
+  </Step>
+  <Step title="Nobody left: back to the team">
+    When everyone in the group has had it, or the hand-over named one person, the chat
+    goes to the team in the Inbox, unassigned, and the conversation says so.
+  </Step>
+</Steps>
+
+Both times can be changed under **Rules**. If the first link can't be sent at all, the
+session ends at once, the team has the chat and the conversation says why.
+
+## The person's page
+
+The link opens a page made for a phone, with your business's name and logo.
+
+**Signing in.** The page sends a 6-digit code to the person's WhatsApp ("the number
+ending 4410") and asks for it once on each new device ("The code is asked once on this
+phone"). Someone who was forwarded the link can't open the chat without the code. A
+code is valid for 10 minutes and can be sent again after a minute, up to 5 codes an hour.
+After 5 wrong codes the link is locked for 15 minutes, and a line in the conversation
+tells your team. A device already signed in stays signed in.
+
+When **Ask for a code on WhatsApp when the link is opened** is off, the page shows one
+**Open the chat** button instead. Then anyone who has the link can open the customer's
+chat.
+
+**What they see.** The session counts as opened when the person first signs in. Then
+they see:
+
+- the customer's name; their phone number only when **Show the customer's phone number on
+  the page** is on;
+- **Why**, the **Summary**, and the answers of WhatsApp Flows the customer completed;
+- the customer's WhatsApp messages: this conversation, and earlier ones from the last 30
+  days when **Show earlier conversations with this customer** is on (with it off, the last
+  24 hours before the hand-over). New messages appear by themselves every few seconds.
+
+**Replying.** They write in the **Message** box, attach a photo or document, or pick one
+of your **Saved replies** (the Inbox's quick replies). A reply goes from your business
+number exactly like a reply from the Inbox: the same checks, the same charges. In the
+Inbox it shows as "Ravi K. · by link".
+
+**Outside the 24-hour window**, the page says "The customer's 24 hours have passed: only
+an approved message can be sent now." and offers **Pick an approved message**: your
+approved WhatsApp templates whose blanks are words in the message (one with a header
+file or a link to fill isn't offered). With none, the page says to finish and give the
+chat to the team.
+
+**Finishing.** **Finish** opens **Finish this chat**. Under **What happens next** the
+person chooses:
+
+| Choice | What happens |
+| :--- | :--- |
+| **Give it back to the AI Agent** | The AI Agent that stepped back for this hand-over takes the chat again. Offered only when the hand-over paused one. If it can't, the team has the chat. |
+| **Give it to the team in the Inbox** | The chat goes to the team, unassigned. |
+| **Pass it to someone else** | Pass it to someone in a group they choose: a new session and a new link go to the next person there who hasn't had this chat. |
+| **Close the chat** | The conversation is closed. |
+
+**Note for the team (not sent to the customer)** is kept as a note on the contact, which
+your team reads beside the chat, and goes with the summary when the chat is passed on.
+After this the link stops working.
+
+When the session is over, the page shows no customer details, only one line: that the
+chat has ended, that someone from the team has taken it, or that the link has expired
+and a new hand-over sends a new link.
+
+## In the Inbox
+
+While a hand-over is under way, the conversation shows who has it:
+
+- in the list, a pill: **With Ravi K. by link**, **Link sent · not opened 12 min**, or
+  **Waiting for a person · 2nd in line**;
+- over the conversation, a bar: who has it and since when, on how many devices they
+  opened it, and "the AI Agent is paused" when one stepped back;
+- each step as a line in the conversation: handed over, reminded, opened, passed on,
+  finished, and why a hand-over didn't happen.
+
+**Filters** has **Handed over by link**, with its count.
+
+**Replies are held while a person has the chat.** Once the link is sent, the reply box
+says "You can still write an internal note. To reply to the customer, press Take over".
+Templates, files, buttons and Flows sent to that customer from the Inbox are refused the
+same way, so two people don't answer at once. Inbox automation (away message, greeting,
+keyword replies, assigning) stays out of the chat too.
+
+On the bar, at any time:
+
+- **Take over** assigns the chat to you, and you can reply. The person's page closes at
+  once and tells them the team has taken the chat.
+- **End session** stops the link at once, and the chat goes back to the team, unassigned.
+
+Both ask first, and both work while the chat is still waiting in line. An AI Agent that
+stepped back for the hand-over stays paused after either.
+
+## Away and back
+
+A hand-over person can stop and start getting chats themselves: they write **away** or
+**back** to your business number, and get one line in answer. Away, they get no new
+chats; back, they do again, and chats waiting in line may come to them at once. A person
+your team set to **Off** is told to ask the team to switch them back on.
+
+Only "away", "back" and the confirmation are read this way. Anything else a hand-over
+person writes to your number reaches the Inbox like any customer's message.
+
+## The limit per person and the wait queue
+
+**Most open chats per person** limits how many chats one person holds at a time: those
+whose link has been sent or that are open. Blank, the default, means no limit. A person's
+own **Most open chats at a time** replaces it for them. Someone at their limit is skipped
+when the next person is picked.
+
+When everyone who could take a chat is at their limit, what happens depends on **When
+everyone is at their limit, wait in line**:
+
+| Wait queue | What happens |
+| :--- | :--- |
+| **Off** (the default) | The hand-over is refused: "Everyone in Sales is at their limit of 5 chats. Try again shortly or reply yourself." From an Inbox rule, a Flow or an AI Agent, the chat goes to the team. |
+| **On** | The chat waits in line. The Inbox shows **Waiting for a person** and its place in line, the chat stays with the team, and your team can still reply, take it over or end it. The first person to free up gets the link: chats waiting for one person first, then those for a group, oldest first. |
+
+With the queue on, **Tell the customer a colleague is joining** sends "Our team is busy
+right now. Someone will be with you shortly." when the chat starts waiting. A chat that
+waits longer than **Wait in line for at most (minutes)**, 30 by default, goes to the team
+and the conversation says nobody became free.
+
+A group where nobody is taking chats at all is never queued: that is refused as before.
+
+## Sessions
+
+**Sessions**, beside **Set-up**, lists every hand-over, newest first, 50 to a page. It
+starts with five figures:
+
+| Figure | What it counts |
+| :--- | :--- |
+| **Sessions, 7 days** | Hand-overs started in the last 7 days |
+| **Opened within 10 minutes** | The share of those opened within 10 minutes of the link |
+| **Median wait to first reply** | From the link to the person's first reply |
+| **Nobody opened** | Links nobody opened, which went back to the team |
+| **Waiting now** | Chats waiting in line for a free person |
+
+Filter by **State** (**Waiting for a person**, **Open**, **Link sent**, **Finished**,
+**Nobody opened**, **Ended by itself**, **Taken back**) and by **Person**. Each row shows
+when it started, the customer, the person and group (or who passed it on), who started it,
+how long it waited, how long until it was opened, how long it lasted, and how it ended.
+Each row opens the conversation. A row still open or waiting has **End session**; a link
+nobody has opened yet has **Send again**, which sends a new link.
+
+**Export CSV** downloads the list as filtered: started, customer, person, group, started
+by, why, waited, opened after and lasted (in seconds), status, outcome and ended by.
+
+Every sign-in on a link is logged with its time, device and network address. Sessions of
+a removed person stay in the list under their name.
+
+## Settings
+
+Under **Rules**. Changes apply to the next hand-over.
+
+| Setting | Default | Range |
+| :--- | :--- | :--- |
+| **Who gets the next chat in a group** | The person with the fewest open chats | Or each person in turn |
+| **Remind if not opened after (minutes)** | 10 | 1 to 1,440 |
+| **Then give to the next person after (minutes)** | 20 | 2 to 2,880; longer than the reminder |
+| **If nobody opens it** | Give it to the team in the Inbox | The only choice |
+| **Most open chats per person (blank: no limit)** | Blank | 1 to 50 |
+| **When everyone is at their limit, wait in line** | Off | |
+| **Wait in line for at most (minutes)** | 30 | 1 to 1,440; shown with the queue on |
+| **A session ends by itself after no activity for (hours)** | 24 | 1 to 720 |
+| **Ask for a code on WhatsApp when the link is opened** | On | |
+| **Show the customer's phone number on the page** | Off | |
+| **Show earlier conversations with this customer** | On, last 30 days | 1 to 365 days |
+| **Hand over only in working hours** | Off | Follows the hours of the Inbox's away message |
+
+A person's own **Most open chats at a time** is blank (the account's rule) or 1 to 50.
+
+A session the person has opened ends by itself after the time without activity: only
+sending, signing in and finishing count, not reading. The chat then goes to the team.
+
+**Hand over only in working hours** is offered once the away message on **Replies and
+assigning** has hours; outside them a hand-over is refused and the team keeps the chat.
+
+## Good to know
+
+- **Your own WhatsApp number is needed.** An account on the shared number has no Inbox
+  for WhatsApp and can't use hand-over by link.
+- **Charges.** Each message to a hand-over person (the link, a reminder, a code, the
+  confirmation) is charged like any WhatsApp template and shows in your account's
+  charges. There is no charge per person. These messages are not customer traffic: they
+  are left out of the [Delivery report](/using/delivery-report), the dashboards and usage
+  counts, and never appear in a customer's conversation.
+- **Sign-in codes.** Up to 5 codes an hour per link; 5 wrong codes lock it for 15
+  minutes.
+- **Removing a person** is refused while they have a chat under way: end it first. Their
+  past sessions stay in the list under their name. Removing a group is always allowed; a
+  Flow or AI Agent that handed over to it then gives chats to the team.
+- **A hand-over person is also a customer.** Their number can still write to your business
+  as a customer; only "away", "back" and the confirmation are read as commands.
+- **The link is private.** It is never shown in OMNI or returned by the API. A reminder
+  or **Send again** sends a new link; the one sent just before it keeps working.
+
+## Who may
+
+| To | Permission | Roles by default |
+| :--- | :--- | :--- |
+| See **Hand-over by link** and its **Sessions**; start a hand-over; **Take over**, **End session** and **Send again** | Send messages | Owner, Admin, Support |
+| Add, change and remove people and groups, change **Rules**, and **Set up** | Configure channel modules | Owner, Admin |
+
+A role that may see but not change the set-up is told so on the tab. See
+[Team and roles](/using/team-and-roles).

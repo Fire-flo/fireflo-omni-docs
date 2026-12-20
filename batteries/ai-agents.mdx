@@ -116,7 +116,8 @@ tests it before saving, so a failed test changes nothing.
 | **Pick up new conversations** | SupportBot only. When a contact nobody is working messages you, this agent takes it. |
 | **Step back when a person replies** | If someone on your team replies or takes the thread, the agent pauses for that contact. On by default. |
 | **Knowledge** | Which knowledge collections the agent answers from (all of them if you pick none), and how sure an answer must be before it is sent. |
-| **Hand-overs go to** | The people a hand-over is assigned to — whoever of them has the fewest open tickets. Pick nobody and hand-overs stay unassigned for anyone to take. |
+| **Hand over to a person** | **To the team** (the default) or **By link** to a group of hand-over people. See [Hand over by link](#hand-over-by-link). |
+| **Hand-overs go to** | To the team: the people a hand-over is assigned to — whoever of them has the fewest open tickets. Pick nobody and hand-overs stay unassigned for anyone to take. |
 | **Actions and approvals** | For each action: **Automatic**, **Needs approval**, or **Off**. |
 | **Approval mode** | **Approve the whole plan** — if any step needs approval, nothing runs until the plan is approved. **Approve step by step** — automatic steps run on schedule, and a step that needs approval waits when it is due. |
 | **When to plan again** | When the customer replies, when the deal changes stage, when a plan finishes, on a schedule, or only when someone clicks **Run**. |
@@ -195,7 +196,8 @@ With WhatsApp, AI Agents adds three things to [Flows](/channels/whatsapp-flows):
 - **After it is completed**, per Flow: **Hand to an AI Agent** — a named agent, or the
   agent already handling the chat, with what it should do and the answers it gets — or
   **Assign to a person**, which pauses the agents working the contact and leaves the chat
-  with your team. The agent reads the answers as what the customer said, never as
+  with your team. **Hand over by link** to a group of
+  [hand-over people](/using/handover-by-link) works with or without AI Agents. The agent reads the answers as what the customer said, never as
   instructions. If a person has taken over the conversation, the agent stays out.
 - The action **Send a Flow** (see [Actions](#actions)).
 
@@ -240,6 +242,23 @@ replying**, **Paused** or **Needs a person**. See [The Inbox](/using/inbox).
   and what is needed. With [Tickets](/batteries/tickets), the summary is a note on the
   ticket.
 - Steps an agent takes in a chat name the agent — "Asha (AI) · labelled: Exchange".
+- When a chat is [handed over by link](/using/handover-by-link), from anywhere, every agent
+  working the contact steps back while the hand-over person has it, as for a person.
+
+### Hand over by link
+
+In a live agent's **Settings**, under **Tickets and hand-overs** (**Hand-overs** without
+Tickets), **Hand over to a person** is **To the team** or **By link**. By link, choose the
+**Group**: when the agent hands over, a [hand-over person](/using/handover-by-link) in that
+group gets the chat on their WhatsApp, with the agent's reason and summary. If it can't go
+by link — nobody taking chats, everyone at their limit, the templates not approved — it goes
+to the team as before, and the chat says why. **By link** is offered once hand-over by
+link is set up, under **Inbox → Automation → Hand-over by link**.
+
+When the hand-over person finishes with **Give it back to the AI Agent**, only the agents
+that this hand-over paused start again — including the one that handed over. An agent
+someone on your team had paused before stays paused. If no agent can take it back, the
+team has the chat.
 
 Under each AI reply in the Inbox you can mark it **Good answer** or **Wrong answer**; wrong
 answers show in [Missing answers](/batteries/knowledge#missing-answers).

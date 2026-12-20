@@ -109,6 +109,7 @@ Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there whe
 | 409 | `channel_closed` | The channel can't take typed text now — WhatsApp's 24-hour window has closed, say. |
 | 409 | `not_permitted` | The person's consent doesn't allow a message now. |
 | 409 | `channel_refused` | The channel didn't take it; the message says why. |
+| 409 | `handed_over_by_link` | A [hand-over person](/using/handover-by-link) has the chat by link ("Ravi K. has this chat by link. Take over to reply."). [End the session](/api-reference/handover/end) first. |
 | 400 | `invalid_json` | The body isn't valid JSON. |
 | 403 | `scope_missing` | The key doesn't have the `conversations:write` scope. |
 

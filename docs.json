@@ -83,6 +83,7 @@
                   "using/finding-your-way",
                   "using/dashboard",
                   "using/inbox",
+                  "using/handover-by-link",
                   "using/contacts",
                   "using/contact-page",
                   "using/send",
@@ -281,6 +282,15 @@
                   "api-reference/conversations/messages",
                   "api-reference/conversations/reply",
                   "api-reference/conversations/read"
+                ]
+              },
+              {
+                "group": "Hand-over by link",
+                "pages": [
+                  "api-reference/handover/start",
+                  "api-reference/handover/list",
+                  "api-reference/handover/get",
+                  "api-reference/handover/end"
                 ]
               },
               {

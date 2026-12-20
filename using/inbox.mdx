@@ -44,13 +44,16 @@ reply target. The list says what the target is ("reply within 60 min"); it is se
 
 Each row is one person, with their latest message, how long they have been waiting, and
 small chips: the channel, labels, the ticket, who it is assigned to and, with AI Agents,
-what the AI is doing (*Draft ready*, *AI replying*, *Paused*, *Needs a person*).
+what the AI is doing (*Draft ready*, *AI replying*, *Paused*, *Needs a person*). A chat
+[handed over by link](/using/handover-by-link) says who has it: *With Ravi K. by link*,
+*Link sent · not opened 12 min* or *Waiting for a person · 2nd in line*.
 
 - **Search** finds a name, a number or words in a message.
 - **Filters** narrow the list by channel, assignee (anyone, me, unassigned, or a
   teammate), label and priority, and set the **sort**: newest first, waiting longest, or
   priority. *Unread only* and *Waiting too long only* sit in the same menu, with their
-  counts.
+  counts, and *Handed over by link* where your account uses
+  [hand-over by link](/using/handover-by-link).
 - The layout and shortcuts sit behind the buttons beside Filters.
 
 <Frame caption="Filters: channel, assignee, label, priority and sort.">
@@ -81,6 +84,8 @@ header you can:
 
 - **Assign** the conversation to yourself, a teammate, or nobody;
 - **Close** it, or reopen it;
+- on a WhatsApp chat, **Hand over by link** to a person without an OMNI sign-in (see
+  [Hand over a chat to a person by link](/using/handover-by-link));
 - show or hide the **contact panel**;
 - open the **⋯** menu.
 
@@ -107,6 +112,10 @@ says which ticket will be solved, and takes the subject, category and priority. 
 ticket can be reopened from its bar. See [Tickets](/batteries/tickets).
 
 ## Replying
+
+While a [hand-over person](/using/handover-by-link) has the chat by link, the reply box is
+closed: you can still write an internal note, and **Take over** on the bar above the
+conversation gives the chat to you.
 
 There is one reply box for every channel: the text on top, and one bar under it.
 
@@ -260,7 +269,9 @@ hand-over to a person leaves a line.
 ## Automation
 
 **Inbox → Automation** answers people for you when nobody is there, and
-shares out new conversations. It works without an AI agent.
+shares out new conversations. It works without an AI agent. It has two tabs: **Replies
+and assigning**, below, and **Hand-over by link**, which gives WhatsApp chats to people
+without an OMNI sign-in (see [Hand over a chat to a person by link](/using/handover-by-link)).
 
 <Frame caption="Inbox → Automation: away message, greeting, assigning and keyword replies.">
   <img className="block dark:hidden" src="/images/shots/inbox-automation-light.webp" alt="The Inbox automation page with the away message, greeting, assigning and keyword reply sections." />
@@ -270,6 +281,7 @@ shares out new conversations. It works without an AI agent.
 A few rules apply to all of it:
 
 - While an AI agent holds a conversation, automation stays quiet and the agent answers.
+- While a hand-over person has a chat by link, automation stays quiet too.
 - Opt-out words (STOP, START…) are handled first.
 - Each message gets at most one automatic reply: a keyword reply, else the greeting,
   else the away message.
@@ -303,7 +315,10 @@ Each rule says:
 - **Reply**: the text sent as your account. Leave it empty to only do what is chosen
   under *Then*.
 - **Channels**: all channels, or only the ones you tick.
-- **Then**: close the conversation, assign it, or add a label.
+- **Then**: close the conversation, assign it, add a label, or, on WhatsApp, **Hand over
+  by link** to a group of [hand-over people](/using/handover-by-link) (not together with
+  closing it). If it can't go by link — nobody taking chats, or everyone at their limit
+  with the wait queue off — the rest of the rule runs and the chat says why.
 
 Rules run in order, and the first matching rule wins. Move a rule up or down with its
 arrows, and switch it on or off.

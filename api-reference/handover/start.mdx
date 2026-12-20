@@ -1,0 +1,134 @@
+---
+title: "POST /v1/conversations/{contact_id}/handover-sessions"
+description: "Hand a WhatsApp conversation over by link to a hand-over person or a group."
+---
+
+Hands a WhatsApp conversation over by link: to one [hand-over person](/using/handover-by-link), or to a group (the next person in it taking chats). The person gets the link on their WhatsApp, from your business number. The link is never returned.
+
+It is the hand-over the Inbox's **Hand over by link** starts: the same checks, the same refusals, and the same lines in the conversation, with your key's name as who started it. The conversation is unassigned and any AI agent working the contact steps back. When everyone who could take it is at their limit and the account's wait queue is on, the session is `waiting` instead, and the link goes when someone frees up.
+
+<Note>Needs the `inbox.handover:write` scope.</Note>
+
+<Note>With a test key (`ff_test_…`) nothing is started: the answer is `202` with `"test": true` and `"sent": false`.</Note>
+
+## Path parameters
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `contact_id` | string | Yes | The person's contact id: it names their conversation. |
+
+## Body
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `to` | object | Yes | `{"person": id}` or `{"group": id}`. The ids are the ones sessions show in `person.id` and `group.id`. |
+| `reason` | string | Yes | Why: the person sees this. Up to 500 characters. |
+| `summary` | string | No | What the person should know, shown on their page. Up to 5,000 characters. |
+| `tell_customer` | boolean | No | `true` sends the customer "Ravi K. from our team is joining the chat." (or, when it waits in line, that someone will be with them shortly), inside their 24-hour window only. `false` by default. |
+
+Send an `Idempotency-Key` header to make a retry safe: the same key with the same body is answered once, and the first answer repeated (with `Idempotent-Replayed: true`).
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://api.fireflo.au/v1/conversations/3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42/handover-sessions \
+  -H "Authorization: Bearer $OMNI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: handover-a1042-1" \
+  -d '{
+    "to": {"group": 3},
+    "reason": "Wants a call back about a loan",
+    "summary": "Asked for ₹2,50,000 over three years. Prefers evenings.",
+    "tell_customer": true
+  }'
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.post(
+    "https://api.fireflo.au/v1/conversations/3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42/handover-sessions",
+    headers={
+        "Authorization": f"Bearer {os.environ['OMNI_API_KEY']}",
+        "Idempotency-Key": "handover-a1042-1",
+    },
+    json={
+        "to": {"group": 3},
+        "reason": "Wants a call back about a loan",
+        "summary": "Asked for ₹2,50,000 over three years. Prefers evenings.",
+        "tell_customer": True,
+    },
+)
+print(response.status_code, response.json())
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/conversations/3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42/handover-sessions", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+    "Content-Type": "application/json",
+    "Idempotency-Key": "handover-a1042-1",
+  },
+  body: JSON.stringify({
+    "to": {"group": 3},
+    "reason": "Wants a call back about a loan",
+    "summary": "Asked for ₹2,50,000 over three years. Prefers evenings.",
+    "tell_customer": true
+  }),
+});
+console.log(response.status, await response.json());
+```
+
+</CodeGroup>
+
+## Response
+
+`201 Created` — the session: `sent` when the link went to a person, `waiting` when it waits in line for one. See [`GET /v1/handover-sessions/{session_id}`](/api-reference/handover/get) for every field.
+
+```json
+{
+  "id": "9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18",
+  "conversation": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42",
+  "person": {
+    "id": 12,
+    "name": "Ravi K."
+  },
+  "group": {
+    "id": 3,
+    "name": "Sales"
+  },
+  "status": "sent",
+  "outcome": null,
+  "reason": "Wants a call back about a loan",
+  "started_by": {
+    "kind": "api",
+    "label": "API · Loan desk"
+  },
+  "created": "2026-12-21T05:17:02.114208+00:00",
+  "queued_at": null,
+  "link_sent_at": "2026-12-21T05:17:02.114208+00:00",
+  "opened_at": null,
+  "first_reply_at": null,
+  "ended_at": null,
+  "passed_from": null
+}
+```
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 404 | `not_found` | No conversation has that id on this account. |
+| 400 | `invalid_request` | `reason` is missing, or `to` doesn't name a person or a group (`field` names it); or the body isn't a JSON object. |
+| 409 | `handover_refused` | It can't be handed over now; the message says why, in the words the Inbox shows: not a WhatsApp chat; the account is on the shared number; hand-over by link isn't set up, or WhatsApp hasn't approved its templates; outside working hours when the account hands over only then; the chat already has a hand-over under way or waiting; no such person or group; the person hasn't confirmed their number or isn't taking chats; nobody in the group is taking chats; everyone is at their limit and the wait queue is off. |
+| 400 | `invalid_json` | The body isn't valid JSON. |
+| 403 | `scope_missing` | The key doesn't have the `inbox.handover:write` scope. |
+
+Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

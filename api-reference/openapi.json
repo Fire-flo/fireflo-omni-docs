@@ -3137,6 +3137,35 @@
         ]
       }
     },
+    "/v1/conversations/{contact_id}/handover-sessions": {
+      "post": {
+        "operationId": "start_handover_session",
+        "description": "Hand a WhatsApp conversation over by link: to {\"person\": id} or {\"group\": id} (the next person taking chats), with the reason the person sees, an optional summary, and tell_customer to say a colleague is joining. The person gets the link on their WhatsApp; the link is never returned.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contact_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "conversations"
+        ],
+        "responses": {
+          "201": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/v1/conversations/{contact_id}/messages": {
       "get": {
         "operationId": "list_conversation_messages",
@@ -3683,6 +3712,83 @@
         "description": "Every event a webhook endpoint can ask for, with what each means.",
         "tags": [
           "events"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/handover-sessions": {
+      "get": {
+        "operationId": "list_handover_sessions",
+        "description": "Hand-over sessions, newest first. Filter by status, conversation or person.",
+        "tags": [
+          "handover-sessions"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/handover-sessions/{session_id}": {
+      "get": {
+        "operationId": "get_handover_session",
+        "description": "One hand-over session.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "handover-sessions"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/handover-sessions/{session_id}/end": {
+      "post": {
+        "operationId": "end_handover_session",
+        "description": "End a hand-over session that is still live: the person's page closes and the conversation goes to the team.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "handover-sessions"
         ],
         "responses": {
           "200": {

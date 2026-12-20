@@ -25,6 +25,8 @@ A key may only do what its scopes allow; anything else is refused with `scope_mi
 | `usage:read` | See what was sent, received and called, and what it cost |
 | `broadcasts:read` | See broadcasts, how they are going and the messages they sent |
 | `broadcasts:write` | Start broadcasts, and pause, resume, cancel or send them now |
+| `inbox.handover:read` | See hand-over sessions (chats handed to a person by link) |
+| `inbox.handover:write` | Hand chats over by link, and end hand-over sessions |
 | `webhooks:read` | See webhook endpoints and what was sent to them |
 | `webhooks:write` | Add, change and remove webhook endpoints |
 
@@ -104,6 +106,9 @@ How they are delivered, signed and retried: [Webhooks](/developers/webhooks).
 | `channel_message.read` | `channel_message` | A channel message was read |
 | `channel_message.failed` | `channel_message` | A channel message could not be delivered |
 | `flow.completed` | `flow` (`id`, `name`; null for a Flow sent from outside OMNI), `answer_id`, `contact` (`id`, `number`), `origin`, `broadcast`, `message_id`, `answers`, `skipped` | Someone completed a [WhatsApp Flow](/channels/whatsapp-flows) — with WhatsApp |
+| `handover.started` | `handover_session` | A chat was [handed over by link](/using/handover-by-link): the link went to the person, or the chat began to wait in line for one |
+| `handover.opened` | `handover_session` | The person signed in and opened the session |
+| `handover.ended` | `handover_session` | A session ended: finished, taken back, expired or not opened |
 | `call.started` | `call` | A call started, either way |
 | `call.answered` | `call` | A call was answered |
 | `call.ended` | `call` | A call ended after being answered |

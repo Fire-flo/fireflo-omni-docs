@@ -22,7 +22,7 @@ Give at least one of these.
 | `name` | string | No | A draft's only. Up to 200 characters. |
 | `kind` | string | No | A draft's only. `lead_form`, `appointment`, `survey`, `sign_up` or `other`. |
 | `design` | object | No | A draft's only. The whole design, as for [creating one](/api-reference/whatsapp/create-flow#the-design). |
-| `after` | string | No | `none`, `agent` (hand to an AI agent) or `person` (leave the chat with your team). `agent` and `person` act with the AI Agents battery. |
+| `after` | string | No | `none`, `agent` (hand to an AI agent) or `person` (leave the chat with your team). `agent` and `person` act with the AI Agents battery. `link` (hand over by link) takes a group chosen in the panel: it is accepted only on a Flow that already has one. |
 | `after_agent` | string | No | The id of one of your agents; empty for the agent already handling the chat. |
 | `after_instruction` | string | No | What the agent should do, up to 2000 characters. |
 | `pass_fields` | array of strings | No | The answers the agent gets, by name; empty for all. |

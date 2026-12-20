@@ -1,0 +1,94 @@
+---
+title: "POST /v1/handover-sessions/{session_id}/end"
+description: "End a hand-over session that is still live; the conversation goes to the team."
+---
+
+Ends a hand-over session that is still live (`waiting`, `sent` or `open`), as **End session** does in the Inbox. The person's link stops working at once and their page closes; the conversation goes back to the team in the Inbox, unassigned. An AI agent that stepped back for the hand-over stays paused. The conversation says your key ended it.
+
+<Note>Needs the `inbox.handover:write` scope.</Note>
+
+<Note>This is not a send: a test key (`ff_test_…`) ends the session too.</Note>
+
+## Path parameters
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `session_id` | string | Yes | The session's `id`. |
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://api.fireflo.au/v1/handover-sessions/9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18/end \
+  -H "Authorization: Bearer $OMNI_API_KEY"
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.post(
+    "https://api.fireflo.au/v1/handover-sessions/9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18/end",
+    headers={"Authorization": f"Bearer {os.environ['OMNI_API_KEY']}"},
+)
+print(response.status_code, response.json())
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/handover-sessions/9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18/end", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+  },
+});
+console.log(response.status, await response.json());
+```
+
+</CodeGroup>
+
+## Response
+
+`200 OK` — the session, `taken_back`, outcome `team`.
+
+```json
+{
+  "id": "9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18",
+  "conversation": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42",
+  "person": {
+    "id": 12,
+    "name": "Ravi K."
+  },
+  "group": {
+    "id": 3,
+    "name": "Sales"
+  },
+  "status": "taken_back",
+  "outcome": "team",
+  "reason": "Wants a call back about a loan",
+  "started_by": {
+    "kind": "api",
+    "label": "API · Loan desk"
+  },
+  "created": "2026-12-21T05:17:02.114208+00:00",
+  "queued_at": null,
+  "link_sent_at": "2026-12-21T05:17:02.114208+00:00",
+  "opened_at": "2026-12-21T05:20:41.502911+00:00",
+  "first_reply_at": "2026-12-21T05:22:09.871140+00:00",
+  "ended_at": "2026-12-21T05:35:50.640012+00:00",
+  "passed_from": null
+}
+```
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 404 | `not_found` | No hand-over session of this account's has that id. |
+| 409 | `handover_refused` | The session has already ended ("This chat has ended."). |
+| 403 | `scope_missing` | The key doesn't have the `inbox.handover:write` scope. |
+
+Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

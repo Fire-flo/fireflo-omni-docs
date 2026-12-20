@@ -97,7 +97,10 @@ Hi {{1}}, your order {{2}} has shipped and arrives {{3}}.
 </Frame>
 
 **Authentication** templates have their own form: the security line, how long the code
-is valid, and the copy-code button.
+is valid, and the copy-code button. When you send one, OMNI fills the **Copy code** button with the
+code, which is the template's first value, and never asks for a link for it: the
+template's page shows it as "Copy code (filled with the code)". This holds for a single
+send, a broadcast with a code per person, workflows and the API.
 
 With the [Catalogue](/batteries/catalogue) battery, the builder also makes **View
 catalog** and **View items** templates. A broadcast offers them only when a Meta
@@ -127,7 +130,9 @@ because Meta does not give the sample back.
 footer; the edit goes back to Meta, and the template is **Waiting** until it is approved
 again.
 
-**Delete** asks first, then removes the template at Meta.
+**Delete** asks first, then removes the template at Meta. The three templates [hand-over by
+link](/using/handover-by-link) submits are system templates: they can't be deleted while
+it is on.
 
 <Note>
   On a number FireFlo hosts for you, you see and use only the templates your account

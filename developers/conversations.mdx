@@ -1,6 +1,6 @@
 ---
 title: "The Inbox through the API"
-description: "Reading conversations, replying, and organising them — closed, assigned, prioritised, labelled — as your team does in the Inbox."
+description: "Reading conversations, replying, organising them — closed, assigned, prioritised, labelled — and handing them over by link, as your team does in the Inbox."
 ---
 
 The Inbox keeps **one conversation per person**, across every channel. Through the API
@@ -38,9 +38,59 @@ It is checked as a reply typed in the Inbox would be:
 | `channel_closed` | The channel can't take typed text now — WhatsApp outside 24 hours since they last wrote. Send a template with `POST /v1/messages` instead |
 | `not_permitted` | Their consent doesn't allow it |
 | `channel_refused` | The channel's provider turned it down |
+| `handed_over_by_link` | A hand-over person has the chat by link (see [below](#handing-over-by-link)): end the session first |
 
 It appears in the Inbox as written by **API · your key's name**. If an AI agent was
 answering the thread, it steps back, as it does when a person replies.
+
+## Handing over by link
+
+A WhatsApp conversation can be given to a [hand-over person](/using/handover-by-link) —
+someone without an OMNI sign-in — who answers the customer from a page they open with a
+link sent to their WhatsApp. Your systems can start it, follow it and end it:
+
+- `POST /v1/conversations/{contact_id}/handover-sessions` — hand it over to
+  `{"person": id}` or `{"group": id}`, with a `reason` the person sees and an optional
+  `summary`. The answer is the session; the link is never returned.
+- `GET /v1/handover-sessions` and `GET /v1/handover-sessions/{session_id}` — who has it,
+  since when, and how it ended.
+- `POST /v1/handover-sessions/{session_id}/end` — end it: the chat goes back to the team.
+
+While a person has the chat, `POST …/reply` is refused with `handed_over_by_link`, as the
+Inbox's own reply box is. The `handover.started`, `handover.opened` and `handover.ended`
+webhooks carry the session as `data.handover_session`:
+
+```json
+{
+  "id": "evt_2b7d4e9a1c3f5a6b8d0e2f4a6c8e0b1d",
+  "event": "handover.opened",
+  "created": "2026-12-21T05:20:41.611Z",
+  "data": {
+    "handover_session": {
+      "id": "9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18",
+      "conversation": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42",
+      "person": { "id": 12, "name": "Ravi K." },
+      "group": { "id": 3, "name": "Sales" },
+      "status": "open",
+      "outcome": null,
+      "reason": "Wants a call back about a loan",
+      "started_by": { "kind": "agent", "label": "Asha (AI)" },
+      "created": "2026-12-21T05:17:02.114208+00:00",
+      "queued_at": null,
+      "link_sent_at": "2026-12-21T05:17:02.114208+00:00",
+      "opened_at": "2026-12-21T05:20:41.502911+00:00",
+      "first_reply_at": null,
+      "ended_at": null,
+      "passed_from": null
+    }
+  }
+}
+```
+
+A session passed on to someone else ends (`handover.ended`), and a new one starts
+(`handover.started`) with `passed_from` naming the first. Messages OMNI sends to the
+hand-over person — the link, a reminder, a code — are not customer traffic and send no
+`channel_message` webhooks.
 
 ## Organising
 

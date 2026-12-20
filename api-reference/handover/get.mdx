@@ -1,0 +1,122 @@
+---
+title: "GET /v1/handover-sessions/{session_id}"
+description: "One hand-over session: who has the chat by link, since when, and how it ended."
+---
+
+One hand-over session. A session is one hand-over of a WhatsApp conversation to a [hand-over person](/using/handover-by-link) by link. The link itself is never returned.
+
+<Note>Needs the `inbox.handover:read` scope.</Note>
+
+## Path parameters
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `session_id` | string | Yes | The session's `id`. |
+
+## A session
+
+| Field | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | string | The session's id. |
+| `conversation` | string | The customer's contact id: it names their conversation. |
+| `person` | object or null | `{id, name}` of the person who has it. `id` is null once the person was removed (their name is kept). Null while it waits for whoever in a group is free. |
+| `group` | object or null | `{id, name}` of the group it went to; null when it named one person. |
+| `status` | string | See below. |
+| `outcome` | string or null | How a finished or ended session left the chat: `agent` (back to the AI agent), `team`, `passed` (to someone else) or `closed`. Null while it is live, and when nobody opened it or the team took it over. |
+| `reason` | string | Why it was handed over: the person sees this. |
+| `started_by` | object | `kind` (`staff` for the Inbox, `agent`, `flow`, `rule` for an Inbox rule, or `api`) and `label`, who the conversation says started it. |
+| `created` | string | When it started. |
+| `queued_at` | string or null | When it began to wait in line; null if it never waited. |
+| `link_sent_at` | string or null | When the link went to the person; **Send again** in the panel moves it, a reminder doesn't. |
+| `opened_at` | string or null | When the person first signed in. |
+| `first_reply_at` | string or null | When the person first replied to the customer. |
+| `ended_at` | string or null | When it ended. |
+| `passed_from` | string or null | The `id` of the session this one was passed on from. |
+
+| `status` | Meaning |
+| :--- | :--- |
+| `waiting` | Everyone who could take it is at their limit; it waits in line for the first free person. No link has gone yet, and the team can still reply. |
+| `sent` | The link went to the person; they haven't opened it yet. |
+| `open` | The person signed in and has the chat. |
+| `finished` | The person finished; `outcome` says how. |
+| `expired` | It ended by itself: no activity for the account's set time, or it waited in line too long. The team has the chat. |
+| `taken_back` | Someone in the team took it over or ended it (from the Inbox or the API). |
+| `unopened` | Nobody opened the link in time, or the link couldn't be sent. It went to the next person in the group, or to the team. |
+
+`waiting`, `sent` and `open` are live; the others are over.
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl https://api.fireflo.au/v1/handover-sessions/9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18 \
+  -H "Authorization: Bearer $OMNI_API_KEY"
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.get(
+    "https://api.fireflo.au/v1/handover-sessions/9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18",
+    headers={"Authorization": f"Bearer {os.environ['OMNI_API_KEY']}"},
+)
+print(response.status_code, response.json())
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/handover-sessions/9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18", {
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+  },
+});
+console.log(response.status, await response.json());
+```
+
+</CodeGroup>
+
+## Response
+
+`200 OK` — the session.
+
+```json
+{
+  "id": "9b1e6c2a-4f0d-4c4e-8a51-2d7f3b9e0c18",
+  "conversation": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42",
+  "person": {
+    "id": 12,
+    "name": "Ravi K."
+  },
+  "group": {
+    "id": 3,
+    "name": "Sales"
+  },
+  "status": "finished",
+  "outcome": "team",
+  "reason": "Wants a call back about a loan",
+  "started_by": {
+    "kind": "api",
+    "label": "API · Loan desk"
+  },
+  "created": "2026-12-21T05:17:02.114208+00:00",
+  "queued_at": null,
+  "link_sent_at": "2026-12-21T05:17:02.114208+00:00",
+  "opened_at": "2026-12-21T05:20:41.502911+00:00",
+  "first_reply_at": "2026-12-21T05:22:09.871140+00:00",
+  "ended_at": "2026-12-21T05:41:18.003527+00:00",
+  "passed_from": null
+}
+```
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 404 | `not_found` | No hand-over session of this account's has that id. |
+| 403 | `scope_missing` | The key doesn't have the `inbox.handover:read` scope. |
+
+Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).
