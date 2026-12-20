@@ -290,7 +290,9 @@
                   "api-reference/handover/start",
                   "api-reference/handover/list",
                   "api-reference/handover/get",
-                  "api-reference/handover/end"
+                  "api-reference/handover/end",
+                  "api-reference/handover/list-people",
+                  "api-reference/handover/list-groups"
                 ]
               },
               {

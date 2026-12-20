@@ -248,7 +248,10 @@ The OMNI API [lists](/api-reference/whatsapp/list-flows),
 [answers](/api-reference/whatsapp/list-flow-answers). Its
 [messages](/developers/messages-with-failover#a-whatsapp-flow) send a Flow in an open chat,
 and the [`flow.completed`](/api-reference/scopes-and-events#webhook-events) webhook tells
-you each time one is completed. Designing with AI is not offered over the API.
+you each time one is completed. **After it is completed** can be set there too, **Hand
+over by link** included: `"after": "link"` with the group's id in `after_group`, from
+[the list of hand-over groups](/api-reference/handover/list-groups). Designing with AI is
+not offered over the API.
 
 ## Who may
 

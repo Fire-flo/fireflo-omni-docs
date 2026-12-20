@@ -1,0 +1,117 @@
+---
+title: "GET /v1/handover-people"
+description: "The hand-over people a chat can be handed to by link: their groups, whether they are taking chats, and how many they hold now."
+---
+
+The [hand-over people](/using/handover-by-link) on the account — the people a chat can be handed to by link — newest first. A person's `id` is what [`POST /v1/conversations/{contact_id}/handover-sessions`](/api-reference/handover/start) takes as `{"person": id}`, and their `groups` are the ids it takes as `{"group": id}`. People are added and changed in the panel, under **Inbox → Automation → Hand-over by link**.
+
+<Note>Needs the `inbox.handover:read` scope.</Note>
+
+## Query parameters
+
+| Field | Type | Required | Notes |
+| :--- | :--- | :--- | :--- |
+| `group` | integer | No | A hand-over group's id: only the people in it. |
+| `status` | string | No | `taking`, `away` or `off`. |
+| `limit` | integer | No | 1 to 100; 50 by default. |
+| `starting_after` | integer | No | The last id of the previous page — `next` from it. |
+
+## A person
+
+| Field | Type | Notes |
+| :--- | :--- | :--- |
+| `id` | integer | The person's id. |
+| `name` | string | Their name, as the customer and your team see it. |
+| `phone_masked` | string | Their WhatsApp number, masked: the country code and the first two digits, then the last four. The full number is never returned. |
+| `groups` | array of integers | The ids of the groups they are in, lowest first. |
+| `status` | string | `taking` (taking chats), `away` (their own choice: they wrote "away" to your business number) or `off` (your team took them out of the rotation). |
+| `confirmed` | boolean | Whether they confirmed their WhatsApp number. Until they do, they get no chats. |
+| `open_sessions` | integer | The chats they hold now: those whose link has been sent or that they opened. |
+| `max_open` | integer or null | Their own **Most open chats at a time**; null when the account's **Most open chats per person** applies to them. |
+
+A person gets a chat only when `status` is `taking`, `confirmed` is true and they are under their limit.
+
+## Request
+
+<CodeGroup>
+
+```bash cURL
+curl "https://api.fireflo.au/v1/handover-people?group=3&status=taking" \
+  -H "Authorization: Bearer $OMNI_API_KEY"
+```
+
+```python Python
+import os
+
+import requests
+
+response = requests.get(
+    "https://api.fireflo.au/v1/handover-people",
+    headers={"Authorization": f"Bearer {os.environ['OMNI_API_KEY']}"},
+    params={
+        "group": 3,
+        "status": "taking",
+    },
+)
+print(response.status_code, response.json())
+```
+
+```javascript Node
+const response = await fetch("https://api.fireflo.au/v1/handover-people?group=3&status=taking", {
+  headers: {
+    Authorization: `Bearer ${process.env.OMNI_API_KEY}`,
+  },
+});
+console.log(response.status, await response.json());
+```
+
+</CodeGroup>
+
+## Response
+
+`200 OK` — `has_more` says whether there is another page, and `next` is the `starting_after` for it.
+
+```json
+{
+  "data": [
+    {
+      "id": 14,
+      "name": "Anita D.",
+      "phone_masked": "+91 99•••• 2087",
+      "groups": [
+        3
+      ],
+      "status": "taking",
+      "confirmed": false,
+      "open_sessions": 0,
+      "max_open": null
+    },
+    {
+      "id": 12,
+      "name": "Ravi K.",
+      "phone_masked": "+91 98•••• 4410",
+      "groups": [
+        3,
+        5
+      ],
+      "status": "taking",
+      "confirmed": true,
+      "open_sessions": 2,
+      "max_open": 5
+    }
+  ],
+  "has_more": false,
+  "next": null
+}
+```
+
+## Errors
+
+Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there when one input is at fault.
+
+| Status | Error code | When |
+| :--- | :--- | :--- |
+| 400 | `invalid_request` | `status` isn't `taking`, `away` or `off`, `group` isn't a group id, `limit` isn't 1 to 100, or `starting_after` isn't an id from this list (`field` names it). |
+| 403 | `scope_missing` | The key doesn't have the `inbox.handover:read` scope. |
+
+A `group` that isn't one of the account's gives an empty list. Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

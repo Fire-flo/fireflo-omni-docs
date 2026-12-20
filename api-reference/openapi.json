@@ -2616,7 +2616,7 @@
       },
       "patch": {
         "operationId": "whatsapp_patch_flow",
-        "description": "Change a draft's name, kind or design; what happens after it is completed (after, after_agent, after_instruction) and where answers are saved (save_segment, save_to_contact) any time.",
+        "description": "Change a draft's name, kind or design; what happens after it is completed (after, after_agent, after_group, after_instruction) and where answers are saved (save_segment, save_to_contact) any time. \"after\": \"link\" hands the chat over by link to the hand-over group after_group (required with it).",
         "parameters": [
           {
             "in": "path",
@@ -3712,6 +3712,44 @@
         "description": "Every event a webhook endpoint can ask for, with what each means.",
         "tags": [
           "events"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/handover-groups": {
+      "get": {
+        "operationId": "list_handover_groups",
+        "description": "The hand-over groups, newest first: a chat handed to a group goes to the next person in it taking chats. people is how many are in it.",
+        "tags": [
+          "handover-groups"
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/handover-people": {
+      "get": {
+        "operationId": "list_handover_people",
+        "description": "The people chats can be handed over to by link, newest first: their groups (ids), whether they are taking chats, whether they confirmed their WhatsApp number, and how many chats they hold now. Filter by group or status. The number is masked.",
+        "tags": [
+          "handover-people"
         ],
         "responses": {
           "200": {

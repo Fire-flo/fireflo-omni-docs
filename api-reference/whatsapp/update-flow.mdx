@@ -22,7 +22,8 @@ Give at least one of these.
 | `name` | string | No | A draft's only. Up to 200 characters. |
 | `kind` | string | No | A draft's only. `lead_form`, `appointment`, `survey`, `sign_up` or `other`. |
 | `design` | object | No | A draft's only. The whole design, as for [creating one](/api-reference/whatsapp/create-flow#the-design). |
-| `after` | string | No | `none`, `agent` (hand to an AI agent) or `person` (leave the chat with your team). `agent` and `person` act with the AI Agents battery. `link` (hand over by link) takes a group chosen in the panel: it is accepted only on a Flow that already has one. |
+| `after` | string | No | `none`, `agent` (hand to an AI agent), `person` (leave the chat with your team) or `link` (hand over by link to the group in `after_group`). `agent` and `person` act with the AI Agents battery. `link` needs a group: send `after_group` with it, unless the Flow already has one. |
+| `after_group` | integer or null | No | The id of one of your [hand-over groups](/api-reference/handover/list-groups), for `after` `link`. |
 | `after_agent` | string | No | The id of one of your agents; empty for the agent already handling the chat. |
 | `after_instruction` | string | No | What the agent should do, up to 2000 characters. |
 | `pass_fields` | array of strings | No | The answers the agent gets, by name; empty for all. |
@@ -30,6 +31,8 @@ Give at least one of these.
 | `save_to_contact` | object | No | `{answer name: field}`, the field being `name`, `email` or `f.` and the key of one of the segment's fields. Needs `save_segment`. |
 
 When a Flow with a `save_segment` is completed, the person is added to that segment — created there if they aren't a contact yet, moved there from another segment — and each mapped answer is written to its field. An answer that doesn't fit its field is kept, and listed in the answer's `skipped`.
+
+To hand the chat over by link once the Flow is completed, send `{"after": "link", "after_group": 3}`, the group's id from [`GET /v1/handover-groups`](/api-reference/handover/list-groups). The person who gets it sees "Completed the Flow" with its name as the reason, and the answers as the summary.
 
 ## Request
 
@@ -214,6 +217,7 @@ console.log(response.status, await response.json());
   },
   "after_agent": "7",
   "after_instruction": "Thank them, and offer a call at the time they chose.",
+  "after_group": null,
   "unsupported_reason": ""
 }
 ```
@@ -225,7 +229,7 @@ Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there whe
 | Status | Error code | When |
 | :--- | :--- | :--- |
 | 404 | `not_found` | No Flow of this account's has that id. |
-| 400 | `invalid_request` | Nothing to change was given, the Flow is published and the change is to its name, kind or design, or a value breaks a rule (`field` names it): an agent that isn't yours, a segment you don't have, an answer the Flow doesn't ask, a field the segment doesn't have. |
+| 400 | `invalid_request` | Nothing to change was given, the Flow is published and the change is to its name, kind or design, or a value breaks a rule (`field` names it): an agent that isn't yours, a segment you don't have, an answer the Flow doesn't ask, a field the segment doesn't have, a hand-over group that isn't yours, or `link` with no group. |
 | 404 | `channel_off` | The account doesn't have WhatsApp on. |
 | 400 | `invalid_json` | The body isn't valid JSON. |
 | 403 | `scope_missing` | The key doesn't have the `whatsapp.flows:write` scope. |

@@ -75,7 +75,7 @@ conversation saying who handed it to whom and why.
 
 | From | How |
 | :--- | :--- |
-| **The Inbox** | In a WhatsApp conversation's header, **Hand over by link**. Choose **To**: a group (the next free person in it) or one person; write **Why (the person sees this)**, up to 500 characters; and, if you like, switch on **Tell the customer a colleague is joining**. Then **Send the link**. |
+| **The Inbox** | In a WhatsApp conversation's header, **Hand over by link**. Choose **To**: a group (the next free person in it) or one person; write **Why (the person sees this)**, up to 500 characters; if you like, add a **Summary for the person (optional)**, up to 5,000 characters, which they read on their page; and switch on **Tell the customer a colleague is joining** if the customer should know. Then **Send the link**. |
 | **An Inbox rule** | A keyword rule's **Then** has **Hand over by link**: **To** a group. See [Keyword replies](/using/inbox#keyword-replies). |
 | **A WhatsApp Flow** | A Flow's **After it is completed** has **Hand over by link** to a group. The reason is "Completed the Flow" with its name, and the answers are the summary. See [WhatsApp Flows](/channels/whatsapp-flows#after-it-is-completed). |
 | **An AI Agent** | An agent's **Hand over to a person** can go **By link** to a group, with the agent's reason and summary. See [AI Agents](/batteries/ai-agents#hand-over-by-link). |
@@ -88,7 +88,8 @@ sent, and the conversation says so.
 A hand-over is refused, with a sentence saying why, when:
 
 - the chat isn't a WhatsApp chat, or the account is on the shared number;
-- hand-over by link isn't set up, or WhatsApp hasn't approved its templates yet;
+- hand-over by link isn't set up, or WhatsApp hasn't approved its templates yet ("Hand-over
+  by link isn't ready yet: WhatsApp hasn't approved its three templates.");
 - the chat already has a hand-over under way, or is already waiting for one;
 - the person chosen hasn't confirmed their number, or isn't taking chats;
 - nobody in the group is taking chats ("Nobody in Sales is taking chats now.");
@@ -241,6 +242,10 @@ right now. Someone will be with you shortly." when the chat starts waiting. A ch
 waits longer than **Wait in line for at most (minutes)**, 30 by default, goes to the team
 and the conversation says nobody became free.
 
+A chat a WhatsApp Flow or an AI Agent hands over while everyone is at their limit is
+recorded as waiting, not as given to someone: the Flow's answer and the agent's record
+read "Waiting for a person in Sales", until the link goes to whoever frees up.
+
 A group where nobody is taking chats at all is never queued: that is refused as before.
 
 ## Sessions
@@ -260,6 +265,10 @@ Filter by **State** (**Waiting for a person**, **Open**, **Link sent**, **Finish
 **Nobody opened**, **Ended by itself**, **Taken back**) and by **Person**. Each row shows
 when it started, the customer, the person and group (or who passed it on), who started it,
 how long it waited, how long until it was opened, how long it lasted, and how it ended.
+A chat still waiting shows **Waiting** and its group ("Waiting · Sales"). A chat nobody
+took — the wait ran out, or your team took it over or ended it while it waited — shows
+**Nobody** and its group ("Nobody · Sales"); its person is left blank in the CSV and is
+`null` in the [API](/api-reference/handover/get).
 Each row opens the conversation. A row still open or waiting has **End session**; a link
 nobody has opened yet has **Send again**, which sends a new link.
 

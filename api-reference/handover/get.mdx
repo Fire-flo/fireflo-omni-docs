@@ -19,7 +19,7 @@ One hand-over session. A session is one hand-over of a WhatsApp conversation to 
 | :--- | :--- | :--- |
 | `id` | string | The session's id. |
 | `conversation` | string | The customer's contact id: it names their conversation. |
-| `person` | object or null | `{id, name}` of the person who has it. `id` is null once the person was removed (their name is kept). Null while it waits for whoever in a group is free. |
+| `person` | object or null | `{id, name}` of the person who has it. `id` is null once the person was removed (their name is kept). Null when no person ever had it: while it waits for whoever in a group is free, and after a wait that ended before anyone was free (it ran out, or the team took it over or ended it). |
 | `group` | object or null | `{id, name}` of the group it went to; null when it named one person. |
 | `status` | string | See below. |
 | `outcome` | string or null | How a finished or ended session left the chat: `agent` (back to the AI agent), `team`, `passed` (to someone else) or `closed`. Null while it is live, and when nobody opened it or the team took it over. |

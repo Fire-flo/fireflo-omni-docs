@@ -47,7 +47,8 @@ answering the thread, it steps back, as it does when a person replies.
 
 A WhatsApp conversation can be given to a [hand-over person](/using/handover-by-link) —
 someone without an OMNI sign-in — who answers the customer from a page they open with a
-link sent to their WhatsApp. Your systems can start it, follow it and end it:
+link sent to their WhatsApp. Your systems can find who can take it, start it, follow it
+and end it:
 
 - `POST /v1/conversations/{contact_id}/handover-sessions` — hand it over to
   `{"person": id}` or `{"group": id}`, with a `reason` the person sees and an optional
@@ -55,6 +56,9 @@ link sent to their WhatsApp. Your systems can start it, follow it and end it:
 - `GET /v1/handover-sessions` and `GET /v1/handover-sessions/{session_id}` — who has it,
   since when, and how it ended.
 - `POST /v1/handover-sessions/{session_id}/end` — end it: the chat goes back to the team.
+- `GET /v1/handover-people` and `GET /v1/handover-groups` — who a chat can go to: each
+  person's groups, whether they are taking chats and how many they hold now, and each
+  group's id. These are the ids `to` takes.
 
 While a person has the chat, `POST …/reply` is refused with `handed_over_by_link`, as the
 Inbox's own reply box is. The `handover.started`, `handover.opened` and `handover.ended`

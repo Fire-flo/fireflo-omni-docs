@@ -21,7 +21,7 @@ It is the hand-over the Inbox's **Hand over by link** starts: the same checks, t
 
 | Field | Type | Required | Notes |
 | :--- | :--- | :--- | :--- |
-| `to` | object | Yes | `{"person": id}` or `{"group": id}`. The ids are the ones sessions show in `person.id` and `group.id`. |
+| `to` | object | Yes | `{"person": id}` or `{"group": id}`. Find the ids with [`GET /v1/handover-people`](/api-reference/handover/list-people) and [`GET /v1/handover-groups`](/api-reference/handover/list-groups). |
 | `reason` | string | Yes | Why: the person sees this. Up to 500 characters. |
 | `summary` | string | No | What the person should know, shown on their page. Up to 5,000 characters. |
 | `tell_customer` | boolean | No | `true` sends the customer "Ravi K. from our team is joining the chat." (or, when it waits in line, that someone will be with them shortly), inside their 24-hour window only. `false` by default. |
