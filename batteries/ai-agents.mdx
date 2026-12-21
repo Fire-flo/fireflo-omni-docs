@@ -100,6 +100,12 @@ in the agents list); it then shows as **Active**. Once live, an agent with **Pic
 conversations** on takes new incoming chats from contacts no agent is working, on its
 channels. It never takes a chat a person on your team is already assigned to.
 
+An agent that is not working says so. A banner on its Overview, Workflow, Settings and
+Abilities pages reads **Not live yet** with a **Go live** button, **Not set up yet** with
+a link to the step it stopped at, or **Switched off** with **Enable**. When the agent
+cannot go live yet, the banner lists what is missing and shows no button. The agents list
+marks an agent that is set up but not live, with its own **Go live** button.
+
 <Frame caption="New agent: the four steps, and the agent so far beside them.">
   <img className="block dark:hidden" src="/images/shots/ai-agents-agents--new-agent-light.webp" alt="The New agent steps, starting with the agent's role and goal." />
   <img className="hidden dark:block" src="/images/shots/ai-agents-agents--new-agent-dark.webp" alt="The New agent steps, starting with the agent's role and goal." />
@@ -244,6 +250,26 @@ also changes which agent works the chat.
 An agent can be set to draft for every chat it holds; by default it replies by itself.
 Only text the AI writes is held as a draft: a workflow's own fixed messages, buttons and
 templates go out as they are.
+
+When a live agent does not take a chat, the chat's history says why in one line, for
+example "Asha did not take this chat: it is assigned to Priya." The reasons are:
+
+- AI agents are not in the plan, or are paused for the account.
+- The contact has opted out or is marked do not contact.
+- The chat is assigned to a person, or a person has it by link.
+- Another agent is working the contact.
+- A team member replied, or the chat was handed to a person.
+
+The line is written once per chat and reason a day. When the agent has the chat but will
+not reply (the account is read-only, a module is paused, or the agent reached its
+messages to this contact for the day) the line says that instead. The same lines are in
+the agent's [Activity](#activity) under **Stopped**. They are not in the OMNI API and not
+on the hand-over page.
+
+On a chat assigned to a person, the **AI** button's menu shows the reason and, for
+someone who may manage agents and approve plans, **Let (the agent) take it**. It asks
+first: the person no longer has the chat, and the agent answers from the customer's next
+message.
 
 **Pending action** is a tab in the Inbox listing the chats with a draft waiting, oldest
 first, each showing the draft's first line. Rows carry a chip: **Draft ready**, **AI
@@ -529,6 +555,11 @@ guardrail stopped. It is append-only. Filter
 it by **Plans & approvals**, **Actions**, **AI calls**, **Stopped** or **Setup**.
 
 Each agent's page has its own plans, log, pipelines, tokens used today and limits.
+
+When an agent cannot make its plan, for example because the AI provider refused the
+request, the people who may manage agents get a notice in the bell: "Asha could not reply
+to (the contact)", with the provider's reason and a link to Activity. The same agent and
+reason is told once an hour.
 
 ## Usage
 
