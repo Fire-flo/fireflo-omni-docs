@@ -1,6 +1,6 @@
 ---
 title: "The Inbox through the API"
-description: "Reading conversations, replying, organising them — closed, assigned, prioritised, labelled — and handing them over by link, as your team does in the Inbox."
+description: "Reading conversations, replying, organising them — closed, archived, assigned, prioritised, labelled — and handing them over by link, as your team does in the Inbox."
 ---
 
 The Inbox keeps **one conversation per person**, across every channel. Through the API
@@ -13,7 +13,8 @@ A conversation is named by its person's **contact id**.
 
 - `GET /v1/conversations` — the most recently active first. `state` is `open` (the
   default), `snoozed` or `closed`; also `channel`, `unassigned=true`, `unread=true`, and
-  `q` for a name, a number or words from a message.
+  `q` for a name, a number or words from a message. Archived conversations are left
+  out; `archived=true` lists only them.
 - `GET /v1/conversations/{contact_id}` — the thread, **which channels can take a typed
   reply right now** (and when WhatsApp's window closes), and where a reply goes by default.
 - `GET /v1/conversations/{contact_id}/messages` — its messages on every channel, newest
@@ -113,6 +114,11 @@ hand-over person — the link, a reminder, a code — are not customer traffic a
 - `assignee` is a team member's email, or `null` for nobody. Assigning to a person makes
   an AI agent on the thread step back.
 - `labels` are names of labels your team already has; an unknown name is refused.
+- `archived: true` archives the conversation and `false` brings it back. An archived
+  conversation keeps its `state`, is out of every list but `archived=true`, and carries
+  `archived` and `archived_at`. A new message from the person brings it back by itself.
+  While a [hand-over by link](/using/handover-by-link) holds the chat, archiving is
+  refused with `409 handed_over_by_link`.
 - Each change is in the thread's history, as done by your key.
 
 `POST /v1/conversations/{contact_id}/read` clears the unread count and sends read

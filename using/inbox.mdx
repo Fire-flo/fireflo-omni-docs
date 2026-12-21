@@ -29,7 +29,7 @@ A row of buttons above the Inbox splits the conversations, each with its count:
 | **Unassigned** | Open conversations nobody has taken |
 | **Waiting too long** | People who have waited past your reply target |
 | **Unread** | Conversations with messages nobody has read |
-| **More** | The other views, such as *Snoozed* and *Closed*, and views you have saved |
+| **More** | The other views, such as *Snoozed*, *Closed* and *Archived*, and views you have saved |
 
 A conversation is *waiting too long* when the person has waited past your account's
 reply target. The list says what the target is ("reply within 60 min"); it is set under
@@ -55,6 +55,9 @@ what the AI is doing (*Draft ready*, *AI replying*, *Paused*, *Needs a person*).
   counts, and *Handed over by link* where your account uses
   [hand-over by link](/using/handover-by-link).
 - The layout and shortcuts sit behind the buttons beside Filters.
+- Each row has a **tick box** and, when you point at it, an **Archive** button (see
+  [Archiving a chat](#archiving-a-chat)). These are there for anyone who may close
+  chats.
 
 <Frame caption="Filters: channel, assignee, label, priority and sort.">
   <img className="block dark:hidden" src="/images/shots/inbox-inbox--filters-light.webp" alt="The Inbox with the Filters menu open, offering channel, assignee, label, priority and sort." />
@@ -78,6 +81,10 @@ automation or an AI agent did appear in line, with who did it.
   <img className="hidden dark:block" src="/images/shots/inbox-conversation-dark.webp" alt="An open conversation with its header actions, the thread day by day, and the contact panel on the right." />
 </Frame>
 
+Beside the person's name, the header shows the segment they are saved in, or **Not in
+contacts** when their number is in no segment yet (see [Add to contacts](#add-to-contacts)),
+and **Archived** for an archived chat.
+
 The header shows the person's number and email, and each channel's **reply window**:
 "SMS any time", how long a WhatsApp window stays open, or that it has closed. From the
 header you can:
@@ -97,6 +104,7 @@ The **⋯** menu holds the rest:
 - **Snooze**: for an hour, until this evening, until tomorrow 9:00, until Monday 9:00,
   or until they reply;
 - **Go to a date**: jump to a day in the conversation;
+- **Archive** or **Unarchive** (see [Archiving a chat](#archiving-a-chat));
 - **Export conversation** (see [below](#exporting-a-conversation)).
 
 <Frame caption="The ⋯ menu of a conversation: labels, priority, pin, snooze, go to a date and export.">
@@ -110,6 +118,40 @@ The **⋯** menu holds the rest:
 message, and what happens to the conversation's ticket. **New ticket** asks first too,
 says which ticket will be solved, and takes the subject, category and priority. A solved
 ticket can be reopened from its bar. See [Tickets](/batteries/tickets).
+
+## Archiving a chat
+
+Archive a chat to put it away: it leaves every working view and every count, and the
+Inbox's unread badge, without being closed or deleted.
+
+- **One chat:** point at its row in the list and choose **Archive**, or choose
+  **Archive** in the conversation's **⋯** menu. On a phone, use the tick box or the **⋯**
+  menu.
+- **Several at once:** tick the rows, then choose **Archive** on the bar that says how
+  many are selected. **Clear** unticks them.
+- **The Archived view**, under **More**, lists archived chats, the most recently
+  archived first. Each row says who archived it and when ("archived by Priya, 21 Dec"),
+  and has **Unarchive**. Tick several rows there to unarchive them together.
+
+What archiving keeps and changes:
+
+- **A new message from the customer brings the chat back by itself**, into the views it
+  belongs in. A reply from your team or from an AI Agent does not: the chat stays
+  archived.
+- **The chat keeps its state.** An open chat stays open and a closed one stays closed,
+  so reports count it as before. Its assignee, labels and snooze are kept too.
+- Archived chats don't count as work in hand when new chats are shared out by
+  **Fewest open chats** (see [Automation](#automation)).
+- **A chat handed over by link can't be archived** while the link is out, the person has
+  it, or it is waiting in line for a person. The Inbox says why: "This chat is handed
+  over by link. End the hand-over first, then archive it." Unarchiving is always
+  allowed. See [Hand over a chat to a person by link](/using/handover-by-link).
+- **The history** of the chat shows each change: "Priya archived this chat", "Priya
+  unarchived this chat", or "Came back: new message" when the customer's message
+  brought it back.
+
+**Who may:** anyone who may close a chat, which is the **Can send messages** permission
+(Owner, Admin and Support). Without it, the list has no tick boxes or Archive buttons.
 
 ## Replying
 
@@ -230,6 +272,36 @@ Beside the conversation, the contact panel shows who you are talking to: their p
 and tags, country, fields, notes, their other channels and recent activity. Batteries
 add their own sections, such as tickets, appointments and deals. You can add tags and
 notes here without leaving the Inbox.
+
+The list and the chat show first, and the contact panel fills in just after them
+("Loading contact details…"). If the panel can't be read, it says "Contact details
+didn't load." with **Try again**; if only one of its sections fails, that section says
+"This didn't load. Try again later." and the rest show as usual. While the Inbox tab is
+open and in view, it checks for anything new every 8 seconds and brings in only what
+changed; it pauses while the tab is hidden and checks again as soon as you come back.
+
+## Add to contacts
+
+Someone who writes to you for the first time is made a contact by their message, but
+isn't in any segment yet. Their chat's header shows **Not in contacts** and an **Add to
+contacts** button. It works on every channel in the Inbox.
+
+**Add to contacts** opens a panel on the right:
+
+| Field | What it takes |
+| --- | --- |
+| The number (or **Email**) | Who wrote, named by the channel, such as *WhatsApp number*. It can't be changed here |
+| **Name** | Filled in from their profile when it is known ("From their profile, can be changed.") |
+| **Segment** | One of your segments, or **New segment…** with a name for it. Needed |
+| **Tags (optional)** | Your account's tags, to tick. Shown when the account has tags |
+
+Choose **Add**. The person who wrote is saved as they are, with the name, segment and
+tags you gave: a number is only ever one contact, so no second contact is made for it.
+The mark then gives way to their segment.
+
+**Who may:** anyone with the **Can add, edit, import and export contacts** permission
+(Owner, Admin and Support). Without it, the **Not in contacts** mark still shows, but
+there is no button. See [Contacts](/using/contacts).
 
 ## On a phone
 

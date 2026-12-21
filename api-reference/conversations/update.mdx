@@ -1,6 +1,6 @@
 ---
 title: "PATCH /v1/conversations/{contact_id}"
-description: "Close or reopen a conversation, snooze it, assign it, set its priority or labels."
+description: "Close or reopen a conversation, archive or unarchive it, snooze it, assign it, set its priority or labels."
 ---
 
 Changes a conversation as a team member would in the Inbox, leaving the same trail. Only what the body gives changes. Assigning it to a person makes an AI agent on the thread step back.
@@ -18,6 +18,7 @@ Changes a conversation as a team member would in the Inbox, leaving the same tra
 | Field | Type | Required | Notes |
 | :--- | :--- | :--- | :--- |
 | `state` | string | No | `open` or `closed`. |
+| `archived` | boolean | No | `true` archives it: it leaves every Inbox view but **Archived**, keeping its state. `false` unarchives it. A new message from the person unarchives it by itself. |
 | `assignee` | string | No | A team member's email, or null for nobody. |
 | `priority` | string | No | `normal`, `high` or `urgent`. |
 | `snoozed_until` | string | No | An ISO time with its offset, in the future; null wakes it. |
@@ -94,6 +95,8 @@ console.log(response.status, await response.json());
     "whatsapp"
   ],
   "state": "open",
+  "archived": false,
+  "archived_at": null,
   "snoozed_until": null,
   "assignee": {
     "name": "Priya Nair",
@@ -118,7 +121,9 @@ Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there whe
 | :--- | :--- | :--- |
 | 404 | `not_found` | No conversation has that id on this account. |
 | 400 | `invalid_request` | An input is wrong: an unknown state or priority, no active team member with that email, a snooze time that is bad or past, an unknown label (`field` names it). |
+| 400 | `invalid_request` | `archived` isn't `true` or `false` (`field` is `archived`). |
 | 400 | `invalid_json` | The body isn't valid JSON. |
+| 409 | `handed_over_by_link` | `archived: true` while a [hand-over by link](/using/handover-by-link) holds the conversation: the link is out, the person has it, or it waits in line for one (`field` is `archived`). End the hand-over first. |
 | 403 | `scope_missing` | The key doesn't have the `conversations:write` scope. |
 
 Any request can also be refused for its key, its account or its rate (`key_required`, `invalid_key`, `account_suspended`, `plan_excludes_api`, `address_not_allowed`, `rate_limited`); see [the overview](/api-reference/overview).

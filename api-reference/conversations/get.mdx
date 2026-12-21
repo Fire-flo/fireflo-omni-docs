@@ -62,6 +62,8 @@ console.log(response.status, await response.json());
     "whatsapp"
   ],
   "state": "open",
+  "archived": false,
+  "archived_at": null,
   "snoozed_until": null,
   "assignee": {
     "name": "Priya Nair",
@@ -99,6 +101,7 @@ console.log(response.status, await response.json());
 | `contact` | `{id, name, phone}`. |
 | `channels` | The channels they have written or been written to on. |
 | `state` | `open`, `snoozed` or `closed`; `snoozed_until` while snoozed. |
+| `archived`, `archived_at` | Whether the conversation is archived, and since when (null when it isn't). An archived conversation keeps its `state`. |
 | `assignee` | `{name, email}` of the team member it is assigned to, or null. |
 | `priority` | `normal`, `high` or `urgent`. |
 | `labels` | Label names, sorted. |

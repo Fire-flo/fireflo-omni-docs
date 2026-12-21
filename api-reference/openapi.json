@@ -3065,7 +3065,7 @@
     "/v1/conversations": {
       "get": {
         "operationId": "list_conversations",
-        "description": "Conversations, the most recently active first. Filter by state (open, snoozed or closed; open by default), channel, unassigned=true, unread=true, or q (a name, a number or words from a message).",
+        "description": "Conversations, the most recently active first. Filter by state (open, snoozed or closed; open by default), channel, unassigned=true, unread=true, or q (a name, a number or words from a message). Archived conversations are left out; archived=true lists only them (open and closed alike unless a state is named).",
         "tags": [
           "conversations"
         ],
@@ -3111,7 +3111,7 @@
       },
       "patch": {
         "operationId": "update_conversation",
-        "description": "Close or reopen a conversation, snooze it, assign it to a team member by email (or null for nobody), set its priority, or set its labels by name.",
+        "description": "Close or reopen a conversation, archive or unarchive it (archived: true or false; refused with handed_over_by_link while a hand-over by link holds it), snooze it, assign it to a team member by email (or null for nobody), set its priority, or set its labels by name.",
         "parameters": [
           {
             "in": "path",

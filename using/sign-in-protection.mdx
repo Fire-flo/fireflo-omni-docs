@@ -1,0 +1,118 @@
+---
+title: "Sign-in protection"
+description: "How a reseller switches on hidden Google reCAPTCHA v3 for the sign-in, sign-up and forgot-password forms on its own address, and what visitors see."
+---
+
+Sign-in protection answers **"how do I keep robots off my sign-in page?"** It uses
+Google reCAPTCHA v3, which checks each visit in the background and scores it from 0 (a
+robot) to 1 (a person). Visitors see no puzzle and no tick box, only one line of small
+print under the form. A visit scored below your setting is refused with a plain message
+and can try again.
+
+**Who can use it:** the **Owner** or **Reseller** role, on a reseller account: the same
+people who may change [Branding](/using/branding).
+
+**Where:** **Branding**, the **Sign-in protection** card. The card opens once your own
+address is live; before that it reads "Needs a live address: Google's keys are made for
+it."
+
+## Get your keys from Google
+
+Google ties a pair of keys to the addresses named when the keys are made, and checks
+that each visit came from one of them. So your own address needs keys made for it.
+
+<Steps>
+  <Step title="Make v3 keys">
+    In Google's reCAPTCHA admin console, register a new site and choose reCAPTCHA
+    **v3** (score based). Keys for v2 (the tick box) don't work here.
+  </Step>
+  <Step title="Add your address">
+    Add your own white-label address, such as `panel.yourbrand.com`, as a domain of
+    the site. The card's info button names the address it expects.
+  </Step>
+  <Step title="Copy both keys">
+    Google shows a **site key** and a **secret key**. You need both.
+  </Step>
+</Steps>
+
+## The card
+
+| Setting | What it does |
+| --- | --- |
+| **On / Off** | Switches the checks on your address on or off. It can be switched on only once both keys are entered |
+| **Site key** | The site key from Google |
+| **Secret key** | The secret key from Google. Kept encrypted, and never shown again: once saved, the field says so and offers to replace it |
+| **Protect** | Three ticks: **Sign in**, **Sign up** and **Forgot password**. Each form is checked only while its tick is on. All three start on |
+| **How strict** | **Relaxed**, **Normal** or **Strict** (see below) |
+
+Choose **Save** to keep your changes ("Saved."). A line beside the buttons says where
+things stand:
+
+- "Off. Add your keys to switch it on."
+- "Off. Both keys are needed."
+- "Off. Your keys are saved."
+- "On for *your address*. Run Check keys to test them.", or, once checked, what the last
+  check said and when.
+
+**Remove keys** deletes both keys and switches protection off ("Keys removed. Protection
+is off."). Saving new keys clears the result of the last check, which was about the old
+ones.
+
+### How strict
+
+Each setting is the lowest score that is let in.
+
+| Setting | Lets in a score of |
+| --- | --- |
+| **Relaxed** | 0.3 or more |
+| **Normal** (the default) | 0.5 or more |
+| **Strict** | 0.7 or more |
+
+### Check keys
+
+**Check keys** runs one real check with the keys on the card, before or after you save
+them, and says what is wrong. It checks them on the address you have the panel open on,
+so open Branding on your own address when you check (or add the address you are on to
+the keys in Google's console as well).
+
+| It says | What to do |
+| --- | --- |
+| "Keys work on *your address*." | Nothing: the keys are a working v3 pair for this address |
+| "The secret key is not the pair of this site key." | Copy both keys again from the same site in Google's console |
+| "These keys are not registered for *address*. Add the domain in Google's reCAPTCHA console." | Add the address to the site's domains in Google's console |
+| "These are v2 keys. Create v3 keys." | Make a new site in Google's console with reCAPTCHA v3 |
+| "Google doesn't know this site key. Copy it again from Google's reCAPTCHA console." | The site key is mistyped or was deleted |
+| "Google's reCAPTCHA did not load in this browser. If you use a blocker, allow Google reCAPTCHA for this page." | Allow Google's script in your browser's blocker and check again |
+| "We couldn't reach Google to check the keys. Try again in a moment." | Try again later |
+| "That check took too long. Run it again." | Run it again |
+| "Enter the site key first." or "Enter the secret key first." | Fill in the missing key |
+
+## What visitors see
+
+On each form you protect, the sign-in, sign-up or forgot-password page carries one line
+of small print instead of Google's badge: "Protected by reCAPTCHA. Google's Privacy
+Policy and Terms of Service apply.", with links to Google's
+[Privacy Policy](https://policies.google.com/privacy) and
+[Terms of Service](https://policies.google.com/terms).
+
+A visit that doesn't pass is refused with "We couldn't confirm you are a person. Please
+try again in a moment." The check runs before the email and password are looked at, so a
+refusal never says whether an account exists. When the visitor's browser blocked
+Google's script, the message adds "If you use a blocker, allow Google reCAPTCHA for this
+page.": a protected form sent without a check is refused.
+
+## Good to know
+
+- **Each address needs its own keys.** A white-label address without keys of its own is
+  not checked; it never borrows another address's keys.
+- **Not checked:** the public API and API keys, the 6-digit code step of two-factor
+  sign-in (the check is made once, at the password), and the session links of
+  [hand-over by link](/using/handover-by-link).
+- **If Google can't be reached** (no answer within 3 seconds, or an error on Google's
+  side), visitors are let in, the usual limits on sign-in attempts still apply, and it is
+  logged.
+- **A refusal is not a wrong password.** It is never counted as one.
+- Your provider's staff see whether protection is on for your address and how many visits were
+  refused in the last 7 days, and can set or clear your keys for you.
+
+See also [Branding](/using/branding) and [Sign-in pages](/using/sign-in-pages).

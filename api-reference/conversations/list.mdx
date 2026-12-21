@@ -3,7 +3,7 @@ title: "GET /v1/conversations"
 description: "Inbox conversations, the most recently active first."
 ---
 
-The Inbox's conversations, the most recently active first: one thread per person, across every channel. Open conversations unless `state` says otherwise.
+The Inbox's conversations, the most recently active first: one thread per person, across every channel. Open conversations unless `state` says otherwise. Archived conversations are left out; `archived=true` lists only them.
 
 <Note>Needs the `conversations:read` scope.</Note>
 
@@ -11,7 +11,8 @@ The Inbox's conversations, the most recently active first: one thread per person
 
 | Field | Type | Required | Notes |
 | :--- | :--- | :--- | :--- |
-| `state` | string | No | `open` (the default), `snoozed` or `closed`. |
+| `state` | string | No | `open` (the default), `snoozed` or `closed`. With `archived=true` the default is every state. |
+| `archived` | string | No | `true`: only archived conversations, open and closed alike unless `state` names one. `false` (the default) leaves them out. |
 | `channel` | string | No | Only conversations on this channel, e.g. `whatsapp`. |
 | `unassigned` | string | No | `true`: only those assigned to nobody. |
 | `unread` | string | No | `true`: only those with unread messages. |
@@ -77,6 +78,8 @@ console.log(response.status, await response.json());
         "whatsapp"
       ],
       "state": "open",
+      "archived": false,
+      "archived_at": null,
       "snoozed_until": null,
       "assignee": {
         "name": "Priya Nair",
@@ -105,6 +108,7 @@ console.log(response.status, await response.json());
 | `contact` | `{id, name, phone}`. |
 | `channels` | The channels they have written or been written to on. |
 | `state` | `open`, `snoozed` or `closed`; `snoozed_until` while snoozed. |
+| `archived`, `archived_at` | Whether the conversation is archived, and since when (null when it isn't). An archived conversation keeps its `state`. |
 | `assignee` | `{name, email}` of the team member it is assigned to, or null. |
 | `priority` | `normal`, `high` or `urgent`. |
 | `labels` | Label names, sorted. |
@@ -119,6 +123,7 @@ Every refusal is `{"error": {"code", "message", "field"}}`; `field` is there whe
 | Status | Error code | When |
 | :--- | :--- | :--- |
 | 400 | `invalid_request` | `state` isn't open, snoozed or closed (`field` is `state`). |
+| 400 | `invalid_request` | `archived` isn't `true` or `false` (`field` is `archived`). |
 | 400 | `invalid_request` | `limit` isn't 1 to 100, or `starting_after` isn't an id from this list (`field` names it). |
 | 403 | `scope_missing` | The key doesn't have the `conversations:read` scope. |
 

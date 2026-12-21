@@ -31,9 +31,9 @@ Everything is under **Inbox → Automation → Hand-over by link**, with two vie
 
     | Template | Category | What it says |
     | :--- | :--- | :--- |
-    | **Hand-over link** | Utility | `New chat for you. Customer: {{1}}. Why: {{2}}.` and an **Open chat** button |
+    | **Hand-over link** | Utility | `New chat for you. Customer: {{1}}. Why: {{2}}. Tap Open chat to reply.` and an **Open chat** button |
     | **Sign-in code** | Authentication | WhatsApp's own code wording and a **Copy code** button |
-    | **Confirm the number** | Utility | `{{1}} added this WhatsApp number to take chats by link. Press Confirm if the number is yours.` and a **Confirm** button |
+    | **Confirm the number** | Utility | `This WhatsApp number was added by {{1}} to take chats by link. Press Confirm if the number is yours.` and a **Confirm** button |
 
     Each shows its state: **Approved**, **Waiting for approval**, **Rejected** or **Not
     submitted**. Hand-over by link works once WhatsApp has approved all three; until then
@@ -41,6 +41,16 @@ Everything is under **Inbox → Automation → Hand-over by link**, with two vie
     or was refused, and submits only the ones missing. The templates are in English. They
     show in **WhatsApp → Templates** as system templates, and can't be deleted while
     hand-over by link is on.
+
+    When WhatsApp refuses a template, the tab shows WhatsApp's own reason ("WhatsApp
+    refused the template: …"), not only its short message.
+
+    <Note>
+      On OMNI 1.36.x, **Set up** could fail with "Invalid parameter": WhatsApp refuses a
+      template whose text starts or ends with a blank, and two of the templates did.
+      Their wording above no longer does. If your account couldn't finish set-up then,
+      press **Set up** again after the upgrade to OMNI 1.37.0.
+    </Note>
   </Step>
   <Step title="Add groups">
     Under **Groups**, **Add a group**, such as Sales, Support or a branch. A hand-over to a
@@ -201,7 +211,8 @@ While a hand-over is under way, the conversation shows who has it:
 says "You can still write an internal note. To reply to the customer, press Take over".
 Templates, files, buttons and Flows sent to that customer from the Inbox are refused the
 same way, so two people don't answer at once. Inbox automation (away message, greeting,
-keyword replies, assigning) stays out of the chat too.
+keyword replies, assigning) stays out of the chat too. A chat handed over by link
+can't be [archived](/using/inbox#archiving-a-chat) until the hand-over ends.
 
 On the bar, at any time:
 
