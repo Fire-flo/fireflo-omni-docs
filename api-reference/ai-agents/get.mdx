@@ -54,7 +54,7 @@ console.log(response.status, await response.json());
 | `active` | Live: it works contacts. |
 | `disabled` | Switched off. |
 
-`provider` is the AI key the agent uses (its label and provider, never the key itself), chosen on the panel. `channels_available` are the channels the account has that an agent can message on, and `channels_missing` those the agent was set up with that the account no longer has. `workflow` sums up its live workflow (null until it has one), `pipelines` are the pipelines it works, and `stats` are today's tokens and plans, the contacts it is working and its plans waiting for approval. `verified_at` is when its key and model were last checked, null when they have changed since. The rest are its settings, as [PATCH /v1/agents/\{agent_id\}](/api-reference/ai-agents/update) changes them.
+`provider` is the AI key the agent uses (its label and provider, never the key itself), chosen on the panel. `channels_available` are the channels the account has that an agent can message on, and `channels_missing` those the agent was set up with that the account no longer has. `workflow` sums up its live workflow (null until it has one), `pipelines` are the pipelines it works, and `stats` are today's tokens and plans, the contacts it is working and its plans waiting for approval. `verified_at` is when its key and model were last checked, null when they have changed since. `abilities` sums up its [Abilities](/batteries/ai-agents-abilities): `on` (Allowed and Ask first together), `allowed`, `ask_first` and `total`, hand-over left out. `lookups` are the [lookups](/batteries/ai-agents-lookups) it may use: each one's `id`, `name`, `enabled`, `changes_data`, `method` and `host`. The rest are its settings, as [PATCH /v1/agents/\{agent_id\}](/api-reference/ai-agents/update) changes them.
 
 ```json
 {
@@ -153,6 +153,22 @@ console.log(response.status, await response.json());
     "active_contacts": 27,
     "awaiting_approval": 2,
     "plans_today": 41
+  },
+  "lookups": [
+    {
+      "id": 3,
+      "name": "Order status",
+      "enabled": true,
+      "changes_data": false,
+      "method": "GET",
+      "host": "api.example.in"
+    }
+  ],
+  "abilities": {
+    "on": 9,
+    "allowed": 7,
+    "ask_first": 2,
+    "total": 24
   },
   "verified_at": "2026-09-28T11:04:52+05:30",
   "created_at": "2026-09-28T10:41:07+05:30"

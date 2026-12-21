@@ -47,7 +47,7 @@ console.log(response.status, await response.json());
 
 `200 OK` — the plan. A plan has the `agent`, the `contact` and `deal` it is for, what started it (`trigger`, with `trigger_excerpt` — the customer's words or your note), its `goal` and `rationale`, and its `steps`. `contact.uuid` is the contact's id everywhere else in the API. `approval_reasons` say what needs approval, and `expires_at` when an unanswered plan is dropped. `decided_by` and `decision_note` record the decision (`decided_by` is null when it was made through the API), and `last_error` why it stopped or failed. `tokens` and `model` are what planning used. `scope` is `contact` for a plan for one contact; a broadcast plan has `audience` and `campaign_id`, and a story's has `story_id`.
 
-Each step has its `action`, a readable `title`, `body` and `detail`, the agent's `reason`, when it runs (`run_at`), whether it `requires_approval`, its `status` and `result`, its `params`, and which of them can be changed before approving (`editable`).
+Each step has its `action`, a readable `title`, `body` and `detail`, the agent's `reason`, when it runs (`run_at`), whether it `requires_approval`, its `status` and `result`, its `params`, and which of them can be changed before approving (`editable`). A step that asks first has `ask_reason` — `Ask first`, or that today's spend limit is reached — and, while it waits, `cost`: what it would cost in the account's currency, when that is known. Both are null otherwise.
 
 `status` is one of:
 
@@ -124,8 +124,11 @@ Each step has its `action`, a readable `title`, `body` and `detail`, the agent's
       "params": {
         "channel": "whatsapp",
         "body": "Hi Neha, for 40 units we can do ₹6,350 each, delivered to Ludhiana within 10 days. Shall I update the quote?",
-        "channel_locked": true
-      }
+        "channel_locked": true,
+        "ask_reason": "Ask first"
+      },
+      "ask_reason": "Ask first",
+      "cost": "₹0.78"
     },
     {
       "id": 20932,
@@ -144,7 +147,9 @@ Each step has its `action`, a readable `title`, `body` and `detail`, the agent's
       ],
       "params": {
         "body": "Offered ₹6,350/unit for 40 units (5% off list)."
-      }
+      },
+      "ask_reason": null,
+      "cost": null
     },
     {
       "id": 20933,
@@ -161,7 +166,9 @@ Each step has its `action`, a readable `title`, `body` and `detail`, the agent's
       "editable": [],
       "params": {
         "goal": "Check whether Neha accepts the revised price"
-      }
+      },
+      "ask_reason": null,
+      "cost": null
     }
   ],
   "audience": null,

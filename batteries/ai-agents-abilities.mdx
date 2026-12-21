@@ -1,0 +1,194 @@
+---
+title: "Abilities"
+description: "What an AI agent may do in OMNI: the Abilities sheet per agent, Off, Ask first and Allowed, every ability by module, who may grant one, and the Limits over all of them."
+---
+
+An agent's **Abilities** say what it may do in OMNI beyond writing its reply: read older
+messages, label or assign the chat, send an SMS or an email, open a ticket, book an
+appointment, change a deal. Each agent has one sheet, grouped by the modules your account
+has on.
+
+<Note>
+Your plan must include **AI agents**. Open an agent and choose its **Abilities** tab. The
+Operations Bot has no Abilities tab: what it may do is under its **Settings**. See
+[The Operations Bot](/batteries/ai-agents#the-operations-bot).
+</Note>
+
+## Where it is
+
+A live agent's page has the tabs **Overview**, **Workflow**, **Settings** and
+**Abilities**. The agent's **Overview** shows a line such as "Abilities: 5 on · 2 ask
+first", with **See or change**.
+
+The **Abilities** tab has a menu of the agent's settings on the left:
+
+| Menu item | Where it opens |
+| :--- | :--- |
+| **Role and voice**, **Knowledge**, **Lookups**, **Hand over** | The agent's **Settings** tab, at that group, as before |
+| **Abilities** | The sheet, on this tab. The menu shows how many are on |
+| **Limits** | The [Limits](#limits), on this tab |
+
+If you leave a section with unsaved changes, OMNI asks first.
+
+## Off, Ask first and Allowed
+
+Each ability is one of three:
+
+| Setting | What the agent does |
+| :--- | :--- |
+| **Off** | It isn't told it can. |
+| **Ask first** | It plans the step, and a person approves it under **AI Agents → Approvals**, with the message, the reason and the cost. |
+| **Allowed** | It does it by itself, within the [Limits](#limits). |
+
+**Hand over to a person** is always **Allowed**: an agent must always be able to give up.
+
+These are the same settings as **Actions and approvals** on the agent's **Settings** tab,
+where they read **By itself**, **Ask first** and **Off**. A change in one shows in the
+other.
+
+**Nothing changed for existing agents** when abilities came in: what they could do stays as
+it was set. Every new ability starts **Off**, except **Use lookups**, which is **Allowed**:
+a lookup itself says which agents may use it (see [Lookups](/batteries/ai-agents-lookups)).
+
+**Start from** fills the sheet from **Support**, **Sales** or **Read only**. It sets only
+the abilities it names and you may grant, and says which it left as they were. Nothing is
+saved until you choose **Save abilities**.
+
+## Every ability
+
+Only the groups of modules on for your account are listed, and only the abilities the
+agent's kind can have (deal abilities are for SalesBot, for example). A **read** ability
+fetches data for the agent's reply; the others are steps in its plan. Abilities marked
+**Costs money** show **costs money** on the sheet.
+
+| Group | Ability | Needs | Read | Costs money | To grant it, you must be able to |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **Inbox** | Reply in the chat | | | Yes | Send messages |
+| | Read this chat's history | | Yes | | See the message log |
+| | Read the contact's other chats | | Yes | | See the message log |
+| | Add a label | | | | Send messages |
+| | Assign the chat | | | | Send messages |
+| | Archive the chat | | | | Send messages |
+| | Add a note | | | | Change contacts |
+| | Plan a follow-up | | | | (anyone who may change the agent) |
+| | Close the chat | | | | Send messages |
+| | Hand over to a person | | | | Always on |
+| **Contacts** | Read the contact's details and fields | | Yes | | See contacts |
+| | Change fields, tags or segment | | | | Change contacts |
+| **SMS** | Send an SMS to the person in the chat | SMS | | Yes | Send messages |
+| | Send an SMS to another number | SMS | | Yes | Send messages |
+| **WhatsApp** | Send a template | WhatsApp | | Yes | Send messages |
+| | Send a Flow | WhatsApp | | Yes | Send messages |
+| | Ask for a new template | WhatsApp | | | Manage WhatsApp templates |
+| **Email** | Send an email to the person in the chat | Email | | Yes | Send messages |
+| **Broadcasts** | Send a broadcast | Pipelines | | Yes | Send messages |
+| **Appointments** | Check free slots | Calendar | | | See the calendar |
+| | Book an appointment | Calendar | | | Book appointments |
+| | Move an appointment | Calendar | | | Book appointments |
+| | Cancel an appointment | Calendar | | | Book appointments |
+| **Tickets** | Create a ticket | Tickets | | | Change tickets |
+| | Update the ticket | Tickets | | | Change tickets |
+| | Solve the ticket | Tickets | | | Change tickets |
+| **Pipelines** | Create a deal | Pipelines | | | Manage deals |
+| | Move a deal | Pipelines | | | Manage deals |
+| | Mark a deal won | Pipelines | | | Manage deals |
+| | Mark a deal lost | Pipelines | | | Manage deals |
+| | Change a deal's value | Pipelines | | | Manage deals |
+| **Catalogue** | Read products | Catalogue | | | See products |
+| | Send a product | Catalogue | | Yes | Send messages |
+| | Add a product | Catalogue | | | Change products |
+| | Change a product | Catalogue | | | Change products |
+| | Take a product off sale | Catalogue | | | Change products |
+| | Write down an order | Catalogue | | | Manage orders |
+| **Lookups** | Use lookups | | | | (anyone who may change the agent) |
+| **Billing and reports** | Read the balance and usage | | Yes | | See the balance |
+
+New in OMNI 1.38.0: reading this chat's history and the contact's other chats, adding a
+label, assigning and archiving the chat, reading the contact's details, both SMS abilities,
+the email, creating a ticket, reading the balance, and using lookups.
+
+- **Read this chat's history** reads older messages of the chat, or those with a word in
+  them. **Read the contact's other chats** reads what the same contact was sent outside
+  this chat, such as broadcasts.
+- **Send an SMS to the person in the chat** sends an SMS to this contact, whatever the
+  chat's channel. **Send an SMS to another number** writes to a number the business asked
+  for, not the contact, and only when the [Limits](#limits) allow it.
+- **Send an email to the person in the chat** writes to the contact's own address.
+- **Create a ticket** starts a new ticket in this chat for a new problem.
+
+### Settings of an ability
+
+Some abilities have a setting of their own on the sheet, shown while they are not Off:
+
+| Ability | Setting |
+| :--- | :--- |
+| **Send a template** (WhatsApp) | **Any approved template**, or tick the templates the agent may send. With some ticked, it sends only those. |
+| **Read the contact's details and fields** | **Also the team's notes**: the agent also reads the notes your team wrote on the contact. |
+
+Which Flows **Send a Flow** may send is set under **Flows it may send**, in the agent's
+**Settings** tab (see [Actions](/batteries/ai-agents#actions)).
+
+### Not offered as abilities
+
+An agent can't yet prepare a broadcast as a draft, make a short link on its own, send
+on RCS as a separate ability, or place a voice call.
+
+## Who may grant an ability
+
+Changing an agent's abilities needs the **Design agents and manage AI keys** permission
+(Owner and Admin by default). Everyone who may see agents can see the sheet.
+
+**You can give an agent only what you may do yourself.** Raising an ability from Off to
+Ask first, or to Allowed, needs the permission its row names: to let an agent send
+messages, you must be able to send messages. An ability you can't grant shows "You can't
+grant this: you don't have it yourself." You can always lower one.
+
+Each ability that is not Off shows who set it and when: "Allowed by Priya, 2 hours ago".
+Setting an ability to Off removes its record. If the person who granted an ability later
+loses the permission, the ability stays as granted, and the sheet still shows who granted
+it. Each save is also logged in **AI Agents → Activity**.
+
+## Limits
+
+**Limits** apply to every ability.
+
+| Setting | What it limits | Default |
+| :--- | :--- | :--- |
+| **Who it may write to** | **Only the person in the chat**; **The person in the chat, and contacts in chosen segments** (then tick the segments); or **The person in the chat, and any number**. It decides whether an ability that writes to another number may be used at all. | Only the person in the chat |
+| **Messages per chat per day** | Every message the agent sends to one person in a day, 1 to 20. It is the same figure as **Most messages to one contact per day** in the agent's settings. | 3 |
+| **Messages per day in all** | All the agent's messages in a day. | Empty: no limit |
+| **Most it may spend per day** | In your account's currency. Past it, everything that costs money becomes **Ask first**: it waits for a person under Approvals. | Empty: no limit |
+| **Quiet hours: no messages in the contact's night** | **From** and **Until**, in the contact's own time zone. A message due in quiet hours waits for them to end. Over midnight, such as 21:00 to 09:00, is the usual case. | Off |
+
+**Opt-outs and Do not contact are always respected.** An agent cannot switch this off: a
+message to a contact who opted out or is on Do not contact is refused, whatever the
+abilities say.
+
+When a limit refuses a step, the plan says why, such as "Today's message limit for this
+chat is reached." Each step is checked when it is planned and again just before it runs,
+so a sheet tightened in between applies at once.
+
+A workflow's blocks follow each ability's Off, Ask first or Allowed, but they are not
+counted against the agent's Limits: a person designed the workflow.
+
+## Approvals
+
+A step that asks first waits under **AI Agents → Approvals** like every plan, and the step
+shows why it asks (**Ask first**, or "Today's spend limit is reached: a person approves
+anything that costs money.") and, when it is known, what it costs. See
+[Plans and approvals](/batteries/ai-agents#plans-and-approvals).
+
+## A module switched off
+
+A module switched off for your account takes its abilities away at once: its group leaves
+the sheet, and a step already planned with one of its abilities is refused when it is due
+("Tickets is switched off."). When the module is on again, its abilities come back as they
+were set.
+
+## Through the API
+
+`GET /v1/agents/{agent_id}` answers with `abilities` (how many are on, Allowed and Ask
+first) and the `lookups` the agent may use. [`PATCH
+/v1/agents/{agent_id}`](/api-reference/ai-agents/update) changes abilities through
+`action_policy`, and takes `ability_settings` and `ability_limits`. See
+[AI agents through the API](/developers/ai-agents).

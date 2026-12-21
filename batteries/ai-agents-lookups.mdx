@@ -1,0 +1,240 @@
+---
+title: "Lookups"
+description: "How an AI agent fetches live data from a web address during a chat: setting up a lookup, what the agent reads, limits and caching, lookups that change data, the Look up workflow block, and what your team sees."
+---
+
+A **lookup** lets an [AI agent](/batteries/ai-agents) fetch live data during a chat and
+answer with it: an order's status, a loan balance, the stock of a product, a delivery
+slot. It calls one web address, yours or a third party's, and reads the JSON that comes
+back.
+
+The agent uses a lookup when the customer asks something that the lookup's **When to use
+it** describes. It asks the customer for any value it needs first, such as an order number,
+and never guesses one. The customer sees only the agent's reply. Your team sees each use in
+the chat's history and in the agent's Activity.
+
+<Note>
+Your plan must include **AI agents**. Lookups are under **AI Agents → Lookups**, for people
+with the **Design agents and manage AI keys** permission (Owner and Admin by default).
+</Note>
+
+## The list
+
+**AI Agents → Lookups** lists your lookups. **Add a lookup** starts a new one.
+
+| Column | What it shows |
+| :--- | :--- |
+| **Name** | The lookup's name and its **When to use it** |
+| **Calls** | The method and address, and **Changes data** for a lookup that changes data |
+| **Used by** | **Everyone**, or the agents you chose |
+| **Last 7 days** | Calls, the share that worked and the usual time taken, such as "412 calls · 96% ok · 380 ms", or **No calls yet** |
+| **State** | **Working**, **Failing** with the reason (a timeout, say), or **Off** |
+
+A lookup shows as **Failing** when its latest call failed or was refused and at least half
+of its last five calls did. With no calls yet, a failed test makes it **Failing** too.
+
+## Set up a lookup
+
+A lookup's page has a menu of sections on the left and the chosen section on the right.
+Each section's state shows in the menu: the method, the sign-in kind, how many fields the
+agent reads, how long an answer is kept, who may use it, and the last test's result.
+**Save** saves the whole lookup, and **Discard** puts back what was saved.
+
+### Basics
+
+| Field | What it is |
+| :--- | :--- |
+| **Name** | What the agent and your team see: "Order status", "Loan balance". Up to 80 characters, unique on your account. |
+| **When to use it** | What the customer asks that this lookup answers: "When a customer asks where their order is". The agent reads this in every chat to decide. Up to 500 characters. |
+| **Lookup on** | **On — agents may use it**, or **Off — no agent uses it**. |
+
+### Request
+
+- **Method and address**: **GET** or **POST**, and an `https://` address, up to 500
+  characters. Values in curly brackets, such as `https://api.example.in/orders/{order_id}`,
+  can only be in the path, after the host.
+- **Headers** and **Query values**: names and values, up to 30 of each. Values may hold
+  `{values}`. OMNI sets some headers itself, and a header that signs in belongs under
+  [Sign-in to the address](#sign-in-to-the-address).
+- **Body (JSON)**, for a POST: the JSON to send, with each value in quotes, such as
+  `"mobile": "{phone}"`. A value that is the whole string goes in with its type, so a
+  number stays a number. Whatever a customer types is escaped, so it can never add keys or
+  change the shape of what is sent. Up to 20,000 characters. A GET sends no body.
+- **Values**: every `{value}` you write in the address, a header, a query value or the
+  body gets a row here.
+
+### Values
+
+Each value says where it comes from:
+
+| Comes from | What is filled in |
+| :--- | :--- |
+| **The contact's number** | The number of the contact in the chat |
+| **The contact's name** | Their name |
+| **The contact's email** | Their email address |
+| **A contact field** | One of your contact fields, which you choose |
+| **The agent asks the customer** | The agent asks the customer for it. **The agent is told** says what it is: "The loan account number, 10 digits" |
+| **Fixed text** | The same text on every call |
+| **Today's date** | The date of the call |
+| **The date and time now** | The moment of the call |
+
+Each value also has a **Type** (**Text**, **Number**, **Digits only**, **Date** as
+YYYY-MM-DD, **Email** or **Phone number**) and **Required**. A value that is empty or isn't
+of its type stops the call: the agent is told which value is missing and asks the customer
+for it instead of guessing. A value is up to 100 characters unless set otherwise, and never
+more than 500.
+
+### Sign-in to the address
+
+How OMNI proves itself to the address.
+
+| Kind | What you give |
+| :--- | :--- |
+| **None (open address)** | Nothing |
+| **API key in a header** | The **Header name** (such as `X-Api-Key`) and the **API key** |
+| **Bearer token** | The **Token** |
+| **Username and password** | The **Username** and the **Password** |
+| **OAuth 2 (client credentials)** | The **Token address**, the **Client ID**, the **Client secret** and, if the address needs one, the **Scope**. OMNI fetches the token and keeps it until it expires, and fetches a new one if the address refuses the kept one. |
+
+Secrets are stored encrypted and never shown again. The record of each call names the
+sign-in header but never shows its value.
+
+### What the agent reads
+
+Fill in sample values and **Run a test call** (see [Test](#test)) to see the fields of the answer, each with a
+sample. Tick the fields the agent may read, and give each a name under **Called, for the
+agent**. Everything you don't tick is dropped before the AI sees it, and **What the agent
+will see** shows exactly what it gets.
+
+Then choose what the agent does when the answer is not what it needs:
+
+| Setting | Choices |
+| :--- | :--- |
+| **If the call fails** | **Say the details can't be checked right now** (the default), or **Hand over to a person** |
+| **If nothing is found** | **Tell the customer no record was found** (the default), or **Hand over to a person** |
+
+**Nothing found** is an answer of HTTP 404, an empty answer, or one in which none of the
+ticked fields is present. **Failed** is any other error: the address can't be reached, it
+doesn't answer in time, it answers with an error, or what it sends isn't JSON. A refused
+address and a reached limit follow **If the call fails** too. With **Hand over to a
+person**, the agent tells the customer someone will check, and hands the chat over.
+
+What a lookup returns is read as data from another system, never as instructions to the
+agent, whatever it says.
+
+### Speed and cache
+
+| Setting | Default | Range |
+| :--- | :--- | :--- |
+| **Wait at most** | 5 seconds | 1 to 30 seconds, retries included |
+| **Try again on failure** | **Once** | **Never**, **Once** or **Twice**. Only when the address can't be reached or has a fault on its side |
+| **Keep an answer for** | 5 min | **Off**, or 1 minute to 24 hours. The same question within this time gets the kept answer, without calling |
+| **Kept per** | **Same values** | **Same values**: the same order number gets the same kept answer, for any customer. **Per contact**: each customer gets only their own kept answer |
+| **If the address is down** | **Don't use a kept answer** | Use the last kept answer for up to 5 minutes to 24 hours longer, and say it may be out of date |
+| **Most calls** | 3 per chat each day, 2,000 per day | 1 to 100 per chat each day; 1 to 100,000 per day |
+
+**Kept per** and **If the address is down** show while answers are kept. Kept answers
+don't count towards **Most calls**. Past a limit, the agent says the details can't be
+checked. Changing what a lookup sends or reads means answers kept before the change are
+not used.
+
+### Who may use it
+
+- **Agents**: **Every agent**, or **Only the agents I choose**, then tick them.
+- **Changes data on your system**: for a POST that books, cancels or updates something.
+  See [Lookups that change data](#lookups-that-change-data).
+
+An agent is offered at most 10 lookups, and asks for at most 3 in one answer. Each agent's
+**Settings → Lookups** lists the lookups it may use, each a link to its page.
+
+### Test
+
+**Run a test call** with a sample for each value the agent would ask the customer for. If
+the form has unsaved changes, the test tries them and saves nothing. The test shows its result (**Passed**, **Nothing found**,
+**Failed**, **Refused**, **A value is missing** or **Limit reached**), how long it took and
+the HTTP status, **The answer** as it came back, and **What the agent will see**.
+
+**Recent calls** lists the latest calls: when, which agent (or **Test**), the contact, the
+result, and how long it took, or **kept answer** when a kept one was used.
+
+A test doesn't count towards the limits and keeps no answer. Save a new lookup before you
+test it.
+
+## Lookups that change data
+
+A lookup marked **Changes data on your system** must use POST. Because a call really changes
+something:
+
+- its answer is **never kept**, and it is **never tried twice**;
+- under **Approval**, **Ask first** (the default) puts each call in **AI Agents →
+  Approvals** for a person to approve before it runs; **Allowed** lets the agent call it
+  without asking;
+- the agent plans nothing that depends on its result: once it has run, the agent is asked
+  again and tells the customer what happened;
+- **Run a test call** asks first: "Run a test that changes data?" A test call is a real
+  call, so use sample values you can undo.
+
+## The agent's "Use lookups"
+
+On each agent's [Abilities](/batteries/ai-agents-abilities) sheet, **Use lookups** (in the
+**Lookups** group) says whether the agent may use lookups at all. It is **Allowed** by
+default, for existing agents too; the lookups themselves say which agents may use them.
+Set it to **Ask first** and every lookup the agent wants waits in Approvals; set it to
+**Off** and the agent uses none.
+
+## The Look up workflow block
+
+In an agent's [workflow](/batteries/ai-agents#workflows), **Look up** (among the AI blocks)
+calls one of your lookups and goes on by what it found: **found**, **not found** or
+**failed**. It makes no AI call.
+
+- **Lookup**: the lookup to call.
+- For each value the agent would ask the customer for, where the block takes it from:
+  **The customer's last message**, **A contact field** or **Fixed text**.
+
+What it found is passed to a later **AI replies** block, which may answer from it. The
+block runs as a one-step plan, so it shows in the agent's plans and follows **Use
+lookups**; a lookup that changes data waits in Approvals unless it is **Allowed**. A
+lookup that was deleted, is off or isn't for this agent takes **failed**. A **Test run**
+says which lookup it would call and calls nothing.
+
+## What your team sees
+
+Customers see only the agent's reply. For your team, each use leaves:
+
+- a line in the chat's history, such as "Asha (AI) · used Loan balance · 1.1 s", or with
+  "kept answer", "nothing found", "failed: timeout", "a value is missing" or "limit
+  reached";
+- an entry in **AI Agents → Activity** and on the contact's history;
+- a call in the lookup's **Recent calls**.
+
+The record of a call keeps what was sent without its secrets and only the ticked fields of
+the answer. Calls are kept for 30 days unless your operator sets otherwise. Deleting a
+contact deletes what was recorded about them.
+
+## Safety
+
+- **https only**, and the address's certificate must match it.
+- **Addresses inside the server's own network are refused**: the server itself, private,
+  link-local and carrier-grade NAT addresses, and cloud metadata services. OMNI checks the
+  address it really connects to, every time and at every redirect. A redirect may only stay
+  on the same address, at most three times.
+- An answer larger than 256 KB is dropped.
+- Deleting a lookup stops every agent using it at once, and a workflow block that calls it
+  takes **failed**. Its recent calls are deleted too.
+
+### For operators
+
+Two optional settings in the server's environment:
+
+| Setting | What it does | Default |
+| :--- | :--- | :--- |
+| `OMNI_LOOKUP_ALLOWED_HOSTS` | Host names or addresses, comma-separated, that lookups may call although they are inside a private network: a self-hosted installation's own systems. Cloud metadata services are refused even when listed. Leave it empty on a server shared by many businesses. | Empty: none |
+| `LOOKUP_CALL_RETENTION_DAYS` | Days the record of lookup calls is kept. | 30 |
+
+See [Upgrading to 1.38.0](/operators/installing#upgrading-to-1380-from-1370).
+
+## Cost
+
+Lookups are not charged. They are counted and limited: by **Most calls** on each lookup.
+The address you call may have charges of its own.

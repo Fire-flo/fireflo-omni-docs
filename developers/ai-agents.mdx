@@ -61,6 +61,14 @@ pipeline on the panel, **verify**, set it up with `PATCH`, then **activate**. `P
 the agent's instructions, channels, knowledge collections, actions and approvals, when to
 plan again, working hours, limits and how it shares conversations with your team.
 
+`action_policy` holds the agent's [abilities](/batteries/ai-agents-abilities), each `off`,
+`approval` (Ask first) or `auto` (Allowed); `ability_settings` and `ability_limits` are the
+sheet's own settings and its Limits. A key can raise an ability only as far as the account
+itself may do the same thing, and the sheet records the change as granted by `API`. An
+agent's answer carries `abilities`, a count of what is on, and the `lookups` it may use.
+Lookups themselves are set up on the panel only, under
+[AI Agents → Lookups](/batteries/ai-agents-lookups).
+
 Changing an agent's `model` sends it back to be verified: a live agent becomes a `draft`
 until it passes. When it can't go live, `activate` answers `409 invalid_state` and lists
 what is missing.

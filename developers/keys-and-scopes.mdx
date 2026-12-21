@@ -1,6 +1,6 @@
 ---
 title: "Keys and scopes"
-description: "Live and test keys, what a key may do, where it may be used from, and how to retire one."
+description: "Live and test keys, what a key may do, where it may be used from, changing a key, and how to retire one."
 ---
 
 Every request carries one key: `Authorization: Bearer ff_live_…`. The key is the account
@@ -14,12 +14,16 @@ Every request carries one key: `Authorization: Bearer ff_live_…`. The key is t
   </Step>
   <Step title="Name it, and choose what it may do">
     Give each system its own key ("Billing server", "Website") with only the scopes it
-    needs. You can't give a key a scope your own roles don't allow: each scope stands for
-    the panel permission of the same thing.
+    needs. Under **Capabilities** the scopes are grouped by module — **General** first,
+    then each channel and battery — and each is marked **Read** or **Write**. You can't
+    give a key a scope your own roles don't allow: each scope stands for the panel
+    permission of the same thing.
   </Step>
   <Step title="Choose where it may be used from (optional)">
-    Addresses or ranges such as `203.0.113.0/24`. A request from anywhere else is
-    refused with `address_not_allowed`.
+    Under **Allowed IP addresses**, one address or range per line, such as
+    `203.0.113.0/24`; IPv4 and IPv6 both work. Empty means any address — fine for a test
+    key, risky for a live one. A request from anywhere else is refused with
+    `address_not_allowed`.
   </Step>
   <Step title="Copy it">
     The whole key is shown **once**. OMNI keeps only a fingerprint of it, so it can't be
@@ -34,6 +38,41 @@ before making another.
   <img className="block dark:hidden" src="/images/shots/developers-keys-light.webp" alt="The API keys list with each key's name, scopes, kind and when it was last used." />
   <img className="hidden dark:block" src="/images/shots/developers-keys-dark.webp" alt="The API keys list with each key's name, scopes, kind and when it was last used." />
 </Frame>
+
+The list shows each key's name and prefix, who made it, how many **Capabilities** it has,
+its **Allowed IP addresses** (**Any address**, or how many), and when it was **Last used**.
+
+## Changing a key
+
+**Edit** on a key opens it in a panel on the right. It shows the key's prefix, whether it
+is a test or a live key, and when and from which address it was last used ("Never used"
+if it hasn't been). You can change its:
+
+- **Name**;
+- **Capabilities**;
+- **Allowed IP addresses**.
+
+The secret itself never changes, and a key stays a test key or a live key. The panel
+doesn't change a key's expiry.
+
+Before you save, the panel lists what changes, as **Added** and **Removed**, for
+capabilities and for addresses ("Was any address", "Now any address"). Removing a
+capability or an address, or limiting a key that worked from any address, asks you to
+confirm first, because systems using the key feel it at once: calls needing a removed
+capability, or from a removed address, are refused.
+
+**A change takes effect on the key's next request.** Nothing else about the key changes,
+and systems using it need no new secret.
+
+- **A revoked or expired key can't be edited.** Make a new key instead.
+- **You can only save a key with capabilities you could give yourself.** A capability the
+  key holds that your roles don't allow (or whose module is gone) is listed as "Not one you
+  can give a key". You can take it away; while the key keeps it, saving is refused: "You
+  can't give a key …: your roles in this account don't allow what it does."
+
+Making, changing and revoking a key is each recorded with who did it, the key's name and
+prefix (never the secret) and what changed, in the server's log that FireFlo's operators
+see under **Platform → Diagnostics**.
 
 ## Live and test keys
 

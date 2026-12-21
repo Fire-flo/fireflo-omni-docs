@@ -29,6 +29,11 @@ with your key. Use a test key there.
 
 Every scope and every webhook event is on [Scopes and events](/api-reference/scopes-and-events).
 
+`https://api.fireflo.au/v1/` itself answers with a short index — where the description is
+and the first call to try, [`GET /v1/me`](/api-reference/account/get-me). An address under
+`/v1/` that doesn't exist answers `404` with the API's own error, `not_found`, not a web
+page. See [Errors](/developers/errors#an-address-that-doesnt-exist).
+
 ## Changes
 
 <Note>

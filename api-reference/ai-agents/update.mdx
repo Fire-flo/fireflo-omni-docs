@@ -23,7 +23,9 @@ The AI key an agent uses is chosen on the panel only: a body with `credential` i
 | `answer_threshold` | integer | No | How sure, from 50 to 100 (per cent), an answer from knowledge must be before it is sent. |
 | `handoff_assignees` | array | No | Ids of up to 50 active teammates a hand-over goes to — whoever has the fewest open. `[]` leaves hand-overs unassigned. |
 | `booking_types` | array | No | With Calendar: ids of the booking types it may offer and book; `[]` means every active one. |
-| `action_policy` | object | No | Each action → `off`, `auto` (on its own) or `approval`. Actions left out go back to the role's default, so send the whole policy. Actions outside the role stay off, and `handoff_to_human` is always `auto`. |
+| `action_policy` | object | No | Each action — each of the agent's [abilities](/batteries/ai-agents-abilities) — → `off`, `auto` (Allowed) or `approval` (Ask first). Actions left out go back to the role's default, so send the whole policy. Actions outside the role stay off, and `handoff_to_human` is always `auto`. Raising an action above what it was is allowed only if the account itself may do the same thing; otherwise the request is refused with `field` `action_policy`. |
+| `ability_settings` | object | No | Abilities' own settings: `{"send_whatsapp_template": {"templates": [names]}}` — only those approved WhatsApp templates, up to 50 names; none means any — and `{"read_contact": {"notes": true}}` to read the team's notes too. An unknown ability or setting is refused. |
+| `ability_limits` | object | No | The [Limits](/batteries/ai-agents-abilities#limits) over every ability. Any of `who` — `chat` (only the person in the chat), `segments` or `anyone` (the person in the chat and any number); `segments` — names of the account's segments, at least one with `who: "segments"`; `per_chat_per_day` (1 to 20, the same figure as `limits.max_messages_per_contact_per_day`); `per_day` (1 to 100,000, or null for none); `spend_per_day_minor` (in the minor units of the account's currency, such as paise, or null for none); `quiet_hours` — `{"start": "21:00", "end": "09:00"}` in the contact's time zone, start and end different, or null for none. |
 | `approval_mode` | string | No | `plan` — nothing runs until the whole plan is approved — or `step` — automatic steps run, and a step needing approval waits when it is due. |
 | `replan` | object | No | When it plans again: `triggers` — one or more of `on_inbound`, `on_stage_change`, `on_plan_complete`, `every_n_hours`, or `manual_only` alone; `every_n_hours` (1 to 168, with that trigger); `max_replans_per_contact_per_day` (1 to 50, 6 by default). |
 | `working_hours` | object | No | `days` (0 is Monday … 6 Sunday), `start` and `end` as `HH:MM`, end after start. Messages go out only inside these hours. |
@@ -232,6 +234,22 @@ console.log(response.status, await response.json());
     "active_contacts": 27,
     "awaiting_approval": 2,
     "plans_today": 41
+  },
+  "lookups": [
+    {
+      "id": 3,
+      "name": "Order status",
+      "enabled": true,
+      "changes_data": false,
+      "method": "GET",
+      "host": "api.example.in"
+    }
+  ],
+  "abilities": {
+    "on": 9,
+    "allowed": 7,
+    "ask_first": 2,
+    "total": 24
   },
   "verified_at": "2026-09-28T11:04:52+05:30",
   "created_at": "2026-09-28T10:41:07+05:30"

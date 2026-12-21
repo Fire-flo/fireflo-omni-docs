@@ -1,6 +1,6 @@
 ---
 title: "AI Agents"
-description: "How AI agents work in OMNI: the kinds of agent, setting one up, plans and approvals, AI in the Inbox, workflows, scheduled tasks and the Operations Bot, usage and AI providers."
+description: "How AI agents work in OMNI: the kinds of agent, setting one up, abilities and lookups, plans and approvals, AI in the Inbox, workflows, scheduled tasks and the Operations Bot, usage and AI providers."
 ---
 
 The **AI Agents** battery adds agents that work for you. Each agent does one job — sales,
@@ -8,7 +8,9 @@ support, appointments or operations — on your own AI key. Every action an agen
 planned, logged, and waits for a person's approval wherever you say so.
 
 AI Agents also includes [Knowledge](/batteries/knowledge): the FAQs, files and web pages
-your agents answer from.
+your agents answer from. What each agent may do in OMNI is on its
+[Abilities](/batteries/ai-agents-abilities) sheet, and [Lookups](/batteries/ai-agents-lookups)
+let agents fetch live data from a web address during a chat.
 
 <Note>
 Your plan must include **AI agents**. The plan also sets how many agents can be live at
@@ -102,10 +104,17 @@ provider, under your own key and its terms.
 
 ### The Settings tab
 
-A live agent's page has three tabs: **Overview**, **Workflow** and **Settings**. **Edit
-settings** opens **Settings**: every setting in groups, each group saved on its own. If you
-try to leave with unsaved changes, OMNI warns you first. Changing the model or the key
-tests it before saving, so a failed test changes nothing.
+A live agent's page has four tabs: **Overview**, **Workflow**, **Settings** and
+**Abilities** (the Operations Bot has no **Abilities** tab). **Edit settings** opens
+**Settings**: every setting in groups, each group saved on its own. If you try to leave
+with unsaved changes, OMNI warns you first. Changing the model or the key tests it before
+saving, so a failed test changes nothing.
+
+**Abilities** holds the agent's [Abilities](/batteries/ai-agents-abilities) sheet and its
+[Limits](/batteries/ai-agents-abilities#limits). Its menu also leads to **Role and voice**,
+**Knowledge**, **Lookups** and **Hand over**, which open on the **Settings** tab where they
+always were. **Settings → Lookups** lists the [lookups](/batteries/ai-agents-lookups) the
+agent may use; they are changed under **AI Agents → Lookups**.
 
 ### What you configure
 
@@ -118,16 +127,18 @@ tests it before saving, so a failed test changes nothing.
 | **Knowledge** | Which knowledge collections the agent answers from (all of them if you pick none), and how sure an answer must be before it is sent. |
 | **Hand over to a person** | **To the team** (the default) or **By link** to a group of hand-over people. See [Hand over by link](#hand-over-by-link). |
 | **Hand-overs go to** | To the team: the people a hand-over is assigned to — whoever of them has the fewest open tickets. Pick nobody and hand-overs stay unassigned for anyone to take. |
-| **Actions and approvals** | For each action: **Automatic**, **Needs approval**, or **Off**. |
+| **Actions and approvals** | For each action: **By itself**, **Ask first**, or **Off**. These are the agent's abilities: the [Abilities](/batteries/ai-agents-abilities) tab shows every one of them, by module, as **Allowed**, **Ask first** or **Off**, and a change in one shows in the other. |
 | **Approval mode** | **Approve the whole plan** — if any step needs approval, nothing runs until the plan is approved. **Approve step by step** — automatic steps run on schedule, and a step that needs approval waits when it is due. |
 | **When to plan again** | When the customer replies, when the deal changes stage, when a plan finishes, on a schedule, or only when someone clicks **Run**. |
 | **Working hours** | Messages are sent only inside these hours; a step due outside them waits for the next window. |
-| **Limits** | Daily token limit, most steps in one plan, most messages to one contact per day, and largest broadcast audience. When a limit is reached the agent pauses and says so in Activity. |
+| **Limits** | Daily token limit, most steps in one plan, most messages to one contact per day, and largest broadcast audience. When a limit is reached the agent pauses and says so in Activity. Who the agent may write to, its messages per day, its spend per day and quiet hours are under [Limits](/batteries/ai-agents-abilities#limits) on the **Abilities** tab. |
 
 ### Actions
 
-These are the actions an agent can be allowed. Hand-over can never be switched off: an
-agent must always be able to give up.
+These are the main actions a SalesBot or SupportBot can be allowed, with their defaults.
+Hand-over can never be switched off: an agent must always be able to give up. The full list
+of abilities, including reading chats and contacts, SMS, email, tickets and lookups, is on
+[Abilities](/batteries/ai-agents-abilities#every-ability).
 
 <Frame caption="An agent's actions, each set to Off, Automatic or Needs approval.">
   <img className="block dark:hidden" src="/images/shots/ai-agents-agents--actions-light.webp" alt="An agent's Actions dialog, each action set to Automatic, Needs approval or Off." />
@@ -149,6 +160,7 @@ agent must always be able to give up.
 | Update tags and fields | Automatic | Automatic |
 | Schedule a follow-up | Automatic | Automatic |
 | Close the conversation | — | Automatic |
+| Use lookups | Automatic | Automatic |
 | Hand over to a person | Always on | Always on |
 
 **Send a Flow** sends one of your published [WhatsApp Flows](/channels/whatsapp-flows) —
@@ -253,7 +265,7 @@ Tickets), **Hand over to a person** is **To the team** or **By link**. By link, 
 group gets the chat on their WhatsApp, with the agent's reason and summary. If it can't go
 by link — nobody taking chats, everyone at their limit, the templates not approved — it goes
 to the team as before, and the chat says why. **By link** is offered once hand-over by
-link is set up, under **Inbox → Automation → Hand-over by link**.
+link is set up, in the **Set-up** section of **Hand-over by link** under **Inbox → Automation**.
 
 When the hand-over person finishes with **Give it back to the AI Agent**, only the agents
 that this hand-over paused start again — including the one that handed over. An agent
@@ -275,7 +287,8 @@ replies, a deal changes stage, a follow-up falls due, a person chooses **Run now
 contact, or a workflow block asks for it.
 
 **AI agents → Approvals** lists the plans waiting for a person, and the Operations Bot's
-proposals. Before approving you can edit a note, an amount or a message's text, take off a
+proposals. A step that asks first says why — the ability is set to **Ask first**, or today's
+spend limit is reached — and, when it is known, what it costs. Before approving you can edit a note, an amount or a message's text, take off a
 message's fallback, or drop a step — what you approve is exactly what runs.
 
 <Frame caption="Plans waiting for approval, each with its goal and steps.">
@@ -314,7 +327,7 @@ conversation, and when the AI is called at all. Open it from the agent's **Workf
 | Talk | Send message · Send approved template · Send buttons (WhatsApp buttons, RCS suggestions, or numbered options on SMS) |
 | Inbox | Assign to person · Assign to one of · Label conversation · Set priority · Snooze · Close conversation |
 | Deals | Create deal · Move deal stage · Update contact · Add note |
-| AI | AI decides · AI replies (answers from knowledge, only when sure, citing a source) · AI takes it from here |
+| AI | AI decides · AI replies (answers from knowledge, only when sure, citing a source) · [Look up](/batteries/ai-agents-lookups#the-look-up-workflow-block) (live data from one of your lookups; no AI call) · AI takes it from here |
 | Hand-over | Hand to a person |
 
 Deal blocks show only when Pipelines is on. Other batteries add blocks when your plan
@@ -503,7 +516,8 @@ in plain words, on SMS, WhatsApp and RCS broadcasts alike.
 ## Activity
 
 **AI agents → Activity** is everything every agent did — plans, approvals, actions, AI
-calls with their token cost, and anything a guardrail stopped. It is append-only. Filter
+calls with their token cost, each use of a lookup, changes to abilities, and anything a
+guardrail stopped. It is append-only. Filter
 it by **Plans & approvals**, **Actions**, **AI calls**, **Stopped** or **Setup**.
 
 Each agent's page has its own plans, log, pipelines, tokens used today and limits.
@@ -560,7 +574,7 @@ another key first.
 |---|---|---|
 | See agents, their plans and their log | Open every AI agents screen | Owner, Admin, Support, Viewer |
 | Approve or reject agent plans | Approve plans and template requests | Owner, Admin, Support |
-| Design agents and manage AI keys | Create and change agents, workflows, AI keys and account limits | Owner, Admin |
+| Design agents and manage AI keys | Create and change agents, workflows, abilities, lookups, AI keys and account limits | Owner, Admin |
 
 An Owner or Admin can change these on the **Roles** screen. See
 [Team and roles](/using/team-and-roles).

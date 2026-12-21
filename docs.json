@@ -151,8 +151,15 @@
                 "group": "Batteries",
                 "pages": [
                   "batteries/overview",
-                  "batteries/ai-agents",
-                  "batteries/knowledge",
+                  {
+                    "group": "AI Agents",
+                    "pages": [
+                      "batteries/ai-agents",
+                      "batteries/ai-agents-abilities",
+                      "batteries/ai-agents-lookups",
+                      "batteries/knowledge"
+                    ]
+                  },
                   "batteries/calendar",
                   "batteries/catalogue",
                   "batteries/customer-data",

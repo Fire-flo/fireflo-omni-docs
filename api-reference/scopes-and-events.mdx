@@ -106,6 +106,8 @@ How they are delivered, signed and retried: [Webhooks](/developers/webhooks).
 | `channel_message.read` | `channel_message` | A channel message was read |
 | `channel_message.failed` | `channel_message` | A channel message could not be delivered |
 | `flow.completed` | `flow` (`id`, `name`; null for a Flow sent from outside OMNI), `answer_id`, `contact` (`id`, `number`), `origin`, `broadcast`, `message_id`, `answers`, `skipped` | Someone completed a [WhatsApp Flow](/channels/whatsapp-flows) — with WhatsApp |
+| `conversation.archived` | `conversation` | A conversation was [archived](/using/inbox#archiving-a-chat): by a person, in bulk or through the API |
+| `conversation.unarchived` | `conversation` | An archived conversation came back: unarchived, or the customer wrote again |
 | `handover.started` | `handover_session` | A chat was [handed over by link](/using/handover-by-link): the link went to the person, or the chat began to wait in line for one |
 | `handover.opened` | `handover_session` | The person signed in and opened the session |
 | `handover.ended` | `handover_session` | A session ended: finished, taken back, expired or not opened |
@@ -155,3 +157,28 @@ How they are delivered, signed and retried: [Webhooks](/developers/webhooks).
 | `agent.assignment_changed` | `agent`, `contact`, `kind`, `summary` | An agent started, paused, resumed or stopped working a contact |
 | `agent.handed_over` | `agent`, `contact`, `reason` | An agent handed a contact to the team |
 | `webhook.test` | `endpoint` | A test, sent from the endpoint's screen or the API |
+
+### Conversation events
+
+`conversation.archived` and `conversation.unarchived` carry the conversation as
+[GET /v1/conversations/\{contact_id\}](/api-reference/conversations/get) shows it, read
+just after the change. Each archive or unarchive is told once.
+
+```json
+{
+  "id": "evt_2b7e5c1a9f3d4e6b8a0c1d2e3f4a5b6c",
+  "event": "conversation.archived",
+  "created": "2026-12-21T06:12:40.512Z",
+  "data": {
+    "conversation": {
+      "id": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42",
+      "contact": { "id": "3f6b2a1e-8c4d-4e2a-9b7f-5d1c0e8a9f42", "name": "Asha Rao", "phone": "+919876543210" },
+      "channels": ["whatsapp"],
+      "state": "closed",
+      "archived": true,
+      "archived_at": "2026-12-21T06:12:40.318Z",
+      …
+    }
+  }
+}
+```

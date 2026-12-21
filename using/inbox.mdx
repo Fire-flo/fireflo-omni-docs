@@ -341,9 +341,32 @@ hand-over to a person leaves a line.
 ## Automation
 
 **Inbox → Automation** answers people for you when nobody is there, and
-shares out new conversations. It works without an AI agent. It has two tabs: **Replies
-and assigning**, below, and **Hand-over by link**, which gives WhatsApp chats to people
-without an OMNI sign-in (see [Hand over a chat to a person by link](/using/handover-by-link)).
+shares out new conversations. It works without an AI agent.
+
+The page has a menu on the left and one section on the right, in two groups:
+
+| Group | Sections |
+| :--- | :--- |
+| **Replies and assigning** | **Away message**, **Greeting**, **Keyword rules**, **Assign new chats**, **Close idle chats** |
+| **Hand-over by link** | **Set-up**, **People**, **Groups**, **Rules and limits**, **Sessions**: giving WhatsApp chats to people without an OMNI sign-in. See [Hand over a chat to a person by link](/using/handover-by-link). |
+
+Each item in the menu shows its section's state at a glance:
+
+| Mark | Means |
+| :--- | :--- |
+| **On** or **Off** | Whether the away message, the greeting, assigning or closing idle chats is switched on |
+| A number | How many keyword rules, hand-over people or groups there are (no mark for none) |
+| **"N live"** on **Sessions** | Hand-overs under way now |
+| **"N waiting"** on **Set-up** | Hand-over templates WhatsApp hasn't approved yet |
+| **!** on **Set-up** | Needs attention: a template was refused or not submitted, or hand-over by link is off |
+
+Each section has its own address, such as `/inbox/automation?section=people`, so a link or
+a bookmark opens it directly. Each section saves on its own. If you leave a section with
+unsaved changes for another one, OMNI asks "Leave without saving?" first, and the browser
+asks before a reload.
+
+The **Hand-over by link** group shows where WhatsApp is installed, and **Sessions** only
+for roles that may see the message log.
 
 <Frame caption="Inbox → Automation: away message, greeting, assigning and keyword replies.">
   <img className="block dark:hidden" src="/images/shots/inbox-automation-light.webp" alt="The Inbox automation page with the away message, greeting, assigning and keyword reply sections." />
@@ -365,11 +388,9 @@ A few rules apply to all of it:
 | --- | --- |
 | **Away message** | Replies when someone writes outside your working hours: the days, the hours, the time zone (empty means your account's), the message and the channels. It goes at most once per person in a set time |
 | **Greeting** | Replies the first time a person writes, or after a set number of days of silence (1 to 365) |
-| **Keyword replies** | Rules that answer a message containing, or exactly matching, certain words (see below) |
+| **Keyword rules** | Rules that answer a message containing, or exactly matching, certain words (see [Keyword replies](#keyword-replies)) |
 | **Assign new chats** | **Off** (new conversations wait for someone to take them), **Round robin** (each goes to the next person in turn) or **Fewest open chats** (to whoever has the fewest open), among the people you tick. Tick none for everyone who can reply in the Inbox. It applies when a person writes on a conversation nobody has and no AI agent holds |
-| **Close idle chats** | Closes a conversation after a set number of days with no message either way. It reopens when the person writes again; snoozed conversations are left alone |
-| **Reply target** | The minutes a person may wait before their conversation counts as *Waiting too long* |
-| **AI label** | The words added to every message an AI agent sends |
+| **Close idle chats** | Closes a conversation after a set number of days with no message either way. It reopens when the person writes again; snoozed conversations are left alone. This section also holds **Reply target** — the minutes a person may wait before their conversation counts as *Waiting too long* — and, with AI agents, **AI label**: the words added to every message an AI agent sends, which can be reworded but not removed |
 
 <Frame caption="Assign new chats in turn among chosen teammates, and close idle chats after three days.">
   <img className="block dark:hidden" src="/images/shots/inbox-automation--assigning-light.webp" alt="Inbox automation on assigning: new chats given in turn among the chosen teammates, and idle chats closed after three days." />
@@ -378,7 +399,7 @@ A few rules apply to all of it:
 
 ### Keyword replies
 
-Each rule says:
+The **Keyword rules** section lists the rules. Each rule says:
 
 - **When a message** *contains any of* the words, or *is exactly* one of them. Words
   are whole words or phrases, in any case, separated by commas. *Is exactly* ignores

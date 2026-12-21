@@ -36,7 +36,7 @@ and it is used instead.
 | 403 | `plan_excludes_api` | The account's plan doesn't include the API |
 | 403 | `address_not_allowed` | The key only works from the addresses it was given |
 | 403 | `scope_missing` | The key may not do this; the message names the scope |
-| 404 | `not_found` | No such record in this account |
+| 404 | `not_found` | No such record in this account, or no such address under `/v1/` (see [below](#an-address-that-doesnt-exist)) |
 | 404 | `channel_off` | The account doesn't have that channel on |
 | 405 | `method_not_allowed` | That method isn't allowed on this path |
 | 410 | `gone` | The endpoint was removed; the message says what to use instead (`/v1/routes`: give `steps` in the message) |
@@ -54,6 +54,33 @@ and it is used instead.
 | 409 | `reference_mismatch` | A message with the same `reference` but a different body was sent in the last 24 hours ([POST /v1/messages](/api-reference/messages/send)) |
 | 409 | `reference_in_progress` | A message with that `reference` is still being answered |
 | 429 | `rate_limited` | Too many requests from this key; wait for `Retry-After` seconds |
+
+## An address that doesn't exist
+
+An address under `/v1/` that the API doesn't have answers `404` in the same shape, not
+with a web page:
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "No such address. The addresses are listed in /v1/openapi.json."
+  }
+}
+```
+
+`/v1/` itself answers with a short index: where the API's description is and the first
+call to try.
+
+```json
+{
+  "name": "OMNI API",
+  "version": "v1",
+  "openapi": "https://api.fireflo.au/v1/openapi.json",
+  "first_call": "https://api.fireflo.au/v1/me",
+  "authentication": "Authorization: Bearer <your API key>"
+}
+```
 
 ## Why a send was refused
 
