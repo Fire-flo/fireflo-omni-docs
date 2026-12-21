@@ -1,6 +1,6 @@
 ---
 title: "Abilities"
-description: "What an AI agent may do in OMNI: the Abilities sheet per agent, Off, Ask first and Allowed, every ability by module, who may grant one, and the Limits over all of them."
+description: "What an AI agent may do in OMNI: the Abilities sheet per agent, Off, Ask first and Allowed, every ability by module, who may grant one, and the Limits on what it does by itself in a chat."
 ---
 
 An agent's **Abilities** say what it may do in OMNI beyond writing its reply: read older
@@ -123,10 +123,13 @@ Some abilities have a setting of their own on the sheet, shown while they are no
 | Ability | Setting |
 | :--- | :--- |
 | **Send a template** (WhatsApp) | **Any approved template**, or tick the templates the agent may send. With some ticked, it sends only those. |
+| **Send a Flow** (WhatsApp) | Tick the published [WhatsApp Flows](/channels/whatsapp-flows) the agent may send; a Flow WhatsApp is limiting shows **Limited**. With none ticked the row says "No Flow chosen: the agent cannot send one". |
 | **Read the contact's details and fields** | **Also the team's notes**: the agent also reads the notes your team wrote on the contact. |
 
-Which Flows **Send a Flow** may send is set under **Flows it may send**, in the agent's
-**Settings** tab (see [Actions](/batteries/ai-agents#actions)).
+The Flows ticked for **Send a Flow** are the same choice as **Flows it may send** on the
+agent's **Settings** tab (see [Actions](/batteries/ai-agents#actions)), which keeps its own
+control: a change in one shows in the other. A Flow you chose that is no longer published
+stays in the list, marked "not published now", so you can untick it.
 
 ### Not offered as abilities
 
@@ -150,7 +153,8 @@ it. Each save is also logged in **AI Agents → Activity**.
 
 ## Limits
 
-**Limits** apply to every ability.
+**Limits** are for what the agent decides to do by itself in a chat. They don't cover
+steps in a workflow you designed, or broadcasts and stories: a person chose those.
 
 | Setting | What it limits | Default |
 | :--- | :--- | :--- |
@@ -160,16 +164,24 @@ it. Each save is also logged in **AI Agents → Activity**.
 | **Most it may spend per day** | In your account's currency. Past it, everything that costs money becomes **Ask first**: it waits for a person under Approvals. | Empty: no limit |
 | **Quiet hours: no messages in the contact's night** | **From** and **Until**, in the contact's own time zone. A message due in quiet hours waits for them to end. Over midnight, such as 21:00 to 09:00, is the usual case. | Off |
 
-**Opt-outs and Do not contact are always respected.** An agent cannot switch this off: a
-message to a contact who opted out or is on Do not contact is refused, whatever the
-abilities say.
+**Opt-outs and Do not contact apply everywhere**, workflows and broadcasts included. An
+agent cannot switch this off: a message to a contact who opted out or is on Do not contact
+is refused, whatever the abilities say.
 
 When a limit refuses a step, the plan says why, such as "Today's message limit for this
 chat is reached." Each step is checked when it is planned and again just before it runs,
 so a sheet tightened in between applies at once.
 
-A workflow's blocks follow each ability's Off, Ask first or Allowed, but they are not
-counted against the agent's Limits: a person designed the workflow.
+### Workflows, broadcasts and stories
+
+- **Off, Ask first and Allowed still apply to workflow steps.** A block whose ability is
+  Off doesn't run, and one set to Ask first waits for a person.
+- **The other Limits don't apply to them**: who the agent may write to, messages per day
+  in all, the day's spend and quiet hours hold only what the agent decides by itself.
+- **A workflow's messages still stop at the messages-per-chat count**: no more than
+  **Messages per chat per day** to one person.
+- **Opt-outs and Do not contact still apply**: a broadcast or story skips a contact who
+  opted out.
 
 ## Approvals
 

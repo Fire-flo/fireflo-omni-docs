@@ -94,6 +94,12 @@ A summary of the agent fills in beside the steps as you go (on a phone, a **Revi
 sheet). **Save and close** keeps the agent as a draft, and you can carry on from the
 agents list.
 
+An agent that has reached **Where it works** with its key tested shows as **Ready**, and a
+Ready agent does nothing until you choose **Go live** (in the last step, or from its menu
+in the agents list); it then shows as **Active**. Once live, an agent with **Pick up new
+conversations** on takes new incoming chats from contacts no agent is working, on its
+channels. It never takes a chat a person on your team is already assigned to.
+
 <Frame caption="New agent: the four steps, and the agent so far beside them.">
   <img className="block dark:hidden" src="/images/shots/ai-agents-agents--new-agent-light.webp" alt="The New agent steps, starting with the agent's role and goal." />
   <img className="hidden dark:block" src="/images/shots/ai-agents-agents--new-agent-dark.webp" alt="The New agent steps, starting with the agent's role and goal." />
@@ -122,7 +128,7 @@ agent may use; they are changed under **AI Agents → Lookups**.
 |---|---|
 | **Instructions** | Who the agent is, what it may promise and what it must never say. Pipelines add their own playbook on top. |
 | **Channels** | Where the agent may message customers, among the channels your account has. |
-| **Pick up new conversations** | SupportBot only. When a contact nobody is working messages you, this agent takes it. |
+| **Pick up new conversations** | SupportBot (on by default) and the Appointment Bot. When a contact nobody is working messages you, this agent takes it. |
 | **Step back when a person replies** | If someone on your team replies or takes the thread, the agent pauses for that contact. On by default. |
 | **Knowledge** | Which knowledge collections the agent answers from (all of them if you pick none), and how sure an answer must be before it is sent. |
 | **Hand over to a person** | **To the team** (the default) or **By link** to a group of hand-over people. See [Hand over by link](#hand-over-by-link). |
@@ -166,7 +172,9 @@ of abilities, including reading chats and contacts, SMS, email, tickets and look
 **Send a Flow** sends one of your published [WhatsApp Flows](/channels/whatsapp-flows) —
 a form inside WhatsApp — instead of asking question after question. It is off until you
 set it. Under it, **Flows it may send** lists your published Flows; tick the ones this
-agent may send (none ticked: it sends none). Inside the 24-hour window the agent sends
+agent may send (none ticked: it sends none). The same choice is on the agent's
+[Abilities](/batteries/ai-agents-abilities#settings-of-an-ability) sheet, on the **Send a
+Flow** row. Inside the 24-hour window the agent sends
 the Flow directly; outside it, only through an approved template that has that Flow's
 button.
 

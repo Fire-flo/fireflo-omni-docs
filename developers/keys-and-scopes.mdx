@@ -25,6 +25,12 @@ Every request carries one key: `Authorization: Bearer ff_live_…`. The key is t
     key, risky for a live one. A request from anywhere else is refused with
     `address_not_allowed`.
   </Step>
+  <Step title="Choose when it expires (optional)">
+    **Expires** is **Never**, or **On a date** you pick. The key stops working at the end of
+    that day in your account's time zone; from then on every call with it is refused. Use it
+    for a key a contractor or a short project needs. A date that has passed is refused:
+    "That date has passed. Choose a later date, or Never."
+  </Step>
   <Step title="Copy it">
     The whole key is shown **once**. OMNI keeps only a fingerprint of it, so it can't be
     shown again — make a new one if it's lost.
@@ -40,7 +46,9 @@ before making another.
 </Frame>
 
 The list shows each key's name and prefix, who made it, how many **Capabilities** it has,
-its **Allowed IP addresses** (**Any address**, or how many), and when it was **Last used**.
+its **Allowed IP addresses** (**Any address**, or how many), when it **Expires**
+(**Never**, a date such as "Expires 31 Mar 2027", or **Expired**), and when it was **Last
+used**.
 
 ## Changing a key
 
@@ -50,16 +58,19 @@ if it hasn't been). You can change its:
 
 - **Name**;
 - **Capabilities**;
-- **Allowed IP addresses**.
+- **Allowed IP addresses**;
+- **Expires**: **Never**, or a date, as when it was made. A date that has passed is
+  refused.
 
-The secret itself never changes, and a key stays a test key or a live key. The panel
-doesn't change a key's expiry.
+The secret itself never changes, and a key stays a test key or a live key.
 
 Before you save, the panel lists what changes, as **Added** and **Removed**, for
-capabilities and for addresses ("Was any address", "Now any address"). Removing a
-capability or an address, or limiting a key that worked from any address, asks you to
-confirm first, because systems using the key feel it at once: calls needing a removed
-capability, or from a removed address, are refused.
+capabilities and for addresses ("Was any address", "Now any address"), and under
+**Changed** for the expiry ("Expiry: never → 31 Mar 2027"). Removing a capability or an
+address, limiting a key that worked from any address, or adding an expiry or bringing one
+earlier, asks you to confirm first, because systems using the key feel it: calls needing
+a removed capability, or from a removed address, are refused at once, and calls after the
+new expiry are refused. Taking an expiry away, or moving it later, needs no confirmation.
 
 **A change takes effect on the key's next request.** Nothing else about the key changes,
 and systems using it need no new secret.
@@ -108,7 +119,8 @@ A key may only do what its scopes allow. A request outside them is refused with
 ## Retiring a key
 
 **Revoke** it in Developer Tools → API keys. It stops working at once. A key can also be
-given an expiry when it is made; after it, requests are refused with `invalid_key`.
+given an expiry, when it is made or later under **Edit**; after it, requests are refused
+with `invalid_key`.
 
 Every request a key makes is in **Developer Tools → Requests** for 30 days — the time, the
 key, the call, the answer and its request id. Developer Tools' own screens work through the
