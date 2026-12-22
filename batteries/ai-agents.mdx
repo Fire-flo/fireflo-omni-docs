@@ -291,6 +291,38 @@ replying**, **Paused** or **Needs a person**. See [The Inbox](/using/inbox).
 - When a chat is [handed over by link](/using/handover-by-link), from anywhere, every agent
   working the contact steps back while the hand-over person has it, as for a person.
 
+### When an agent needs a person
+
+When an agent hands a chat over to the team, it steps back, the chat is marked unread and
+shows **Needs a person**, and the history gives the agent's reason. Each agent's
+**Settings** tab has **When it needs a person**, which decides who is told:
+
+| Choice | What happens |
+|---|---|
+| **Leave it for the team** | The default. Everyone the setting covers gets a notice under the bell with the agent's reason. |
+| **Assign automatically** | The chat is assigned to one person at once, by **Fewest open chats** or **In turn**, and that person gets the notice. If the chat is not opened in 10 minutes it passes to the next person. After three passes it is left for the team and everyone is told. Change the time, or choose **Never**. |
+| **Assign to a team** | The chat stays unassigned and the people you chose get a notice. A bar above the conversation has **Take it**: the first to press it is assigned, and anyone after is told who took it. If nobody takes it in 15 minutes they are told once more. |
+
+Choose who it is among: everyone who may reply in the Inbox, one of your
+[roles](/using/team-and-roles), or people you pick. An agent does not assign or offer a
+chat to someone who has set themselves **Away** in the user menu; "Leave it for the team"
+notices still reach them. When nobody is available, the chat is left for the team and
+everyone is told.
+
+The person a chat was assigned to can **Pass to someone else** from the same bar.
+
+**Tell the customer** is on by default: when a named person gets the chat, the agent
+sends one line, "I am passing you to Priya from our team." Reword it or switch it off. It
+goes only where the agent may already send its own text, for example inside WhatsApp's
+24-hour window; otherwise it is skipped.
+
+The chat's history has a line for each assignment, pass and take, and the header shows
+"Assigned to Priya · by Asha (AI)". The agent's [Activity](#activity) lists the same.
+
+A chat that already has a person stays with them, and they get the notice. A workflow's
+own **Assign to** step, and hand-over by link, work as before; this setting covers
+hand-overs inside the Inbox that name nobody.
+
 ### Hand over by link
 
 In a live agent's **Settings**, under **Tickets and hand-overs** (**Hand-overs** without
