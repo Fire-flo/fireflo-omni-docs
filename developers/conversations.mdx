@@ -9,10 +9,17 @@ messages, a help desk replying, a rule assigning urgent threads.
 
 A conversation is named by its person's **contact id**.
 
+An account with the Inbox on [several WhatsApp numbers](/channels/whatsapp#the-inbox-on-several-numbers)
+can have more than one conversation with a person, one for each number. The person's
+first conversation keeps the contact id. Another has an id of the form
+`<contact id>~<number id>`, and its `number` field names the number; `number` is `null`
+otherwise. Use each conversation's `id` as given.
+
 ## Reading
 
 - `GET /v1/conversations` — the most recently active first. `state` is `open` (the
-  default), `snoozed` or `closed`; also `channel`, `unassigned=true`, `unread=true`, and
+  default), `snoozed` or `closed`; also `channel`, `unassigned=true` (no person and no
+  team), `team=<id>`, `unread=true`, and
   `q` for a name, a number or words from a message. Archived conversations are left
   out; `archived=true` lists only them.
 - `GET /v1/conversations/{contact_id}` — the thread, **which channels can take a typed
@@ -113,6 +120,12 @@ hand-over person — the link, a reminder, a code — are not customer traffic a
 
 - `assignee` is a team member's email, or `null` for nobody. Assigning to a person makes
   an AI agent on the thread step back.
+- `team` is the id of one of your roles, or `null`. A conversation shows it as
+  `"team": {"id": 12, "name": "Support"}`. A conversation can have a team and an assignee
+  together.
+- Each time the person or the team that has a conversation changes, by anyone, the
+  `conversation.assigned` [webhook](/developers/webhooks) is sent once, with the
+  conversation as `GET /v1/conversations/{id}` shows it.
 - `labels` are names of labels your team already has; an unknown name is refused.
 - `archived: true` archives the conversation and `false` brings it back. An archived
   conversation keeps its `state`, is out of every list but `archived=true`, and carries

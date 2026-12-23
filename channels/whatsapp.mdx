@@ -135,7 +135,7 @@ column and changed under **⋯ → Used for…**:
 
 | Use | What it means |
 | :--- | :--- |
-| **Inbox** | Messages customers send to this number open chats in the Inbox. For now only the default number opens chats. |
+| **Inbox** | Messages customers send to this number open chats in the Inbox. Any number can have it on: see [the Inbox on several numbers](#the-inbox-on-several-numbers). |
 | **Sending** | Messages and broadcasts may go out from this number. |
 | **Default** | The one number used when nobody chooses. Making another number the default moves messages, broadcasts and replies to it. |
 | **Forward webhooks** | What Meta sends about this number is passed on to a URL of yours. |
@@ -158,6 +158,25 @@ and these headers:
 
 Answer with a 2xx within 10 seconds. Anything else is tried again, from 30 seconds up
 to 8 hours apart, for 24 hours.
+
+#### The Inbox on several numbers
+
+With **Inbox** on for more than one number, a customer has one chat for each of your
+numbers they write to. Each chat is its own row in the Inbox, and the row and the chat
+bar name the number.
+
+- **A reply goes from the chat's number**: text, media, buttons, templates, Flows,
+  reactions and read ticks. The 24-hour window is counted for each chat on its own.
+- **Chats you already had** belong to the default number and reply from it. If you make
+  another number the default, an existing chat needs a template until the customer writes
+  to the new default.
+- **A number that is removed, or has Inbox or Sending switched off:** its chats stay
+  readable. A reply there is refused and says why; it is never sent from another number.
+- **Merging two contacts** merges their chats on the same number, and moves chats on
+  different numbers to the contact you keep.
+- Catalogue messages (product cards and order messages) go from the default number.
+
+With one number, nothing changes.
 
 #### Choosing the number a message goes from
 

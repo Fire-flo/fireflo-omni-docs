@@ -22,7 +22,7 @@ Tickets work on SMS, WhatsApp and RCS conversations alike.
 |---|---|
 | **Open** | The customer wrote and is waiting on you. |
 | **Pending** | You're waiting on the customer. |
-| **Solved** | The problem is settled. A reply soon after reopens it. |
+| **Solved** | The problem is settled. What the customer's next message does is [your choice](#after-a-ticket-is-solved): open a new ticket, or reopen this one. |
 | **Closed** | Done for good. The customer's next message starts a new ticket, which links back to this one. |
 
 A ticket opens when the customer writes, when someone on your team starts one, or when an
@@ -90,7 +90,8 @@ and status. **Columns**, at the right of the table's footer, shows or hides colu
 | Setting | What it does |
 |---|---|
 | **Tickets on** | Turns tickets on or off for the account. |
-| **Reopen window** | A reply within this many days reopens a solved ticket. Later, a new ticket starts and links to it. Default 3 days. |
+| **After a ticket is solved, a new message** | **Opens a new ticket**, linked to the last one, or **Reopens it within N days**. See [below](#after-a-ticket-is-solved). |
+| **Continue window** / **Reopen window** | How many days a solved ticket can be continued (first choice) or is reopened by a reply (second choice). Default 3 days. |
 | **Solve pending tickets** | A pending ticket the customer hasn't answered in this many days is solved. Default 3 days. |
 | **Close solved tickets** | A solved ticket closes after this many days and can't reopen. Default 7 days. |
 | **Keep the thread and its ticket in step** | Closing an Inbox thread solves its ticket, and solving a ticket closes the thread. On by default. |
@@ -100,6 +101,22 @@ and status. **Columns**, at the right of the table's footer, shows or hides colu
   <img className="block dark:hidden" src="/images/shots/inbox-tickets--settings-light.webp" alt="Ticket settings with the reopen window, when pending tickets are solved, and the ticket categories." />
   <img className="hidden dark:block" src="/images/shots/inbox-tickets--settings-dark.webp" alt="Ticket settings with the reopen window, when pending tickets are solved, and the ticket categories." />
 </Frame>
+
+### After a ticket is solved
+
+| Choice | What the customer's next message does |
+|---|---|
+| **Opens a new ticket** | A new ticket starts and links to the last one. The solved ticket stays solved. |
+| **Reopens it within N days** | The solved ticket opens again if the message comes inside the window; later, a new ticket starts. |
+
+A closed ticket never reopens under either choice. An organisation that had Tickets
+settings before OMNI 1.42.0 stays on **Reopens it within N days** until someone changes
+it; a new one starts on **Opens a new ticket**.
+
+With **Opens a new ticket**, a message that really is about the earlier matter can still
+join it. On the new ticket, **Continue ticket #N** folds it into a ticket solved within
+the continue window: its messages move over, the earlier ticket opens again, and its
+history records it. The new ticket's number is not used again.
 
 ### Categories
 
@@ -131,8 +148,15 @@ When your plan also includes [AI Agents](/batteries/ai-agents):
 - An agent gives the live ticket a clear subject, priority and category, and solves it
   once the customer's problem is really settled. Support agents do this on their own by
   default.
-- When an agent hands a conversation to a person, it writes a short summary on the ticket
-  as a note, and the hand-over goes to whoever you chose with the fewest open tickets.
+- **An agent answers from the open ticket only**: that ticket's messages and your team's
+  notes on it, with your knowledge and lookups. Messages and summaries of earlier tickets
+  are not given to it.
+- **An agent can tell a related message from a new matter.** It is shown one line for
+  each ticket solved within the continue window: number, subject and date. If the
+  customer's message is about one of them, it continues that ticket; if not, or if it
+  is unsure, it stays on the new one.
+- When an agent hands a conversation to a person, it writes a short summary on the open
+  ticket as a note (it never reopens an earlier ticket for this), and the hand-over goes to whoever you chose with the fewest open tickets.
 - Workflows gain **Ticket is** (new, reopened, ongoing or no ticket), **Set ticket** and
   **Add ticket note** blocks.
 - Solved tickets can suggest new FAQs for [Knowledge](/batteries/knowledge#suggested-faqs).

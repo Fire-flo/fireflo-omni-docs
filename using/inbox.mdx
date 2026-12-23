@@ -26,7 +26,7 @@ A row of buttons above the Inbox splits the conversations, each with its count:
 | **Open** | Every open conversation |
 | **Mine** | Open conversations assigned to you |
 | **Pending action** | Conversations where an AI agent's draft waits for a person, oldest first. Only where [AI Agents](/batteries/ai-agents) is on |
-| **Unassigned** | Open conversations nobody has taken |
+| **Unassigned** | Open conversations with no person and no team |
 | **Waiting too long** | People who have waited past your reply target |
 | **Unread** | Conversations with messages nobody has read |
 | **More** | The other views, such as *Snoozed*, *Closed* and *Archived*, and views you have saved |
@@ -100,7 +100,8 @@ The second line is a row of chips that says what you can do:
 
 On the right of the header you can:
 
-- **Assign** the conversation to yourself, a teammate, or nobody;
+- **Assign** the conversation to yourself, a teammate, a team, or nobody (see
+  [Giving a chat to a team](#giving-a-chat-to-a-team));
 - **Close** it, or reopen it;
 - show or hide the **contact panel**;
 - open the **⋯** menu.
@@ -122,6 +123,27 @@ The **⋯** menu holds the rest:
   <img className="block dark:hidden" src="/images/shots/inbox-conversation--header-menu-light.webp" alt="A conversation with its header menu open: labels, priority, pin, snooze and go to a date." />
   <img className="hidden dark:block" src="/images/shots/inbox-conversation--header-menu-dark.webp" alt="A conversation with its header menu open: labels, priority, pin, snooze and go to a date." />
 </Frame>
+
+### Giving a chat to a team
+
+The assign menu has two groups, **Person** and **Team**. A team is one of your roles
+(**Settings → Team → Roles**), shown with how many of its people may reply in the Inbox.
+
+- **A chat can have a team and a person together.** The team owns it; the person is on
+  it now. The button reads "Support", "Priya S. · Support" or "Priya S.".
+- **Take it.** While a team's chat has no person, each member of the team sees **Take
+  it** in the chat bar and on the list row. If two people press it together, one has the
+  chat and the other is told who.
+- **Back to the team.** **Back to Support** in the menu hands the chat back, not taken.
+  The same happens when the person on it is deactivated.
+- **Notices.** Members who are not Away get a notice under the bell. When someone takes
+  the chat, the others' notices close. The chat's history says who gave it to the team
+  and who took it.
+- **In the list**, once a chat has a team: a **My teams** view, a **Team** filter, the
+  team's name on the row, and **Not taken**.
+
+An [Inbox rule](#keyword-replies) can assign to a team, and an AI agent set to
+[Assign to a team](/batteries/ai-agents) among a role puts the chat under that team.
 
 ### The contact's language
 
