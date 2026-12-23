@@ -48,7 +48,7 @@ use. `{{tags}}` in it are filled for each person.
 | Channel | `content` |
 | :--- | :--- |
 | SMS | `text`, and `sender` — one of your sender IDs. Name the SMS type in `message_type` beside `content` when your account has types. |
-| WhatsApp | `template` (an approved template's name), `language`, and `params` — its `{{1}}`, `{{2}}`… in order. Broadcasts on WhatsApp go as approved templates. |
+| WhatsApp | `template` (an approved template's name), `language`, and `params` — its `{{1}}`, `{{2}}`… in order. Broadcasts on WhatsApp go as approved templates. Optionally `from`: the number it goes from (the number or Meta's phone number id; it must have Sending on), otherwise your default number. |
 | RCS | `template` (approved on your bots) and its `values` by name. Each number goes through the bot that covers its country. |
 | Voice | `ivr` (a published outbound IVR), `caller_id`, and `values` the IVR says back. Needs your own Voice organisation. |
 

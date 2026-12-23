@@ -97,6 +97,78 @@ On a hosted number you see that number; on a shared number you see it read-only.
 and template and account notices, with filters by kind, result and day, a search, and
 what Meta sent when you open a row.
 
+#### Add a number
+
+On your own WhatsApp account, **Add a number** above the list adds one without leaving
+OMNI, in four steps:
+
+1. **Number**: the country code, the number, and the display name customers will see
+   (Meta reviews it). The number must be able to get an SMS or a call, and must not
+   already be on WhatsApp.
+2. **Get a code**: Meta sends six digits to the number, by SMS or by a call. You can ask
+   again after a minute.
+3. **Enter the code**.
+4. **Register**, with a six-digit two-step PIN you choose for the number.
+
+You can leave at any step: the number stays in the list with **Finish verifying** or
+**Register** beside it. Adding a number never changes the number you send from today.
+
+#### Actions on a number
+
+Each row has a **⋯** menu. It shows only what applies to that number:
+
+| Action | What it does |
+| :--- | :--- |
+| **Used for…** | What the number does: see [below](#what-each-number-is-used-for). |
+| **Finish verifying**, **Register** | Carry on adding a number you left part-way. |
+| **Profile**, **Calling (SIP)**, **Messages per second** | Open the number on that tab. |
+| **Webhooks received** | What Meta sent for the number. |
+| **Send from this number** | Make it the number messages go out from. |
+| **Change the PIN** | Set a new six-digit two-step PIN. |
+| **Stop using with OMNI** | Take the number off the Cloud API, after you confirm. It stays in your WhatsApp account and can be registered again. Not offered for a number that is in use. |
+| **Delete in WhatsApp Manager** | Opens Meta's own page; a number is deleted there. |
+
+#### What each number is used for
+
+With your own WhatsApp account, every number has its own uses, shown in the **Used for**
+column and changed under **⋯ → Used for…**:
+
+| Use | What it means |
+| :--- | :--- |
+| **Inbox** | Messages customers send to this number open chats in the Inbox. For now only the default number opens chats. |
+| **Sending** | Messages and broadcasts may go out from this number. |
+| **Default** | The one number used when nobody chooses. Making another number the default moves messages, broadcasts and replies to it. |
+| **Forward webhooks** | What Meta sends about this number is passed on to a URL of yours. |
+
+The number you already send from starts with Inbox, Sending and default on, so nothing
+changes until you change it.
+
+**Forward webhooks** takes your https URL (a public address) and **what to forward**:
+everything about the number, messages only, or messages and receipts (the sent,
+delivered, read and failed notices of your messages). The **signing
+secret** is shown once; keep it. Every request is a POST with Meta's notice as its body
+and these headers:
+
+| Header | What it holds |
+| :--- | :--- |
+| `X-FireFlo-Signature` | `t=<unix time>,v1=<hex>`: the HMAC-SHA256 of `<t>.<body>` with your signing secret, the same way OMNI signs its own [webhooks](/developers/webhooks). Check it before trusting the request. |
+| `X-FireFlo-Event` | `whatsapp.webhook` |
+| `X-FireFlo-Delivery` | This delivery's id; the same on every retry. |
+| `X-FireFlo-Number` | The number the notice is about. |
+
+Answer with a 2xx within 10 seconds. Anything else is tried again, from 30 seconds up
+to 8 hours apart, for 24 hours.
+
+#### Choosing the number a message goes from
+
+When two or more numbers have **Sending** on, **Send**, **Broadcasts** and the Inbox's
+reply box show a **From** choice. Left alone, the default number is used. A broadcast
+keeps the number it was made with: if that number has lost Sending by the time it runs,
+the broadcast is refused and says why, and is never moved to another number. Every
+message records the number it went from; the [Delivery report](/using/delivery-report) can
+filter by it. The API can name the number too: see
+[messages](/developers/messages-with-failover#whatsapp-media-and-buttons).
+
 ### Voice calls over SIP
 
 In a number's **Calling (SIP)** tab: enter your SIP server's host name and port, see what

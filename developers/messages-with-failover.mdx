@@ -147,14 +147,15 @@ with `text`; if you give several, media goes first, then a list, then buttons.
 | `buttons` | Up to 3 reply buttons under the `text`, each a title (20 characters at most) or `{ "id", "title" }`. A tap comes back as the person's reply |
 | `list` | A menu under the `text`: `{ "button": "Slots", "sections": [{ "title": "Tomorrow", "rows": [{ "id": "am", "title": "Morning" }] }] }` — up to 10 rows in all |
 | `header`, `footer` | Short lines above and below the `text` of a list or buttons |
+| `from` | The WhatsApp number it goes from, when your account has several: the number (`+919820055678`) or Meta's phone number id. It must have **Sending** on (see [numbers](/channels/whatsapp#what-each-number-is-used-for)). Left out, your default number. Works with a template too |
 
 Outside the window, WhatsApp only allows an approved template. Give `template` as well,
 as above, and that goes instead. Without one the step is refused (`window_closed`) and
 the next step runs.
 
 A step is also refused when the link can't be fetched, isn't public or is too large
-(`media_unavailable`), or when the buttons or list break WhatsApp's limits
-(`invalid_content`).
+(`media_unavailable`), when the buttons or list break WhatsApp's limits
+(`invalid_content`), or when `from` names a number you can't send from (`invalid_from`).
 
 ### A WhatsApp Flow
 
