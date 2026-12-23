@@ -230,6 +230,46 @@ With WhatsApp, AI Agents adds three things to [Flows](/channels/whatsapp-flows):
 Designing a Flow and acting on its answers use AI like an agent's reply: they are counted
 and capped the same way.
 
+## Reply language
+
+Each agent's **Settings** has a **Reply language** card under Instructions. It decides
+the language of every reply, and it wins over any language named in the instructions.
+
+| Choice | What the agent does |
+|---|---|
+| **Same language as the customer** | Replies in the language the customer writes in and follows them if they switch. Hindi typed in English letters is answered the same way. Nothing is asked. |
+| **Ask the customer** | At the start of the first chat it asks "Which language do you prefer?" and offers the languages you list, up to ten. The answer is kept on the contact and not asked again. |
+| **Always one language** | Every reply is in the language you choose, whatever the customer writes in. |
+
+Agents made before 1.40.0 keep following their instructions until someone chooses. New
+agents start on **Same language as the customer**.
+
+**How the question is asked.** On WhatsApp it goes with buttons for up to three
+languages and a pick-list for four to ten. On SMS, RCS and email it goes as one numbered
+line, for example "Reply 1 English, 2 हिन्दी, 3 मराठी". The customer can tap, send the
+number or type the language's name. If they ignore the question and keep writing, the
+agent answers in the language they write in and keeps that. They can change it at any
+time by saying so ("English please"). You can reword the question.
+
+The question is not sent when the agent's replies need approval, when the agent is a
+draft, or outside its working hours. The agent then follows the language the customer
+writes in.
+
+**Languages it may reply in.** Any language, or only the ones you choose, for teams
+that can read just those. The fallback language is used when the agent cannot tell (a
+first "Hi", a photo) or may not use the customer's language; it then says once which
+languages it can help in.
+
+**What follows the language.**
+
+- The line an agent sends when it [passes the chat to a person](#when-an-agent-needs-a-person).
+- A WhatsApp template the agent sends: when an approved translation exists in the
+  contact's language, that translation is used.
+
+The language is kept [on the contact](/using/contacts#language), so every agent and
+channel uses the same one. Reading the language adds no AI charge: it comes back with
+the reply the agent already writes.
+
 ## AI in the Inbox
 
 An agent steps back as soon as a person steps in, and you choose, chat by chat, how much

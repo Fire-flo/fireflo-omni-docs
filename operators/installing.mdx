@@ -341,6 +341,22 @@ sudo -u postgres pg_dump -Fc omni > /root/omni-before-upgrade-$(date +%F).dump
 
 `sudo fireflo-omni status` shows what runs, and `sudo fireflo-omni logs` its recent logs.
 
+### Upgrading to 1.40.0 from 1.39.0
+
+Release **1.40.0** goes on from 1.39.0 with `sudo ./upgrade.sh`. An AI agent now has a
+[Reply language](/batteries/ai-agents#reply-language) setting: reply in the customer's
+language, ask which language they prefer, or always use one language. The language is
+kept on the contact and shown in the Inbox.
+
+- **Database.** Two migrations, made by the upgrade: contacts get four new columns (the
+  language, who set it, when, and which team member) and AI Agents gets one new column.
+  No existing data is changed.
+- **Behaviour after the upgrade.** Existing agents keep following their instructions
+  until someone chooses a Reply language. Every contact starts with no language.
+- **Modules:** AI Agents 1.11.0, needing OMNI 1.40.0. Every other module is as in 1.39.0.
+- **Gateway:** FireFlo gateway 0.18.2 or newer, as before. Nothing new is needed on it.
+- **Settings:** none new.
+
 ### Upgrading to 1.39.0 from 1.38.2
 
 Release **1.39.0** goes on from 1.38.2 with `sudo ./upgrade.sh`. When an AI agent needs a
